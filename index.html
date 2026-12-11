@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Trắc Nghiệm KTCT Mác – Lênin (Câu 1 – 50)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-question {
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-800 min-h-screen flex flex-col">
+
+  <!-- THANH TIÊU ĐỀ & THỐNG KÊ NHANH -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shadow-sm shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 truncate">
+              Ôn Tập Trắc Nghiệm KTCT Mác – Lênin (Câu 1 – 50)
+            </h1>
+            <p class="text-xs text-slate-500 hidden sm:block">
+              Phần 1: Đối tượng, phương pháp, chức năng &amp; Hàng hóa, thị trường
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+          <div id="timerBox" class="flex items-center gap-1.5 bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timerDisplay" class="tabular-nums font-semibold">00:00</span>
+            <button id="togglePauseBtn" type="button" title="Tạm dừng / Tiếp tục" class="p-1 rounded-lg hover:bg-slate-200 text-slate-600 transition"></button>
+            <button id="toggleTimerVisBtn" type="button" title="Ẩn / Hiện đồng hồ" class="p-1 rounded-lg hover:bg-slate-200 text-slate-500 transition hidden md:inline-flex">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="bg-indigo-50 border border-indigo-100 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-indigo-700 tabular-nums">
+            <span class="hidden sm:inline font-normal text-indigo-600">Đã làm: </span>
+            <span id="progressText">0/50</span>
+          </div>
+
+          <div class="bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-700 tabular-nums">
+            <span class="hidden sm:inline font-normal text-emerald-600">Điểm: </span>
+            <span id="scoreText">0.0</span>
+          </div>
+
+          <button id="openDrawerBtn" type="button" class="lg:hidden inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium shadow-sm transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+            </svg>
+            <span>Bảng câu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- THANH CÔNG CỤ CHẾ ĐỘ & TÙY CHỌN -->
+      <div class="mt-2.5 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <button id="modePracticeBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            Luyện tập (Xem đáp án ngay)
+          </button>
+          <button id="modeExamBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            Thi thử (Nộp bài mới chấm)
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button id="shuffleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span id="shuffleBtnLabel">Đảo câu hỏi</span>
+          </button>
+
+          <button id="reviewWrongOnlyBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <span>Ôn lại câu sai (<span id="wrongCountBadge">0</span>)</span>
+          </button>
+
+          <button id="resetAllBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            <span>Làm lại từ đầu</span>
+          </button>
+
+          <button id="submitBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="submitBtnLabel">Nộp bài &amp; Tổng kết</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER THÔNG BÁO KHI ĐANG ÔN RIÊNG CÂU SAI -->
+  <div id="subsetBanner" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs sm:text-sm text-amber-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-500"></span>
+        <span id="subsetBannerText">Đang ôn tập lại các câu làm sai.</span>
+      </div>
+      <button id="exitSubsetBtn" type="button" class="underline font-semibold hover:text-amber-950">
+        Quay lại toàn bộ 50 câu
+      </button>
+    </div>
+  </div>
+
+  <!-- KHU VỰC NỘI DUNG CHÍNH -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <section class="lg:col-span-8 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs sm:text-sm text-slate-600 mb-2">
+            <span>Tiến độ hoàn thành bộ đề</span>
+            <span id="progressPercent" class="font-semibold text-indigo-600">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="questionCard" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 md:p-7 shadow-sm animate-question">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span id="questionBadge" class="inline-flex items-center px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-indigo-50 text-indigo-700 border border-indigo-100">
+                Câu 1 / 50
+              </span>
+              <span id="originalNumBadge" class="hidden text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                Câu gốc #1
+              </span>
+              <span id="statusPill" class="hidden inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold"></span>
+            </div>
+
+            <button id="flagBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+              </svg>
+              <span id="flagBtnLabel">Đánh dấu xem lại</span>
+            </button>
+          </div>
+
+          <h2 id="questionText" class="text-base sm:text-lg md:text-xl font-semibold text-slate-900 leading-relaxed mb-6">
+            Đang tải câu hỏi...
+          </h2>
+
+          <!-- Danh sách 4 phương án A, B, C, D luôn hiển thị đầy đủ -->
+          <div id="optionsList" class="space-y-3" role="radiogroup" aria-label="Các phương án trả lời"></div>
+
+          <div id="feedbackBox" class="hidden mt-5 p-4 rounded-xl border text-sm"></div>
+
+          <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+            <button id="prevBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-700 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Câu trước</span>
+            </button>
+
+            <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400">
+              <span>Phím tắt:</span>
+              <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono">A B C D</kbd>
+              <span>hoặc</span>
+              <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono">1-4</kbd>
+              <span>•</span>
+              <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono">← →</kbd>
+            </div>
+
+            <button id="nextBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none text-white shadow-sm transition">
+              <span>Câu tiếp theo</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="hidden lg:block lg:col-span-4 sticky top-32">
+        <div id="desktopNavigatorContainer" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- MOBILE DRAWER -->
+  <div id="mobileDrawerBackdrop" class="fixed inset-0 z-40 bg-slate-900/40 hidden lg:hidden transition-opacity"></div>
+  <div id="mobileDrawerPanel" class="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-white shadow-2xl transform translate-x-full transition-transform duration-200 ease-out flex flex-col lg:hidden">
+    <div class="px-4 py-3.5 border-b border-slate-200 flex items-center justify-between">
+      <h3 class="font-bold text-slate-900">Danh sách câu hỏi</h3>
+      <button id="closeDrawerBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div id="mobileNavigatorContainer" class="p-4 overflow-y-auto flex-1"></div>
+  </div>
+
+  <!-- MODAL XÁC NHẬN -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl">
+      <h3 id="confirmModalTitle" class="text-lg font-bold text-slate-900 mb-2">Xác nhận</h3>
+      <p id="confirmModalMessage" class="text-sm text-slate-600 leading-relaxed mb-6">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          Hủy bỏ
+        </button>
+        <button id="confirmAcceptBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+          Đồng ý
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TỔNG KẾT -->
+  <div id="summaryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 sm:p-7 shadow-2xl my-auto">
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center bg-indigo-50 text-indigo-600">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+          </svg>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Kết Quả Ôn Tập</h2>
+        <p class="text-sm text-slate-500 mt-1">Kinh tế Chính trị Mác – Lênin (Câu 1 – 50)</p>
+
+        <div class="mt-5 p-4 rounded-2xl bg-gradient-to-br from-indigo-50 to-slate-50 border border-indigo-100">
+          <div class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Điểm số (Hệ 10)</div>
+          <div id="summaryScore10" class="text-4xl sm:text-5xl font-extrabold text-indigo-700 mt-1 tabular-nums">0.00</div>
+          <div id="summaryAccuracy" class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Tỷ lệ chính xác: 0%</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-5">
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
+          <div class="text-xs text-emerald-700 font-medium">Số câu đúng</div>
+          <div id="sumCorrect" class="text-lg font-bold text-emerald-700 mt-0.5 tabular-nums">0</div>
+        </div>
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-center">
+          <div class="text-xs text-rose-700 font-medium">Số câu sai</div>
+          <div id="sumWrong" class="text-lg font-bold text-rose-700 mt-0.5 tabular-nums">0</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-center">
+          <div class="text-xs text-slate-600 font-medium">Chưa làm</div>
+          <div id="sumUnanswered" class="text-lg font-bold text-slate-700 mt-0.5 tabular-nums">0</div>
+        </div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-center">
+          <div class="text-xs text-amber-700 font-medium">Thời gian</div>
+          <div id="sumTime" class="text-lg font-bold text-amber-700 mt-0.5 tabular-nums">00:00</div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
+        <button id="sumReviewDetailBtn" type="button" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
+          Rà soát từng câu
+        </button>
+        <button id="sumRetryWrongBtn" type="button" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition">
+          Ôn lại câu làm sai
+        </button>
+        <button id="sumRestartBtn" type="button" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+          Làm lại từ đầu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastNotification" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toastText" class="bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+  </div>
+
+  <script>
+    /**
+     * DỮ LIỆU CHÍNH XÁC 50 CÂU HỎI (ĐỊNH DẠNG: ID|ĐÁP_ÁN_ĐÚNG|CÂU_HỎI|A:...|B:...|C:...|D:...)
+     */
+    const RAW_QUESTIONS_DATA = `
+1|C|Thuật ngữ kinh tế chính trị xuất hiện lần đầu vào năm nào?|A:1817||B:1776||C:1615||D:1867
+2|B|Chủ nghĩa trọng thương tập trung nghiên cứu lĩnh vực nào?|A:Sản xuất nông nghiệp||B:Lưu thông hàng hóa||C:Phân phối thu nhập||D:Sản xuất công nghiệp
+3|A|Chủ nghĩa trọng nông coi lĩnh vực nào là lĩnh vực sản xuất duy nhất?|A:Nông nghiệp||B:Thương nghiệp||C:Công nghiệp||D:Tín dụng
+4|A|Ai là nhà kinh tế tiêu biểu đưa kinh tế chính trị trở thành môn học có hệ thống phạm trù ở thế kỷ XVIII?|A:Adam Smith||B:Thomas Mun||C:Antoine de Montchrétien||D:François Quesnay
+5|B|Hệ thống lý luận kinh tế chính trị của C. Mác và Ph.Ăngghen được thê hiện tập trung trong tác phầm nào?|A:Bàn về của cải của các quốc gia||B:Bộ Tư bản||C:Những nguyên lý của kinh tế chính trị và thuế khóa||D:Biểu kinh tế
+6|C|Đối tượng nghiên cứu của kinh tế chính trị Mác - Lênin là gì?|A:Kỹ thuật sản xuất của từng ngành||B:Nghiệp vụ quản trị doanh nghiệp||C:Quan hệ xã hội của sản xuất và trao đổi trong liên hệ với lực lượng sản xuất và kiên trúc thượng tầng tương ứng||D:Hành vi tâm lý của người tiêu dùng
+7|C|Phương pháp nghiên cứu đặc thù của kinh tế chính trị Mác - Lênin là gì?|A:Điều tra mẫu||B:Hạch toán kế toán||C:Trừu tượng hóa khoa học||D:Thực nghiệm phòng thí nghiệm
+8|B|Các chức năng cơ bản của kinh tế chính trị Mác - Lênin là gì?|A:Lập kế hoạch, tổ chức, chỉ huy, kiểm tra||B:Nhận thức, thực tiên, tư tưởng, phương pháp luận||C:Dự báo, thống kê, kế toán, kiểm toán||D:Sản xuât, phân phôi, trao đôi, tiêu dùng
+9|C|Chủ nghĩa trọng nông tiến bộ hơn chủ nghĩa trọng thương về hướng tiếp cận ở điểm nào?|A:Chuyển trọng tâm từ phân phối sang tích trữ tiền tệ||B:Chuyển trọng tâm nghiên cứu từ sản xuất sang lưu thông||C:Chuyển trọng tâm nghiên cứu từ lưu thông sang sản xuất||D:Chuyển trọng tâm từ sản xuất sang tiêu dùng cá nhân
+10|D|Kinh tế chính trị cổ điển Anh phát triển lý luận kinh tế ở điểm nào so với các trường phái trước?|A:Giơi hạn việc nghien cưu giá trị trong hoạt động thương nghiệp||B:Tập trung giái thích các hiện tượng băng lượng tiên tích trữ||C:Giới hạn việc nghiên cứu sản xuất trong lĩnh vực nông nghiệp||D:Nghiên cứu có hệ thống các phạm trù trong quá trình tái sản xuất
+11|C|Tính kế thừa có phê phán của kinh tế chính trị Mác - Lênin được hiểu như thế nào?|A:Tiếp thu nguyên trạng hệ thống lý luận của các trường phái trước đó||B:Tách nghiên cứu kinh tế khỏi những thành tựu lý luận trước đó||C:Tiếp thu thành tựu khoa học và khắc phục hạn chế của lý luận trước đó||D:Thay thế các phạm trù kinh tế trước đó bằng hệ thống thuật ngữ mới
+12|D|Vì sao nghiên cứu quan hệ sản xuất phải gắn với lực lượng sản xuất?|A:Quan hệ sản xuất chỉ phụ thuộc ý chí cá nhân||B:Hai yếu tố biến đổi độc lập||C:Lực lượng sản xuất chỉ phụ thuộc giá cả||D:Hai yếu tố tác động qua lại, trong đó lực lượng sản xuất quy định quan hệ sản xuất
+13|D|Khi nghiên cứu các quan hệ phân phối thu nhập, vì sao cần xem xét kiến trúc thượng tầng?|A:Vì pháp luật quyết định độc lập mọi kết quả của quá trình sản xuất||B:Vì thu nhập của các chủ thê chỉ phụ thuộc vào cơ chê pháp lý||C:Vì thiêt chê xã hội thay thê vai trò của các quy luật kinh tế||D:Vì pháp luật và thiết chế xã hội có tác động đến quan hệ phân phối
+14|A|Điểm khác biệt cơ bản giữa quy luật kinh tế và chính sách kinh tế là gì?|A:Quy luật tôn tại khách quan, chính sách do con người xây dựng||B:Quy luật chỉ tác động đến sản xuất, chính sách chỉ tác động đến trao đổi||C:Quy luật do nhà nước ban hành, chính sách hình thành tự phát||D:Quy luật và chính sách đều phụ thuộc ý chí chủ thể
+15|C|Trừu tượng hóa khoa học nhằm mục đích gì?|A:Loại bỏ toàn bộ dũ liệu thực tế||B:Chi mô tả biểu hiện bên ngoài||C:Gạt bỏ yếu tố ngẫu nhiên để nhận diện bản chất và quy luật||D:Thay thế mọi phương pháp nghiên cứu khác
+16|C|Chức năng thực tiễn thể hiện ở nội dung nào?|A:Chi phân loại trường phái kinh tế||B:Chỉ ghi chép sự kiện||C:Cung cấp cơ sở khoa học vận dụng quy luật vào hoạt động kinh tế||D:Chỉ giải thích thuật ngữ
+17|C|Chức nang phương pháp luận của kinh tê chính trị Mác - Lênin thê hiện nhu thê nào đôi với khoa học kê toán?|A:Cung cấp quy trình kỹ thuật để lập từng loại chứng từ kế toán||B:Cung câp phương thức xác định sô dư của từng tài khoản kê toán||C:Cung cấp nền tảng lý luận để xem xét bản chất các quan hệ kinh tế||D:Cung cấp hệ thống định mức để tính giá thành từng loại sản phẩm
+18|A|Khi nghiên cứu tác động của tự động hóa tới thu nhập, nhóm A chỉ mô tả công nghệ, nhóm B phân tích cả quyên sở hữu, quản lý và phân phối. Theo đối tượng của kinh tế chính trị Mác - Lênin, lựa chọn nào có căn cứ hơn?|A:Nhóm B, nêu đặt các quan hệ xã hội trong liên hệ với trình độ công nghệ||B:Nhóm A, nếu xem sự thay đổi kỹ thuật thay thế việc nghiên cứu quan hệ xã hội||C:Nhóm B, nếu xem các quan hệ phân phối độc lập với trình độ công nghệ||D:Nhóm A, nếu xác định hiệu quả công nghệ là căn cứ duy nhất của thu nhập
+19|A|Giá vật liệu tăng 15% dù năng suất ngành tăng. Đề giải thích theo phương pháp luận kinh tế chính trị, cần ưu tiên cách nào?|A:Đôi chiêu hao phí xã hội, cung câu và quan hệ giữa các chủ thê thị trường||B:Quy toàn bộ biên động cho năng suất||C:Suy ra giá trị tăng đúng 15% từ giá bán||D:Chỉ so sánh chi phí của một nhà thầu
+20|B|Một địa phương áp dụng chính sách khuyến khích sản xuất nhưng doanh nghiệp không mở rộng do thiếu đầu ra. Cách giải thích nào thể hiện sự phân biệt quy luật kinh tế với chính sách kinh tế?|A:Chính sách cần mở rộng vì quy luật thị trường sẽ thay đổi theo mức độ hỗ trợ hành chính||B:Chính sách cần được điều chỉnh trên cơ sở nhận thức các quan hệ thị trường khách quan||C:Chính sách cần thay thế tín hiệu thị trường bằng việc xác định sản lượng của từng doanh nghiệp||D:Chính sách cần duy trì vì mục tiêu ban hành quyết dịnh trực tiếp hành vi của doanh nghiệp
+21|A|Khi phân tích số liệu thu nhập ở các doanh nghiệp có quy mô khác nhau, nhà nghiên cứu muốn tìm quan hệ bản chất giữa người lao động và người sử dụng lao động. Cách xử lý nào phù hợp nhất?|A:Tách các khác biệt ngẫu nhiên, giữ lại quan hệ kinh tê chủ yêu và kiêm tra băng thực tiêr||B:Gộp tât cả doanh nghiệp thành một mẫu, lây thu nhập bình quân làm kết luận về bản chấ||C:Chọn một doanh nghiệp có lợi nhuận điển hình và coi kết quả đó là quy luật chung||D:Loại bỏ khác biệt về sở hữu và phân phối để chỉ so sánh mức thu nhập quan sát được
+22|C|Theo C.Mác, hai điều kiện ra đời của sản xuất hàng hóa là gì?|A:Chuyên môn hóa sản xuất và sự xuất hiện của tiền giấy||B:Tách biệt về sở hữu và sự phát triển của tín dụng ngân hàng||C:Phân công lao động xã hội và sự tách biệt về mặt kinh tế giữa các chủ thể sản xuất||D:Phân công lao động xã hội và sự thống nhất về sở hữu giữa các chủ thể
+23|B|Hàng hóa có hai thuộc tính nào?|A:Giá cả và lợi nhuận||B:Giá trị sử dụng và giá trị||C:Giá trị và giá cả||D:Công dụng và chất lượng
+24|C|Giá trị sử dụng của hàng hóa là gì?|A:Tỷ lệ trao đôi giữa các hàng hóa||B:Sô tiên thu được khi bán hàng||C:Công dụng thỏa mãn nhu cầu của con người||D:Lao động xã hội kết tinh trong hàng hóa
+25|C|Giá trị hàng hóa là gì?|A:Công dụng của hàng hóa||B:Giá bán trên thị trường||C:Lao động xã hội của người sản xuất kết tinh trong hàng hóa||D:Hao phí lao động cá biệt bất kỳ
+26|A|Lao động cụ thế tạo ra yếu tố nào?|A:Giá trị sử dụng||B:Giá trị trao đổi||C:Giá trị||D:Giá cả
+27|B|Lao động trừu tượng tạo ra yếu tố nào?|A:Hình thức sản phẩm||B:Giá trị||C:Giá trị sử dụng||D:Công dụng vật chất
+28|B|Lượng giá trị hàng hóa được đo bằng gì?|A:Thời gian lao động cá biệt||B:Thời gian lao động xã hội cần thiết||C:Thời gian tiêu dùng||D:Thời gian lưu thông
+29|D|Khi năng suất lao động xã hội tăng, các yếu tố khác không đổi, giá trị đơn vị hàng hóa thế nào?|A:Không đối||B:Tăng theo tỷ lệ thuận||C:Tăng||D:Giảm
+30|A|Hình thái giá trị nào xuất hiện khi mọi hàng hóa biếu hiện giá trị ở một hàng hóa làm vật ngang giá chung?|A:Hình thái chung của giá trị||B:Hình thái giá trị mở rộng||C:Hình thái giá trị giản đơn||D:Hình thái giá trị ngẫu nhiên
+31|C|Bản chất của tiền tệ theo lý luận giá trị là gì?|A:Hàng hóa chỉ dùng để tiêu dùng||B:Công cụ phân phối hiện vật||C:Hàng hóa đặc biệt làm vật ngang giá chung||D:Chứng từ xác nhận quyền sở hữu vốn
+32|B|Giá cả hàng hóa là gì?|A:Lượng lao động cá biệt||B:Biểu hiện bằng tiền của giá trị hàng hóa||C:Toàn bộ lợi nhuận người bán||D:Biểu hiện vật chất của công dụng
+33|C|Khi tiền làm môi giới trực tiếp cho quá trình trao đổi hàng hóa, tiền thực hiện chức năng nào?|A:Thước đo giá trị||B:Phương tiện cất trữ||C:Phương tiện lưu thông||D:Tiền tệ thế giới
+34|A|Khi tiền được rút khỏi lưu thông để giữ lại dưới hình thái của cải, tiền thực hiện chức năng nào?|A:Phương tiện cất trữ||B:Thước đo giá trị||C:Phương tiện thanh toán||D:Phương tiện lưu thông
+35|C|Khi dùng tiền trả nợ, tiền thực hiện chức năng nào?|A:Phương tiện cất trữ||B:Tiền tệ thế giới||C:Phương tiện thanh toán||D:Thước đo giá trị
+36|A|Theo giáo trình, ở cấp độ cụ thế có thể quan sát được, thị trường được nhận diện như thế nào?|A:Chợ, cửa hàng, phòng giao dịch và các địa điêm mua bán||B:Kho vật tư, bãi nguyên liệu và các công cụ lao động||C:Bộ phận quản lý, điều hành và tổ chức nhân sự||D:Nhà xưởng, dây chuyền và các thiết bị sản xuất
+37|A|Cơ chế thị trường là hệ thống các quan hệ kinh tế mang đặc tính nào?|A:Tự điều chỉnh theo các quy luật kinh tế||B:Điều chỉnh theo thỏa thuận của một nhóm người mua||C:Điều chỉnh theo định mức hành chính||D:Điều chỉnh theo kế hoạch của từng doanh nghiệp
+38|B|Quy luật cơ bản của sản xuất và trao đổi hàng hóa là gì?|A:Quy luật giá trị thặng dư||B:Quy luật giá trị||C:Quy luật tích lũy tư bản||D:Quy luật lợi nhuận bình quân
+39|A|Quy luật nào phản ánh quan hệ giữa cung và cầu có khả năng thanh toán?|A:Quy luật cung - cầu||B:Quy luật giá trị thặng dư||C:Quy luật tuần hoàn tư bản||D:Quy luật tích lũy
+40|C|Quy luật nào chi phối sự ganh đua giữa các chủ thể kinh tế nhằm giành điều kiện thuận lợi trong sản xuất, tiêu thụ?|A:Quy luật lợi nhuận bình quân||B:Quy luật tích lũy tư bản||C:Quy luật cạnh tranh||D:Quy luật lưu thông tiền tệ
+41|A|Chủ thể trực tiếp tạo ra hàng hóa, dịch vụ là ai?|A:Người sản xuất||B:Người tiêu dùng||C:Cơ quan quản lý||D:Chủ thể môi giới
+42|D|Chủ thể thực hiện quản lý vĩ mô nền kinh tế thị trường là ai?|A:Người sản xuất||B:Tô chức môi giới||C:Người tiêu dùng||D:Nhà nước
+43|D|Vì sao sản phẩm tự làm để tiêu dùng không nhất thiết là hàng hóa?|A:Không chứa lao động||B:Không có hao phí vật chất||C:Không có công dụng||D:Không được sản xuất nhằm trao đổi
+44|B|Vì sao phân công lao động trong nội bộ một doanh nghiệp chưa đủ làm cho mọi sản phẩm trung gian trở thành hàng hóa?|A:Vì cần có sự khác nhau về công dụng của các sản phẩm||B:Vì cần có sự tách biệt về kinh tế giữa các chủ thể trao đổi||C:Vì cần có sự khác biệt về trình độ kỹ thuật giữa các bộ phận||D:Vì cần có sự chênh lệch về tiền công giữa các bộ phận
+45|B|Vì sao hàng hóa khác công dụng có thể trao đổi với nhau?|A:Đều có cùng nguyên liệu||B:Đều có giá trị do lao động xã hội tạo ra||C:Đều có cùng công dụng||D:Đều có cùng giá bán
+46|D|Tính hai mặt của lao động sản xuất hàng hóa giải thích vấn đề gì?|A:Cơ cấu sở hữu doanh nghiệp||B:Cơ chế hình thành thuế||C:Nguồn gốc lãi suất ngân hàng||D:Nguồn gốc hai thuộc tính của hàng hóa
+47|B|Vì sao mâu thuẫn giữa lao động tư nhân và lao động xã hội có thế làm cho người sản xuât hàng hóa bị thua lỗ?|A:Vì công dụng của sản phâm không phụ thuộc nhu câu xã hội||B:Vì lao động cá biệt có thể không được xã hội thừa nhận đầy đủ||C:Vì lao động xã hội luôn lớn hơn lao động cá biệt của mỗi người||D:Vì mọi sản phẩm làm ra đều được trao đổi theo hao phí cá biệt
+48|D|Vì sao hao phí cá biệt không trực tiếp quyết định giá trị xã hội?|A:Giá trị được xác định bởi doanh nghiệp có hao phí cao nhất||B:Giá trị do người bán tự quyết định||C:Giá trị chỉ phụ thuộc nhu cầu||D:Giá trị được xác định bởi thời gian lao động xã hội cần thiết
+49|B|Vì sao tăng năng suất xã hội làm giảm giá trị đơn vị hàng hóa?|A:Công dụng sản phẩm giảm||B:Thời gian lao động xã hội cần thiết cho mỗi đơn vị giảm||C:Cường độ lao động luôn giảm||D:Tổng thời gian làm việc luôn giảm
+50|A|Tăng cường độ khác tăng năng suất ở điểm nà0?|A:Tăng hao phí lao động trong cùng thời gian||B:Giảm hao phí lao động trên mỗi đơn vị sản phẩm||C:Chỉ làm thay đổi công dụng sản phẩm||D:Không làm thay đổi tông hao phí lao động
+    `.trim();
+
+    /**
+     * Phân tích dữ liệu chuẩn (tách phương án bằng "||", hỗ trợ cả "|" đơn nếu có)
+     * Luôn đảm bảo đủ 4 khóa A, B, C, D cho mọi câu hỏi.
+     */
+    function parseQuestions(rawText) {
+      const lines = rawText
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter(Boolean);
+
+      return lines.map((line, index) => {
+        const firstPipe = line.indexOf('|');
+        const secondPipe = line.indexOf('|', firstPipe + 1);
+        const thirdPipe = line.indexOf('|', secondPipe + 1);
+
+        const idPart = firstPipe !== -1 ? line.slice(0, firstPipe).trim() : String(index + 1);
+        const correctPart =
+          firstPipe !== -1 && secondPipe !== -1
+            ? line.slice(firstPipe + 1, secondPipe).trim().toUpperCase()
+            : 'A';
+        const questionPart =
+          secondPipe !== -1 && thirdPipe !== -1
+            ? line.slice(secondPipe + 1, thirdPipe).trim()
+            : 'Câu hỏi';
+        const optionsRaw = thirdPipe !== -1 ? line.slice(thirdPipe + 1).trim() : '';
+
+        const options = {
+          A: '',
+          B: '',
+          C: '',
+          D: '',
+        };
+
+        // Tách theo "||" trước; nếu không có "||" thì tách theo "|"
+        const tokens = optionsRaw.includes('||')
+          ? optionsRaw.split('||')
+          : optionsRaw.split('|');
+
+        tokens.forEach((tok) => {
+          const cleaned = tok.trim();
+          const match = cleaned.match(/^([ABCD])\s*[:.]\s*(.*)$/i);
+          if (match) {
+            const key = match[1].toUpperCase();
+            options[key] = match[2].trim();
+          }
+        });
+
+        return {
+          id: Number(idPart) || index + 1,
+          correct: ['A', 'B', 'C', 'D'].includes(correctPart) ? correctPart : 'A',
+          question: questionPart,
+          options,
+        };
+      });
+    }
+
+    const ALL_QUESTIONS = parseQuestions(RAW_QUESTIONS_DATA);
+
+    const state = {
+      mode: 'practice',
+      isSubmitted: false,
+      isShuffled: false,
+      isWrongSubset: false,
+      activeIds: ALL_QUESTIONS.map((q) => q.id),
+      currentIndex: 0,
+      answers: {},
+      flagged: {},
+      navFilter: 'all',
+      secondsElapsed: 0,
+      isPaused: false,
+      isTimerHidden: false,
+    };
+
+    let timerInterval = null;
+    let confirmCallback = null;
+
+    function getQuestionById(id) {
+      return ALL_QUESTIONS.find((q) => q.id === id);
+    }
+
+    function getCurrentQuestion() {
+      const id = state.activeIds[state.currentIndex];
+      return getQuestionById(id);
+    }
+
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const text = document.getElementById('toastText');
+      text.textContent = message;
+      toast.classList.remove('opacity-0');
+      clearTimeout(toast._timeout);
+      toast._timeout = setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      confirmCallback = onConfirm;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!state.isPaused && !state.isSubmitted) {
+          state.secondsElapsed += 1;
+          updateTimerUI();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('timerDisplay');
+      const pauseBtn = document.getElementById('togglePauseBtn');
+
+      display.textContent = state.isTimerHidden ? '••:••' : formatTime(state.secondsElapsed);
+
+      if (state.isPaused) {
+        pauseBtn.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        `;
+        pauseBtn.title = 'Tiếp tục đếm giờ';
+      } else {
+        pauseBtn.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        `;
+        pauseBtn.title = 'Tạm dừng đếm giờ';
+      }
+    }
+
+    function computeStats() {
+      const total = state.activeIds.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+      const wrongIds = [];
+
+      state.activeIds.forEach((id) => {
+        const q = getQuestionById(id);
+        const userAns = state.answers[id];
+        if (userAns) {
+          answered += 1;
+          if (userAns === q.correct) {
+            correct += 1;
+          } else {
+            wrong += 1;
+            wrongIds.push(id);
+          }
+        }
+      });
+
+      const score10 = total > 0 ? (correct / total) * 10 : 0;
+      return {
+        total,
+        answered,
+        unanswered: total - answered,
+        correct,
+        wrong,
+        wrongIds,
+        score10,
+      };
+    }
+
+    function renderAll() {
+      const stats = computeStats();
+      const canRevealAnswers = state.mode === 'practice' || state.isSubmitted;
+
+      document.getElementById('progressText').textContent = `${stats.answered}/${stats.total}`;
+      document.getElementById('scoreText').textContent = canRevealAnswers ? stats.score10.toFixed(1) : '—';
+
+      const pct = stats.total > 0 ? Math.round((stats.answered / stats.total) * 100) : 0;
+      document.getElementById('progressPercent').textContent = `${pct}% (${stats.answered}/${stats.total} câu)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      const practiceBtn = document.getElementById('modePracticeBtn');
+      const examBtn = document.getElementById('modeExamBtn');
+      if (state.mode === 'practice') {
+        practiceBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-xs transition';
+        examBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      } else {
+        examBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-xs transition';
+        practiceBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      }
+
+      const reviewWrongBtn = document.getElementById('reviewWrongOnlyBtn');
+      if (canRevealAnswers && stats.wrong > 0 && !state.isWrongSubset) {
+        reviewWrongBtn.classList.remove('hidden');
+        document.getElementById('wrongCountBadge').textContent = stats.wrong;
+      } else {
+        reviewWrongBtn.classList.add('hidden');
+      }
+
+      const subsetBanner = document.getElementById('subsetBanner');
+      if (state.isWrongSubset) {
+        subsetBanner.classList.remove('hidden');
+        document.getElementById('subsetBannerText').textContent = `Đang ôn tập lại ${state.activeIds.length} câu bạn đã làm sai.`;
+      } else {
+        subsetBanner.classList.add('hidden');
+      }
+
+      const shuffleBtn = document.getElementById('shuffleBtn');
+      const shuffleLabel = document.getElementById('shuffleBtnLabel');
+      if (state.isShuffled) {
+        shuffleBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 border border-indigo-200 text-indigo-700 transition';
+        shuffleLabel.textContent = 'Đang đảo câu';
+      } else {
+        shuffleBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition';
+        shuffleLabel.textContent = 'Đảo câu hỏi';
+      }
+
+      const submitBtnLabel = document.getElementById('submitBtnLabel');
+      if (state.isSubmitted) {
+        submitBtnLabel.textContent = 'Xem bảng điểm';
+      } else if (state.mode === 'exam') {
+        submitBtnLabel.textContent = 'Nộp bài thi';
+      } else {
+        submitBtnLabel.textContent = 'Tổng kết kết quả';
+      }
+
+      renderCurrentQuestionCard();
+      renderNavigatorPanels();
+    }
+
+    /**
+     * Render thẻ câu hỏi và luôn hiển thị rõ ràng cả 4 đáp án A, B, C, D
+     */
+    function renderCurrentQuestionCard() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      const userAns = state.answers[q.id];
+      const isFlagged = !!state.flagged[q.id];
+      const isAnswered = !!userAns;
+      const isCorrect = userAns === q.correct;
+      const revealAnswer = (state.mode === 'practice' && isAnswered) || state.isSubmitted;
+
+      document.getElementById('questionBadge').textContent = `Câu ${state.currentIndex + 1} / ${state.activeIds.length}`;
+      const origBadge = document.getElementById('originalNumBadge');
+      if (state.isShuffled || state.isWrongSubset) {
+        origBadge.textContent = `Câu gốc #${q.id}`;
+        origBadge.classList.remove('hidden');
+      } else {
+        origBadge.classList.add('hidden');
+      }
+
+      const statusPill = document.getElementById('statusPill');
+      if (revealAnswer) {
+        statusPill.classList.remove('hidden');
+        if (!isAnswered) {
+          statusPill.className = 'inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600';
+          statusPill.textContent = 'Chưa chọn đáp án';
+        } else if (isCorrect) {
+          statusPill.className = 'inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800';
+          statusPill.textContent = 'Trả lời đúng';
+        } else {
+          statusPill.className = 'inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-100 text-rose-800';
+          statusPill.textContent = 'Trả lời sai';
+        }
+      } else if (isAnswered) {
+        statusPill.classList.remove('hidden');
+        statusPill.className = 'inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-100 text-indigo-800';
+        statusPill.textContent = `Đã chọn ${userAns}`;
+      } else {
+        statusPill.classList.add('hidden');
+      }
+
+      const flagBtn = document.getElementById('flagBtn');
+      const flagLabel = document.getElementById('flagBtnLabel');
+      if (isFlagged) {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-100 border border-amber-300 text-amber-800 transition';
+        flagLabel.textContent = 'Đã đánh dấu';
+      } else {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 transition';
+        flagLabel.textContent = 'Đánh dấu xem lại';
+      }
+
+      document.getElementById('questionText').textContent = q.question;
+
+      const optionsList = document.getElementById('optionsList');
+      optionsList.innerHTML = '';
+
+      const CHOICE_KEYS = ['A', 'B', 'C', 'D'];
+      CHOICE_KEYS.forEach((key) => {
+        const optionText = q.options[key] ?? '';
+        const isSelected = userAns === key;
+        const isRightOption = q.correct === key;
+
+        let cardClass = 'border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-900 opacity-100 visible';
+        let badgeClass = 'bg-slate-100 text-slate-800 border-slate-300 group-hover:bg-indigo-100 group-hover:text-indigo-700';
+        let trailingIcon = '';
+
+        if (revealAnswer) {
+          if (isRightOption) {
+            cardClass = 'border-emerald-500 bg-emerald-50/90 text-emerald-950 ring-1 ring-emerald-500 opacity-100 visible';
+            badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+            trailingIcon = `
+              <span class="ml-auto shrink-0 inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                Đáp án đúng
+              </span>
+            `;
+          } else if (isSelected && !isRightOption) {
+            cardClass = 'border-rose-500 bg-rose-50/90 text-rose-950 ring-1 ring-rose-500 opacity-100 visible';
+            badgeClass = 'bg-rose-600 text-white border-rose-600';
+            trailingIcon = `
+              <span class="ml-auto shrink-0 inline-flex items-center gap-1 text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-1 rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+                Bạn chọn
+              </span>
+            `;
+          } else {
+            cardClass = 'border-slate-200 bg-white text-slate-700 opacity-100 visible';
+            badgeClass = 'bg-slate-100 text-slate-600 border-slate-200';
+          }
+        } else if (isSelected) {
+          cardClass = 'border-indigo-600 bg-indigo-50/80 text-indigo-950 ring-1 ring-indigo-600 opacity-100 visible';
+          badgeClass = 'bg-indigo-600 text-white border-indigo-600';
+          trailingIcon = `
+            <span class="ml-auto shrink-0 text-xs font-semibold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-md">
+              Đã chọn
+            </span>
+          `;
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+        btn.className = `group w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start sm:items-center gap-3.5 cursor-pointer ${cardClass}`;
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg border font-bold text-sm flex items-center justify-center shrink-0 transition ${badgeClass}">
+            ${key}
+          </span>
+          <span class="text-sm sm:text-base leading-snug font-medium flex-1 break-words">${optionText}</span>
+          ${trailingIcon}
+        `;
+        btn.addEventListener('click', () => handleSelectOption(key));
+        optionsList.appendChild(btn);
+      });
+
+      const feedbackBox = document.getElementById('feedbackBox');
+      if (revealAnswer) {
+        feedbackBox.classList.remove('hidden');
+        if (!isAnswered) {
+          feedbackBox.className = 'mt-5 p-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-sm';
+          feedbackBox.innerHTML = `Bạn chưa chọn phương án nào cho câu này. Đáp án đúng là <strong class="text-emerald-700">${q.correct}. ${q.options[q.correct]}</strong>.`;
+        } else if (isCorrect) {
+          feedbackBox.className = 'mt-5 p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-sm flex items-center gap-2.5';
+          feedbackBox.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span><strong>Chính xác!</strong> Đáp án đúng là <strong>${q.correct}. ${q.options[q.correct]}</strong>.</span>
+          `;
+        } else {
+          feedbackBox.className = 'mt-5 p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-900 text-sm flex items-start gap-2.5';
+          feedbackBox.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+              <div><strong>Chưa chính xác.</strong> Bạn đã chọn phương án <strong>${userAns}</strong>.</div>
+              <div class="mt-1">Đáp án đúng là: <strong class="text-emerald-700">${q.correct}. ${q.options[q.correct]}</strong></div>
+            </div>
+          `;
+        }
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      document.getElementById('prevBtn').disabled = state.currentIndex === 0;
+      document.getElementById('nextBtn').disabled = state.currentIndex >= state.activeIds.length - 1;
+    }
+
+    function buildNavigatorHTML() {
+      const stats = computeStats();
+      const canRevealAnswers = state.mode === 'practice' || state.isSubmitted;
+      const flaggedCount = state.activeIds.filter((id) => state.flagged[id]).length;
+
+      const filters = [
+        { key: 'all', label: `Tất cả (${stats.total})` },
+        { key: 'unanswered', label: `Chưa làm (${stats.unanswered})` },
+        { key: 'wrong', label: `Làm sai (${canRevealAnswers ? stats.wrong : 0})`, disabled: !canRevealAnswers },
+        { key: 'flagged', label: `Đánh dấu (${flaggedCount})` },
+      ];
+
+      const filterButtonsHTML = filters
+        .map((f) => {
+          const isActive = state.navFilter === f.key;
+          const activeClass = isActive
+            ? 'bg-indigo-600 text-white border-indigo-600'
+            : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+          const disabledAttr = f.disabled ? 'disabled title="Chuyển sang chế độ Luyện tập hoặc Nộp bài để lọc câu sai"' : '';
+          return `
+            <button type="button" data-filter="${f.key}" ${disabledAttr}
+              class="nav-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium border transition disabled:opacity-40 disabled:cursor-not-allowed ${activeClass}">
+              ${f.label}
+            </button>
+          `;
+        })
+        .join('');
+
+      let visibleCount = 0;
+      const gridItemsHTML = state.activeIds
+        .map((id, idx) => {
+          const q = getQuestionById(id);
+          const userAns = state.answers[id];
+          const isAnswered = !!userAns;
+          const isCorrect = userAns === q.correct;
+          const isFlagged = !!state.flagged[id];
+          const isCurrent = idx === state.currentIndex;
+
+          if (state.navFilter === 'unanswered' && isAnswered) return '';
+          if (state.navFilter === 'wrong' && (!canRevealAnswers || !isAnswered || isCorrect)) return '';
+          if (state.navFilter === 'flagged' && !isFlagged) return '';
+
+          visibleCount += 1;
+
+          let btnStyle = 'bg-white border-slate-200 text-slate-700 hover:border-indigo-400';
+          if (canRevealAnswers && isAnswered) {
+            btnStyle = isCorrect
+              ? 'bg-emerald-500 border-emerald-600 text-white font-bold'
+              : 'bg-rose-500 border-rose-600 text-white font-bold';
+          } else if (isAnswered) {
+            btnStyle = 'bg-indigo-600 border-indigo-600 text-white font-bold';
+          }
+
+          const ringStyle = isCurrent ? 'ring-2 ring-offset-2 ring-indigo-600 scale-105 z-10' : '';
+          const flagDot = isFlagged
+            ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white"></span>'
+            : '';
+
+          return `
+            <button type="button" data-index="${idx}"
+              class="nav-grid-item relative h-9 rounded-lg border text-xs font-semibold flex items-center justify-center transition ${btnStyle} ${ringStyle}">
+              ${id}
+              ${flagDot}
+            </button>
+          `;
+        })
+        .join('');
+
+      const emptyFilterMsg =
+        visibleCount === 0
+          ? `<div class="col-span-full py-6 text-center text-xs text-slate-400">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>`
+          : '';
+
+      return `
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-slate-900">Bảng điều hướng câu hỏi</h3>
+          <span class="text-xs text-slate-500">${stats.answered}/${stats.total} đã làm</span>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 mb-3.5">
+          ${filterButtonsHTML}
+        </div>
+
+        <div class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-[52vh] overflow-y-auto p-1">
+          ${gridItemsHTML}
+          ${emptyFilterMsg}
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block"></span>
+            <span>Chưa làm</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span>
+            <span>Đã chọn (Thi thử)</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>
+            <span>Làm đúng</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span>
+            <span>Làm sai</span>
+          </div>
+          <div class="flex items-center gap-1.5 col-span-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+            <span>Đánh dấu cờ xem lại</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNavigatorPanels() {
+      const html = buildNavigatorHTML();
+      const desktopContainer = document.getElementById('desktopNavigatorContainer');
+      const mobileContainer = document.getElementById('mobileNavigatorContainer');
+
+      desktopContainer.innerHTML = html;
+      mobileContainer.innerHTML = html;
+
+      [desktopContainer, mobileContainer].forEach((container) => {
+        container.querySelectorAll('.nav-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.navFilter = btn.dataset.filter;
+            renderNavigatorPanels();
+          });
+        });
+
+        container.querySelectorAll('.nav-grid-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.currentIndex = Number(btn.dataset.index);
+            closeMobileDrawer();
+            renderAll();
+          });
+        });
+      });
+    }
+
+    function handleSelectOption(optionKey) {
+      if (!['A', 'B', 'C', 'D'].includes(optionKey)) return;
+      if (state.isSubmitted) {
+        showToast('Bài đã nộp. Bấm "Làm lại từ đầu" để chọn lại đáp án.');
+        return;
+      }
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      state.answers[q.id] = optionKey;
+      renderAll();
+    }
+
+    function toggleFlagCurrent() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+      if (state.flagged[q.id]) {
+        delete state.flagged[q.id];
+        showToast(`Đã bỏ đánh dấu Câu ${q.id}`);
+      } else {
+        state.flagged[q.id] = true;
+        showToast(`Đã đánh dấu xem lại Câu ${q.id}`);
+      }
+      renderAll();
+    }
+
+    function switchMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+      if (newMode === 'exam' && state.navFilter === 'wrong' && !state.isSubmitted) {
+        state.navFilter = 'all';
+      }
+      showToast(
+        newMode === 'practice'
+          ? 'Đã chuyển sang chế độ Luyện tập (Xem đáp án ngay)'
+          : 'Đã chuyển sang chế độ Thi thử (Nộp bài mới chấm)'
+      );
+      renderAll();
+    }
+
+    function toggleShuffle() {
+      state.isShuffled = !state.isShuffled;
+      const currentQ = getCurrentQuestion();
+
+      if (state.isShuffled) {
+        const arr = [...state.activeIds];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        state.activeIds = arr;
+        showToast('Đã đảo ngẫu nhiên thứ tự câu hỏi');
+      } else {
+        state.activeIds = [...state.activeIds].sort((a, b) => a - b);
+        showToast('Đã khôi phục thứ tự câu hỏi gốc');
+      }
+
+      if (currentQ) {
+        const newIdx = state.activeIds.indexOf(currentQ.id);
+        state.currentIndex = newIdx >= 0 ? newIdx : 0;
+      } else {
+        state.currentIndex = 0;
+      }
+      renderAll();
+    }
+
+    function startWrongSubsetPractice() {
+      const stats = computeStats();
+      if (stats.wrongIds.length === 0) {
+        showToast('Bạn chưa có câu làm sai nào!');
+        return;
+      }
+      stats.wrongIds.forEach((id) => {
+        delete state.answers[id];
+      });
+      state.activeIds = [...stats.wrongIds];
+      state.currentIndex = 0;
+      state.isWrongSubset = true;
+      state.isSubmitted = false;
+      state.mode = 'practice';
+      state.navFilter = 'all';
+      closeSummaryModal();
+      showToast(`Bắt đầu ôn tập lại ${state.activeIds.length} câu làm sai`);
+      renderAll();
+    }
+
+    function exitWrongSubset() {
+      state.isWrongSubset = false;
+      const baseIds = ALL_QUESTIONS.map((q) => q.id);
+      if (state.isShuffled) {
+        for (let i = baseIds.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [baseIds[i], baseIds[j]] = [baseIds[j], baseIds[i]];
+        }
+      }
+      state.activeIds = baseIds;
+      state.currentIndex = 0;
+      state.navFilter = 'all';
+      renderAll();
+    }
+
+    function resetAllProgress() {
+      state.answers = {};
+      state.flagged = {};
+      state.isSubmitted = false;
+      state.isWrongSubset = false;
+      state.navFilter = 'all';
+      state.secondsElapsed = 0;
+      state.isPaused = false;
+
+      const baseIds = ALL_QUESTIONS.map((q) => q.id);
+      if (state.isShuffled) {
+        for (let i = baseIds.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [baseIds[i], baseIds[j]] = [baseIds[j], baseIds[i]];
+        }
+      }
+      state.activeIds = baseIds;
+      state.currentIndex = 0;
+      closeSummaryModal();
+      updateTimerUI();
+      showToast('Đã làm mới toàn bộ bài ôn tập');
+      renderAll();
+    }
+
+    function submitAndShowSummary() {
+      const stats = computeStats();
+
+      if (!state.isSubmitted && stats.unanswered > 0) {
+        openConfirmModal(
+          'Nộp bài & Chấm điểm',
+          `Bạn còn ${stats.unanswered}/${stats.total} câu chưa chọn đáp án. Bạn có chắc chắn muốn nộp bài ngay bây giờ không?`,
+          () => {
+            finalizeSubmission();
+          }
+        );
+        return;
+      }
+
+      finalizeSubmission();
+    }
+
+    function finalizeSubmission() {
+      state.isSubmitted = true;
+      renderAll();
+
+      const stats = computeStats();
+      const accuracy = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
+
+      document.getElementById('summaryScore10').textContent = stats.score10.toFixed(2);
+      document.getElementById('summaryAccuracy').textContent = `Tỷ lệ trả lời đúng: ${accuracy}% (${stats.correct}/${stats.total} câu)`;
+      document.getElementById('sumCorrect').textContent = stats.correct;
+      document.getElementById('sumWrong').textContent = stats.wrong;
+      document.getElementById('sumUnanswered').textContent = stats.unanswered;
+      document.getElementById('sumTime').textContent = formatTime(state.secondsElapsed);
+
+      const retryWrongBtn = document.getElementById('sumRetryWrongBtn');
+      if (stats.wrong > 0) {
+        retryWrongBtn.classList.remove('hidden');
+        retryWrongBtn.textContent = `Ôn lại ${stats.wrong} câu sai`;
+      } else {
+        retryWrongBtn.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('summaryModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSummaryModal() {
+      const modal = document.getElementById('summaryModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openMobileDrawer() {
+      const backdrop = document.getElementById('mobileDrawerBackdrop');
+      const panel = document.getElementById('mobileDrawerPanel');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        panel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeMobileDrawer() {
+      const backdrop = document.getElementById('mobileDrawerBackdrop');
+      const panel = document.getElementById('mobileDrawerPanel');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 200);
+    }
+
+    function handleKeyboardShortcuts(e) {
+      if (
+        !document.getElementById('confirmModal').classList.contains('hidden') ||
+        !document.getElementById('summaryModal').classList.contains('hidden')
+      ) {
+        if (e.key === 'Escape') {
+          closeConfirmModal();
+          closeSummaryModal();
+        }
+        return;
+      }
+
+      const key = e.key.toUpperCase();
+      if (key === 'A' || key === '1') {
+        handleSelectOption('A');
+      } else if (key === 'B' || key === '2') {
+        handleSelectOption('B');
+      } else if (key === 'C' || key === '3') {
+        handleSelectOption('C');
+      } else if (key === 'D' || key === '4') {
+        handleSelectOption('D');
+      } else if (e.key === 'ArrowLeft') {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          renderAll();
+        }
+      } else if (e.key === 'ArrowRight') {
+        if (state.currentIndex < state.activeIds.length - 1) {
+          state.currentIndex += 1;
+          renderAll();
+        }
+      } else if (key === 'F') {
+        toggleFlagCurrent();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('modePracticeBtn').addEventListener('click', () => switchMode('practice'));
+      document.getElementById('modeExamBtn').addEventListener('click', () => switchMode('exam'));
+
+      document.getElementById('togglePauseBtn').addEventListener('click', () => {
+        state.isPaused = !state.isPaused;
+        updateTimerUI();
+      });
+      document.getElementById('toggleTimerVisBtn').addEventListener('click', () => {
+        state.isTimerHidden = !state.isTimerHidden;
+        updateTimerUI();
+      });
+
+      document.getElementById('shuffleBtn').addEventListener('click', toggleShuffle);
+      document.getElementById('reviewWrongOnlyBtn').addEventListener('click', startWrongSubsetPractice);
+      document.getElementById('exitSubsetBtn').addEventListener('click', exitWrongSubset);
+      document.getElementById('resetAllBtn').addEventListener('click', () => {
+        openConfirmModal(
+          'Làm lại từ đầu',
+          'Toàn bộ đáp án đã chọn, đánh dấu cờ và thời gian hiện tại sẽ được đặt lại về 0. Bạn muốn tiếp tục?',
+          resetAllProgress
+        );
+      });
+      document.getElementById('submitBtn').addEventListener('click', submitAndShowSummary);
+
+      document.getElementById('flagBtn').addEventListener('click', toggleFlagCurrent);
+      document.getElementById('prevBtn').addEventListener('click', () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex -= 1;
+          renderAll();
+        }
+      });
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        if (state.currentIndex < state.activeIds.length - 1) {
+          state.currentIndex += 1;
+          renderAll();
+        }
+      });
+
+      document.getElementById('openDrawerBtn').addEventListener('click', openMobileDrawer);
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeMobileDrawer);
+      document.getElementById('mobileDrawerBackdrop').addEventListener('click', closeMobileDrawer);
+
+      document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirmModal);
+      document.getElementById('confirmAcceptBtn').addEventListener('click', () => {
+        const cb = confirmCallback;
+        closeConfirmModal();
+        if (typeof cb === 'function') cb();
+      });
+
+      document.getElementById('sumReviewDetailBtn').addEventListener('click', closeSummaryModal);
+      document.getElementById('sumRetryWrongBtn').addEventListener('click', startWrongSubsetPractice);
+      document.getElementById('sumRestartBtn').addEventListener('click', resetAllProgress);
+
+      window.addEventListener('keydown', handleKeyboardShortcuts);
+
+      updateTimerUI();
+      startTimer();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
