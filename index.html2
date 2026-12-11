@@ -1,0 +1,3101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Kinh Tế Chính Trị Mác – Lênin (300 Câu — 6 Phần)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.04)',
+            soft: '0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom scrollbar for smooth academic reading */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-card {
+      animation: fadeSlideUp 0.18s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col">
+
+  <!-- TOP APPLICATION HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-card">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 pb-2.5">
+      <!-- Brand & Live Telemetry Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base md:text-lg font-bold text-slate-900 leading-tight truncate">
+              Ôn Tập Kinh Tế Chính Trị Mác – Lênin (300 Câu — 6 Phần)
+            </h1>
+            <p id="activePartSubtitle" class="text-xs text-slate-500 truncate mt-0.5">
+              Phần 1 (Câu 1–50): Đối tượng, phương pháp, chức năng &amp; Hàng hóa, thị trường
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 ml-auto">
+          <!-- Timer Pill -->
+          <div class="flex items-center gap-1.5 bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-slate-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-700 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timerDisplay" class="font-semibold tabular-nums">00:00</span>
+            <button id="togglePauseBtn" type="button" title="Tạm dừng / Tiếp tục đồng hồ" class="p-1 rounded-lg hover:bg-slate-200 text-slate-600 transition"></button>
+          </div>
+
+          <!-- Answered Progress Badge -->
+          <div class="bg-blue-50 border border-blue-200 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-blue-800 tabular-nums">
+            <span class="hidden md:inline font-normal text-blue-700">Đã làm: </span>
+            <span id="headerProgress">0/50</span>
+          </div>
+
+          <!-- Score Badge -->
+          <div class="bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-800 tabular-nums">
+            <span class="hidden md:inline font-normal text-emerald-700">Điểm: </span>
+            <span id="headerScore">—</span>
+          </div>
+
+          <!-- Mobile Drawer Trigger -->
+          <button id="openDrawerBtn" type="button" class="lg:hidden inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+            </svg>
+            <span>Câu hỏi</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 6-PART SELECTOR TABS -->
+      <nav id="partTabsContainer" aria-label="Chọn phần ôn tập" class="mt-3 pt-2.5 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 sm:gap-2"></nav>
+    </div>
+  </header>
+
+  <!-- SUB-TOOLBAR: MODE SWITCHER, ANSWER VISIBILITY, WRONG RETRY & RESET -->
+  <div class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Study Mode Segmented Switch -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Chế độ ôn tập">
+          <button id="modePracticeBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            Luyện tập
+          </button>
+          <button id="modeExamBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            Thi thử
+          </button>
+        </div>
+
+        <!-- Practice mode answer visibility toggle -->
+        <button id="toggleAnswerRevealBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <span id="toggleAnswerRevealLabel">Hiện/Ẩn đáp án: Bật</span>
+        </button>
+      </div>
+
+      <!-- Action Buttons: Retry Wrong, Reset Part / All, Submit -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="retryWrongBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Làm lại câu sai (<span id="wrongActionCount">0</span>)</span>
+        </button>
+
+        <button id="resetPartBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition">
+          <span>Xóa phần này</span>
+        </button>
+
+        <button id="resetAllPartsBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 transition">
+          <span>Xóa cả 6 phần</span>
+        </button>
+
+        <button id="submitPartBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white shadow-sm transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="submitPartBtnLabel">Nộp bài</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WRONG-ONLY SUBSET BANNER (WHEN ACTIVE) -->
+  <div id="wrongSubsetBanner" class="hidden bg-amber-50 border-b border-amber-200 px-3 sm:px-6 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-amber-900">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>
+        <span id="wrongSubsetBannerText">Đang chế độ làm lại các câu sai của phần hiện tại.</span>
+      </div>
+      <button id="exitWrongSubsetBtn" type="button" class="font-semibold underline hover:text-amber-950">
+        Xem đủ 50 câu của phần
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT / PRIMARY COLUMN: PROGRESS BAR + ACTIVE QUESTION CARD -->
+      <section class="lg:col-span-8 space-y-4">
+        <!-- Part Completion Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-card">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-2">
+            <span id="partProgressLabel" class="font-medium text-slate-700">Tiến độ Phần 1 (Câu 1–50)</span>
+            <span id="partProgressPct" class="font-bold text-blue-700 tabular-nums">0% (0/50)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="partProgressBar" class="h-full bg-blue-700 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <article id="questionCard" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 md:p-7 shadow-card animate-card">
+          <!-- Card Top Meta & Flag Button -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="questionIndexBadge" class="inline-flex items-center px-3 py-1 rounded-xl text-xs sm:text-sm font-bold bg-blue-50 text-blue-800 border border-blue-200 tabular-nums">
+                Câu 1 / 50
+              </span>
+              <span id="questionGlobalBadge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 tabular-nums">
+                Câu #1
+              </span>
+              <span id="questionResultBadge" class="hidden inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold"></span>
+            </div>
+
+            <button id="flagQuestionBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+              </svg>
+              <span id="flagQuestionLabel">Đánh dấu (F)</span>
+            </button>
+          </div>
+
+          <!-- Question Prompt -->
+          <h2 id="questionPrompt" class="text-base sm:text-lg md:text-xl font-semibold text-slate-900 leading-relaxed mb-6">
+            Đang tải câu hỏi...
+          </h2>
+
+          <!-- Explicit 4 Options List (A, B, C, D) -->
+          <div id="optionsContainer" class="space-y-3" role="radiogroup" aria-label="Các phương án trả lời"></div>
+
+          <!-- Immediate / Graded Explanation & Answer Box -->
+          <div id="answerFeedbackBox" class="hidden mt-5 p-4 rounded-xl border text-sm leading-relaxed"></div>
+
+          <!-- Card Footer Navigation -->
+          <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+            <button id="prevQuestionBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-700 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Câu trước</span>
+            </button>
+
+            <div class="hidden sm:flex items-center gap-1.5 text-xs text-slate-400">
+              <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono">A–D</kbd>
+              <span>hoặc</span>
+              <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono">1–4</kbd>
+              <span class="mx-1">•</span>
+              <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono">← →</kbd>
+              <span class="mx-1">•</span>
+              <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-slate-600 font-mono">F</kbd>
+            </div>
+
+            <button id="nextQuestionBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-700 hover:bg-blue-800 disabled:opacity-40 disabled:pointer-events-none text-white shadow-sm transition">
+              <span>Câu tiếp</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- RIGHT COLUMN: DESKTOP QUESTION NAVIGATOR (1-50 FOR ACTIVE PART) -->
+      <aside class="hidden lg:block lg:col-span-4 sticky top-36">
+        <div id="desktopNavigatorMount" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-card"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- MOBILE SLIDE-OVER QUESTION NAVIGATOR DRAWER -->
+  <div id="mobileDrawerBackdrop" class="fixed inset-0 z-40 bg-slate-900/45 hidden lg:hidden"></div>
+  <div id="mobileDrawerPanel" class="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-white shadow-2xl transform translate-x-full transition-transform duration-200 ease-out flex flex-col lg:hidden">
+    <div class="px-4 py-3.5 border-b border-slate-200 flex items-center justify-between">
+      <h3 class="font-bold text-slate-900 text-sm sm:text-base">Danh sách câu hỏi theo phần</h3>
+      <button id="closeDrawerBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500" aria-label="Đóng bảng câu hỏi">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div id="mobileNavigatorMount" class="p-4 overflow-y-auto flex-1"></div>
+  </div>
+
+  <!-- CONFIRMATION MODAL -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-soft">
+      <h3 id="confirmTitle" class="text-lg font-bold text-slate-900 mb-2">Xác nhận</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          Hủy
+        </button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white transition">
+          Xác nhận
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRADING / EXAM RESULT MODAL -->
+  <div id="resultModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 sm:p-7 shadow-soft my-auto">
+      <div class="text-center">
+        <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center mx-auto mb-3">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+          </svg>
+        </div>
+        <h2 id="resultModalTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">Kết Quả Bài Làm</h2>
+        <p id="resultModalPartName" class="text-xs sm:text-sm text-slate-500 mt-1"></p>
+
+        <div class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Điểm số (Thang 10)</div>
+          <div id="resultScore10" class="text-4xl sm:text-5xl font-extrabold text-blue-700 mt-1 tabular-nums">0.00</div>
+          <div id="resultPercentText" class="text-xs sm:text-sm font-medium text-slate-600 mt-1 tabular-nums">Tỷ lệ đúng: 0%</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-5">
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
+          <div class="text-xs text-emerald-700 font-medium">Đúng</div>
+          <div id="resultCorrectCount" class="text-lg font-bold text-emerald-800 mt-0.5 tabular-nums">0</div>
+        </div>
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-center">
+          <div class="text-xs text-rose-700 font-medium">Sai</div>
+          <div id="resultWrongCount" class="text-lg font-bold text-rose-800 mt-0.5 tabular-nums">0</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-center">
+          <div class="text-xs text-slate-600 font-medium">Chưa làm</div>
+          <div id="resultUnansweredCount" class="text-lg font-bold text-slate-800 mt-0.5 tabular-nums">0</div>
+        </div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-center">
+          <div class="text-xs text-amber-700 font-medium">Thời gian</div>
+          <div id="resultTimeTaken" class="text-lg font-bold text-amber-800 mt-0.5 tabular-nums">00:00</div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
+        <button id="resultReviewBtn" type="button" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
+          Xem chi tiết từng câu
+        </button>
+        <button id="resultRetryWrongBtn" type="button" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition">
+          Làm lại câu sai
+        </button>
+        <button id="resultRestartPartBtn" type="button" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-700 hover:bg-blue-800 text-white shadow-sm transition">
+          Làm lại phần này
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toastMessage" class="bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+  </div>
+
+  <script>
+    /**
+     * DỮ LIỆU CHÍNH XÁC 300 CÂU HỎI CHIA 6 PHẦN (MỖI PHẦN 50 CÂU)
+     * Cấu trúc mỗi câu hỏi: { id, part, question, options: { A, B, C, D }, answer }
+     */
+    const PARTS_META = [
+      { id: 1, title: 'Phần 1', range: 'Câu 1–50', subtitle: 'Phần 1 (Câu 1–50): Đối tượng, phương pháp, chức năng & Hàng hóa, thị trường' },
+      { id: 2, title: 'Phần 2', range: 'Câu 51–100', subtitle: 'Phần 2 (Câu 51–100): Giá trị hàng hóa, tiền tệ, quy luật thị trường & Giá trị thặng dư' },
+      { id: 3, title: 'Phần 3', range: 'Câu 101–150', subtitle: 'Phần 3 (Câu 101–150): Giá cả sản xuất, lợi nhuận, địa tô & Bài tập tư bản – giá trị thặng dư' },
+      { id: 4, title: 'Phần 4', range: 'Câu 151–200', subtitle: 'Phần 4 (Câu 151–200): Cạnh tranh, độc quyền, độc quyền nhà nước & Mô hình kinh tế Việt Nam' },
+      { id: 5, title: 'Phần 5', range: 'Câu 201–250', subtitle: 'Phần 5 (Câu 201–250): Kinh tế thị trường định hướng XHCN, phân phối & Quan hệ lợi ích kinh tế' },
+      { id: 6, title: 'Phần 6', range: 'Câu 251–300', subtitle: 'Phần 6 (Câu 251–300): Công nghiệp hóa, hiện đại hóa, kinh tế số, kinh tế xanh & Hội nhập quốc tế' },
+    ];
+
+    const EXAM_DATA = [
+      // ==================== PHẦN 1 (CÂU 1 - 50) ====================
+      {
+        id: 1, part: 1,
+        question: 'Thuật ngữ kinh tế chính trị xuất hiện lần đầu vào năm nào?',
+        options: { A: '1817', B: '1776', C: '1615', D: '1867' },
+        answer: 'C'
+      },
+      {
+        id: 2, part: 1,
+        question: 'Chủ nghĩa trọng thương tập trung nghiên cứu lĩnh vực nào?',
+        options: { A: 'Sản xuất nông nghiệp', B: 'Lưu thông hàng hóa', C: 'Phân phối thu nhập', D: 'Sản xuất công nghiệp' },
+        answer: 'B'
+      },
+      {
+        id: 3, part: 1,
+        question: 'Chủ nghĩa trọng nông coi lĩnh vực nào là lĩnh vực sản xuất duy nhất?',
+        options: { A: 'Nông nghiệp', B: 'Thương nghiệp', C: 'Công nghiệp', D: 'Tín dụng' },
+        answer: 'A'
+      },
+      {
+        id: 4, part: 1,
+        question: 'Ai là nhà kinh tế tiêu biểu đưa kinh tế chính trị trở thành môn học có hệ thống phạm trù ở thế kỷ XVIII?',
+        options: { A: 'Adam Smith', B: 'Thomas Mun', C: 'Antoine de Montchrétien', D: 'François Quesnay' },
+        answer: 'A'
+      },
+      {
+        id: 5, part: 1,
+        question: 'Hệ thống lý luận kinh tế chính trị của C. Mác và Ph.Ăngghen được thể hiện tập trung trong tác phẩm nào?',
+        options: { A: 'Bàn về của cải của các quốc gia', B: 'Bộ Tư bản', C: 'Những nguyên lý của kinh tế chính trị và thuế khóa', D: 'Biểu kinh tế' },
+        answer: 'B'
+      },
+      {
+        id: 6, part: 1,
+        question: 'Đối tượng nghiên cứu của kinh tế chính trị Mác - Lênin là gì?',
+        options: { A: 'Kỹ thuật sản xuất của từng ngành', B: 'Nghiệp vụ quản trị doanh nghiệp', C: 'Quan hệ xã hội của sản xuất và trao đổi trong liên hệ với lực lượng sản xuất và kiến trúc thượng tầng tương ứng', D: 'Hành vi tâm lý của người tiêu dùng' },
+        answer: 'C'
+      },
+      {
+        id: 7, part: 1,
+        question: 'Phương pháp nghiên cứu đặc thù của kinh tế chính trị Mác - Lênin là gì?',
+        options: { A: 'Điều tra mẫu', B: 'Hạch toán kế toán', C: 'Trừu tượng hóa khoa học', D: 'Thực nghiệm phòng thí nghiệm' },
+        answer: 'C'
+      },
+      {
+        id: 8, part: 1,
+        question: 'Các chức năng cơ bản của kinh tế chính trị Mác - Lênin là gì?',
+        options: { A: 'Lập kế hoạch, tổ chức, chỉ huy, kiểm tra', B: 'Nhận thức, thực tiễn, tư tưởng, phương pháp luận', C: 'Dự báo, thống kê, kế toán, kiểm toán', D: 'Sản xuất, phân phối, trao đổi, tiêu dùng' },
+        answer: 'B'
+      },
+      {
+        id: 9, part: 1,
+        question: 'Chủ nghĩa trọng nông tiến bộ hơn chủ nghĩa trọng thương về hướng tiếp cận ở điểm nào?',
+        options: { A: 'Chuyển trọng tâm từ phân phối sang tích trữ tiền tệ', B: 'Chuyển trọng tâm nghiên cứu từ sản xuất sang lưu thông', C: 'Chuyển trọng tâm nghiên cứu từ lưu thông sang sản xuất', D: 'Chuyển trọng tâm từ sản xuất sang tiêu dùng cá nhân' },
+        answer: 'C'
+      },
+      {
+        id: 10, part: 1,
+        question: 'Kinh tế chính trị cổ điển Anh phát triển lý luận kinh tế ở điểm nào so với các trường phái trước?',
+        options: { A: 'Giới hạn việc nghiên cứu giá trị trong hoạt động thương nghiệp', B: 'Tập trung giải thích các hiện tượng bằng lượng tiền tích trữ', C: 'Giới hạn việc nghiên cứu sản xuất trong lĩnh vực nông nghiệp', D: 'Nghiên cứu có hệ thống các phạm trù trong quá trình tái sản xuất' },
+        answer: 'D'
+      },
+      {
+        id: 11, part: 1,
+        question: 'Tính kế thừa có phê phán của kinh tế chính trị Mác - Lênin được hiểu như thế nào?',
+        options: { A: 'Tiếp thu nguyên trạng hệ thống lý luận của các trường phái trước đó', B: 'Tách nghiên cứu kinh tế khỏi những thành tựu lý luận trước đó', C: 'Tiếp thu thành tựu khoa học và khắc phục hạn chế của lý luận trước đó', D: 'Thay thế các phạm trù kinh tế trước đó bằng hệ thống thuật ngữ mới' },
+        answer: 'C'
+      },
+      {
+        id: 12, part: 1,
+        question: 'Vì sao nghiên cứu quan hệ sản xuất phải gắn với lực lượng sản xuất?',
+        options: { A: 'Quan hệ sản xuất chỉ phụ thuộc ý chí cá nhân', B: 'Hai yếu tố biến đổi độc lập', C: 'Lực lượng sản xuất chỉ phụ thuộc giá cả', D: 'Hai yếu tố tác động qua lại, trong đó lực lượng sản xuất quy định quan hệ sản xuất' },
+        answer: 'D'
+      },
+      {
+        id: 13, part: 1,
+        question: 'Khi nghiên cứu các quan hệ phân phối thu nhập, vì sao cần xem xét kiến trúc thượng tầng?',
+        options: { A: 'Vì pháp luật quyết định độc lập mọi kết quả của quá trình sản xuất', B: 'Vì thu nhập của các chủ thể chỉ phụ thuộc vào cơ chế pháp lý', C: 'Vì thiết chế xã hội thay thế vai trò của các quy luật kinh tế', D: 'Vì pháp luật và thiết chế xã hội có tác động đến quan hệ phân phối' },
+        answer: 'D'
+      },
+      {
+        id: 14, part: 1,
+        question: 'Điểm khác biệt cơ bản giữa quy luật kinh tế và chính sách kinh tế là gì?',
+        options: { A: 'Quy luật tồn tại khách quan, chính sách do con người xây dựng', B: 'Quy luật chỉ tác động đến sản xuất, chính sách chỉ tác động đến trao đổi', C: 'Quy luật do nhà nước ban hành, chính sách hình thành tự phát', D: 'Quy luật và chính sách đều phụ thuộc ý chí chủ thể' },
+        answer: 'A'
+      },
+      {
+        id: 15, part: 1,
+        question: 'Trừu tượng hóa khoa học nhằm mục đích gì?',
+        options: { A: 'Loại bỏ toàn bộ dữ liệu thực tế', B: 'Chỉ mô tả biểu hiện bên ngoài', C: 'Gạt bỏ yếu tố ngẫu nhiên để nhận diện bản chất và quy luật', D: 'Thay thế mọi phương pháp nghiên cứu khác' },
+        answer: 'C'
+      },
+      {
+        id: 16, part: 1,
+        question: 'Chức năng thực tiễn thể hiện ở nội dung nào?',
+        options: { A: 'Chỉ phân loại trường phái kinh tế', B: 'Chỉ ghi chép sự kiện', C: 'Cung cấp cơ sở khoa học vận dụng quy luật vào hoạt động kinh tế', D: 'Chỉ giải thích thuật ngữ' },
+        answer: 'C'
+      },
+      {
+        id: 17, part: 1,
+        question: 'Chức năng phương pháp luận của kinh tế chính trị Mác - Lênin thể hiện như thế nào đối với khoa học kế toán?',
+        options: { A: 'Cung cấp quy trình kỹ thuật để lập từng loại chứng từ kế toán', B: 'Cung cấp phương thức xác định số dư của từng tài khoản kế toán', C: 'Cung cấp nền tảng lý luận để xem xét bản chất các quan hệ kinh tế', D: 'Cung cấp hệ thống định mức để tính giá thành từng loại sản phẩm' },
+        answer: 'C'
+      },
+      {
+        id: 18, part: 1,
+        question: 'Khi nghiên cứu tác động của tự động hóa tới thu nhập, nhóm A chỉ mô tả công nghệ, nhóm B phân tích cả quyền sở hữu, quản lý và phân phối. Theo đối tượng của kinh tế chính trị Mác - Lênin, lựa chọn nào có căn cứ hơn?',
+        options: { A: 'Nhóm B, nếu đặt các quan hệ xã hội trong liên hệ với trình độ công nghệ', B: 'Nhóm A, nếu xem sự thay đổi kỹ thuật thay thế việc nghiên cứu quan hệ xã hội', C: 'Nhóm B, nếu xem các quan hệ phân phối độc lập với trình độ công nghệ', D: 'Nhóm A, nếu xác định hiệu quả công nghệ là căn cứ duy nhất của thu nhập' },
+        answer: 'A'
+      },
+      {
+        id: 19, part: 1,
+        question: 'Giá vật liệu tăng 15% dù năng suất ngành tăng. Để giải thích theo phương pháp luận kinh tế chính trị, cần ưu tiên cách nào?',
+        options: { A: 'Đối chiếu hao phí xã hội, cung cầu và quan hệ giữa các chủ thể thị trường', B: 'Quy toàn bộ biến động cho năng suất', C: 'Suy ra giá trị tăng đúng 15% từ giá bán', D: 'Chỉ so sánh chi phí của một nhà thầu' },
+        answer: 'A'
+      },
+      {
+        id: 20, part: 1,
+        question: 'Một địa phương áp dụng chính sách khuyến khích sản xuất nhưng doanh nghiệp không mở rộng do thiếu đầu ra. Cách giải thích nào thể hiện sự phân biệt quy luật kinh tế với chính sách kinh tế?',
+        options: { A: 'Chính sách cần mở rộng vì quy luật thị trường sẽ thay đổi theo mức độ hỗ trợ hành chính', B: 'Chính sách cần được điều chỉnh trên cơ sở nhận thức các quan hệ thị trường khách quan', C: 'Chính sách cần thay thế tín hiệu thị trường bằng việc xác định sản lượng của từng doanh nghiệp', D: 'Chính sách cần duy trì vì mục tiêu ban hành quyết định trực tiếp hành vi của doanh nghiệp' },
+        answer: 'B'
+      },
+      {
+        id: 21, part: 1,
+        question: 'Khi phân tích số liệu thu nhập ở các doanh nghiệp có quy mô khác nhau, nhà nghiên cứu muốn tìm quan hệ bản chất giữa người lao động và người sử dụng lao động. Cách xử lý nào phù hợp nhất?',
+        options: { A: 'Tách các khác biệt ngẫu nhiên, giữ lại quan hệ kinh tế chủ yếu và kiểm tra bằng thực tiễn', B: 'Gộp tất cả doanh nghiệp thành một mẫu, lấy thu nhập bình quân làm kết luận về bản chất', C: 'Chọn một doanh nghiệp có lợi nhuận điển hình và coi kết quả đó là quy luật chung', D: 'Loại bỏ khác biệt về sở hữu và phân phối để chỉ so sánh mức thu nhập quan sát được' },
+        answer: 'A'
+      },
+      {
+        id: 22, part: 1,
+        question: 'Theo C.Mác, hai điều kiện ra đời của sản xuất hàng hóa là gì?',
+        options: { A: 'Chuyên môn hóa sản xuất và sự xuất hiện của tiền giấy', B: 'Tách biệt về sở hữu và sự phát triển của tín dụng ngân hàng', C: 'Phân công lao động xã hội và sự tách biệt về mặt kinh tế giữa các chủ thể sản xuất', D: 'Phân công lao động xã hội và sự thống nhất về sở hữu giữa các chủ thể' },
+        answer: 'C'
+      },
+      {
+        id: 23, part: 1,
+        question: 'Hàng hóa có hai thuộc tính nào?',
+        options: { A: 'Giá cả và lợi nhuận', B: 'Giá trị sử dụng và giá trị', C: 'Giá trị và giá cả', D: 'Công dụng và chất lượng' },
+        answer: 'B'
+      },
+      {
+        id: 24, part: 1,
+        question: 'Giá trị sử dụng của hàng hóa là gì?',
+        options: { A: 'Tỷ lệ trao đổi giữa các hàng hóa', B: 'Số tiền thu được khi bán hàng', C: 'Công dụng thỏa mãn nhu cầu của con người', D: 'Lao động xã hội kết tinh trong hàng hóa' },
+        answer: 'C'
+      },
+      {
+        id: 25, part: 1,
+        question: 'Giá trị hàng hóa là gì?',
+        options: { A: 'Công dụng của hàng hóa', B: 'Giá bán trên thị trường', C: 'Lao động xã hội của người sản xuất kết tinh trong hàng hóa', D: 'Hao phí lao động cá biệt bất kỳ' },
+        answer: 'C'
+      },
+      {
+        id: 26, part: 1,
+        question: 'Lao động cụ thể tạo ra yếu tố nào?',
+        options: { A: 'Giá trị sử dụng', B: 'Giá trị trao đổi', C: 'Giá trị', D: 'Giá cả' },
+        answer: 'A'
+      },
+      {
+        id: 27, part: 1,
+        question: 'Lao động trừu tượng tạo ra yếu tố nào?',
+        options: { A: 'Hình thức sản phẩm', B: 'Giá trị', C: 'Giá trị sử dụng', D: 'Công dụng vật chất' },
+        answer: 'B'
+      },
+      {
+        id: 28, part: 1,
+        question: 'Lượng giá trị hàng hóa được đo bằng gì?',
+        options: { A: 'Thời gian lao động cá biệt', B: 'Thời gian lao động xã hội cần thiết', C: 'Thời gian tiêu dùng', D: 'Thời gian lưu thông' },
+        answer: 'B'
+      },
+      {
+        id: 29, part: 1,
+        question: 'Khi năng suất lao động xã hội tăng, các yếu tố khác không đổi, giá trị đơn vị hàng hóa thế nào?',
+        options: { A: 'Không đổi', B: 'Tăng theo tỷ lệ thuận', C: 'Tăng', D: 'Giảm' },
+        answer: 'D'
+      },
+      {
+        id: 30, part: 1,
+        question: 'Hình thái giá trị nào xuất hiện khi mọi hàng hóa biểu hiện giá trị ở một hàng hóa làm vật ngang giá chung?',
+        options: { A: 'Hình thái chung của giá trị', B: 'Hình thái giá trị mở rộng', C: 'Hình thái giá trị giản đơn', D: 'Hình thái giá trị ngẫu nhiên' },
+        answer: 'A'
+      },
+      {
+        id: 31, part: 1,
+        question: 'Bản chất của tiền tệ theo lý luận giá trị là gì?',
+        options: { A: 'Hàng hóa chỉ dùng để tiêu dùng', B: 'Công cụ phân phối hiện vật', C: 'Hàng hóa đặc biệt làm vật ngang giá chung', D: 'Chứng từ xác nhận quyền sở hữu vốn' },
+        answer: 'C'
+      },
+      {
+        id: 32, part: 1,
+        question: 'Giá cả hàng hóa là gì?',
+        options: { A: 'Lượng lao động cá biệt', B: 'Biểu hiện bằng tiền của giá trị hàng hóa', C: 'Toàn bộ lợi nhuận người bán', D: 'Biểu hiện vật chất của công dụng' },
+        answer: 'B'
+      },
+      {
+        id: 33, part: 1,
+        question: 'Khi tiền làm môi giới trực tiếp cho quá trình trao đổi hàng hóa, tiền thực hiện chức năng nào?',
+        options: { A: 'Thước đo giá trị', B: 'Phương tiện cất trữ', C: 'Phương tiện lưu thông', D: 'Tiền tệ thế giới' },
+        answer: 'C'
+      },
+      {
+        id: 34, part: 1,
+        question: 'Khi tiền được rút khỏi lưu thông để giữ lại dưới hình thái của cải, tiền thực hiện chức năng nào?',
+        options: { A: 'Phương tiện cất trữ', B: 'Thước đo giá trị', C: 'Phương tiện thanh toán', D: 'Phương tiện lưu thông' },
+        answer: 'A'
+      },
+      {
+        id: 35, part: 1,
+        question: 'Khi dùng tiền trả nợ, tiền thực hiện chức năng nào?',
+        options: { A: 'Phương tiện cất trữ', B: 'Tiền tệ thế giới', C: 'Phương tiện thanh toán', D: 'Thước đo giá trị' },
+        answer: 'C'
+      },
+      {
+        id: 36, part: 1,
+        question: 'Theo giáo trình, ở cấp độ cụ thể có thể quan sát được, thị trường được nhận diện như thế nào?',
+        options: { A: 'Chợ, cửa hàng, phòng giao dịch và các địa điểm mua bán', B: 'Kho vật tư, bãi nguyên liệu và các công cụ lao động', C: 'Bộ phận quản lý, điều hành và tổ chức nhân sự', D: 'Nhà xưởng, dây chuyền và các thiết bị sản xuất' },
+        answer: 'A'
+      },
+      {
+        id: 37, part: 1,
+        question: 'Cơ chế thị trường là hệ thống các quan hệ kinh tế mang đặc tính nào?',
+        options: { A: 'Tự điều chỉnh theo các quy luật kinh tế', B: 'Điều chỉnh theo thỏa thuận của một nhóm người mua', C: 'Điều chỉnh theo định mức hành chính', D: 'Điều chỉnh theo kế hoạch của từng doanh nghiệp' },
+        answer: 'A'
+      },
+      {
+        id: 38, part: 1,
+        question: 'Quy luật cơ bản của sản xuất và trao đổi hàng hóa là gì?',
+        options: { A: 'Quy luật giá trị thặng dư', B: 'Quy luật giá trị', C: 'Quy luật tích lũy tư bản', D: 'Quy luật lợi nhuận bình quân' },
+        answer: 'B'
+      },
+      {
+        id: 39, part: 1,
+        question: 'Quy luật nào phản ánh quan hệ giữa cung và cầu có khả năng thanh toán?',
+        options: { A: 'Quy luật cung - cầu', B: 'Quy luật giá trị thặng dư', C: 'Quy luật tuần hoàn tư bản', D: 'Quy luật tích lũy' },
+        answer: 'A'
+      },
+      {
+        id: 40, part: 1,
+        question: 'Quy luật nào chi phối sự ganh đua giữa các chủ thể kinh tế nhằm giành điều kiện thuận lợi trong sản xuất, tiêu thụ?',
+        options: { A: 'Quy luật lợi nhuận bình quân', B: 'Quy luật tích lũy tư bản', C: 'Quy luật cạnh tranh', D: 'Quy luật lưu thông tiền tệ' },
+        answer: 'C'
+      },
+      {
+        id: 41, part: 1,
+        question: 'Chủ thể trực tiếp tạo ra hàng hóa, dịch vụ là ai?',
+        options: { A: 'Người sản xuất', B: 'Người tiêu dùng', C: 'Cơ quan quản lý', D: 'Chủ thể môi giới' },
+        answer: 'A'
+      },
+      {
+        id: 42, part: 1,
+        question: 'Chủ thể thực hiện quản lý vĩ mô nền kinh tế thị trường là ai?',
+        options: { A: 'Người sản xuất', B: 'Tổ chức môi giới', C: 'Người tiêu dùng', D: 'Nhà nước' },
+        answer: 'D'
+      },
+      {
+        id: 43, part: 1,
+        question: 'Vì sao sản phẩm tự làm để tiêu dùng không nhất thiết là hàng hóa?',
+        options: { A: 'Không chứa lao động', B: 'Không có hao phí vật chất', C: 'Không có công dụng', D: 'Không được sản xuất nhằm trao đổi' },
+        answer: 'D'
+      },
+      {
+        id: 44, part: 1,
+        question: 'Vì sao phân công lao động trong nội bộ một doanh nghiệp chưa đủ làm cho mọi sản phẩm trung gian trở thành hàng hóa?',
+        options: { A: 'Vì cần có sự khác nhau về công dụng của các sản phẩm', B: 'Vì cần có sự tách biệt về kinh tế giữa các chủ thể trao đổi', C: 'Vì cần có sự khác biệt về trình độ kỹ thuật giữa các bộ phận', D: 'Vì cần có sự chênh lệch về tiền công giữa các bộ phận' },
+        answer: 'B'
+      },
+      {
+        id: 45, part: 1,
+        question: 'Vì sao hàng hóa khác công dụng có thể trao đổi với nhau?',
+        options: { A: 'Đều có cùng nguyên liệu', B: 'Đều có giá trị do lao động xã hội tạo ra', C: 'Đều có cùng công dụng', D: 'Đều có cùng giá bán' },
+        answer: 'B'
+      },
+      {
+        id: 46, part: 1,
+        question: 'Tính hai mặt của lao động sản xuất hàng hóa giải thích vấn đề gì?',
+        options: { A: 'Cơ cấu sở hữu doanh nghiệp', B: 'Cơ chế hình thành thuế', C: 'Nguồn gốc lãi suất ngân hàng', D: 'Nguồn gốc hai thuộc tính của hàng hóa' },
+        answer: 'D'
+      },
+      {
+        id: 47, part: 1,
+        question: 'Vì sao mâu thuẫn giữa lao động tư nhân và lao động xã hội có thể làm cho người sản xuất hàng hóa bị thua lỗ?',
+        options: { A: 'Vì công dụng của sản phẩm không phụ thuộc nhu cầu xã hội', B: 'Vì lao động cá biệt có thể không được xã hội thừa nhận đầy đủ', C: 'Vì lao động xã hội luôn lớn hơn lao động cá biệt của mỗi người', D: 'Vì mọi sản phẩm làm ra đều được trao đổi theo hao phí cá biệt' },
+        answer: 'B'
+      },
+      {
+        id: 48, part: 1,
+        question: 'Vì sao hao phí cá biệt không trực tiếp quyết định giá trị xã hội?',
+        options: { A: 'Giá trị được xác định bởi doanh nghiệp có hao phí cao nhất', B: 'Giá trị do người bán tự quyết định', C: 'Giá trị chỉ phụ thuộc nhu cầu', D: 'Giá trị được xác định bởi thời gian lao động xã hội cần thiết' },
+        answer: 'D'
+      },
+      {
+        id: 49, part: 1,
+        question: 'Vì sao tăng năng suất xã hội làm giảm giá trị đơn vị hàng hóa?',
+        options: { A: 'Công dụng sản phẩm giảm', B: 'Thời gian lao động xã hội cần thiết cho mỗi đơn vị giảm', C: 'Cường độ lao động luôn giảm', D: 'Tổng thời gian làm việc luôn giảm' },
+        answer: 'B'
+      },
+      {
+        id: 50, part: 1,
+        question: 'Tăng cường độ khác tăng năng suất ở điểm nào?',
+        options: { A: 'Tăng hao phí lao động trong cùng thời gian', B: 'Giảm hao phí lao động trên mỗi đơn vị sản phẩm', C: 'Chỉ làm thay đổi công dụng sản phẩm', D: 'Không làm thay đổi tổng hao phí lao động' },
+        answer: 'A'
+      },
+
+      // ==================== PHẦN 2 (CÂU 51 - 100) ====================
+      {
+        id: 51, part: 2,
+        question: 'Vì sao lao động phức tạp được coi là lao động giản đơn nhân lên?',
+        options: { A: 'Cùng thời gian có thể tạo ra lượng giá trị lớn hơn', B: 'Chỉ tạo ra giá trị sử dụng', C: 'Luôn sử dụng nhiều nguyên liệu hơn', D: 'Luôn kéo dài ngày lao động' },
+        answer: 'A'
+      },
+      {
+        id: 52, part: 2,
+        question: 'Hình thái giá trị đầy đủ hay mở rộng có hạn chế nào trong quá trình trao đổi?',
+        options: { A: 'Giá trị mọi hàng hóa đã được biểu hiện thống nhất thông qua tiền tệ', B: 'Giá trị một hàng hóa chỉ biểu hiện ở một hàng hóa khác trong trao đổi ngẫu nhiên', C: 'Giá trị một hàng hóa biểu hiện ở nhiều hàng hóa nhưng chưa có vật ngang giá chung', D: 'Giá trị mọi hàng hóa chỉ biểu hiện thông qua một vật ngang giá đã cố định' },
+        answer: 'C'
+      },
+      {
+        id: 53, part: 2,
+        question: 'Vì sao giá cả có thể lệch khỏi giá trị?',
+        options: { A: 'Do thời gian lao động không liên quan giá trị', B: 'Do giá trị luôn bằng chi phí cá biệt', C: 'Do công dụng quyết định trực tiếp mọi mức giá', D: 'Do tác động của cung - cầu, cạnh tranh và sức mua của tiền' },
+        answer: 'D'
+      },
+      {
+        id: 54, part: 2,
+        question: 'Vì sao tiền làm chức năng phương tiện lưu thông có thể được thay thế bằng ký hiệu giá trị?',
+        options: { A: 'Vì tiền chỉ đóng vai trò môi giới thoáng qua trong trao đổi hàng hóa', B: 'Vì tiền trực tiếp tạo ra giá trị mới trong quá trình lưu thông hàng hóa', C: 'Vì giá trị hàng hóa được xác định bởi số lượng ký hiệu được phát hành', D: 'Vì mọi ký hiệu giá trị có lượng giá trị bằng hàng hóa mà chúng đại diện' },
+        answer: 'A'
+      },
+      {
+        id: 55, part: 2,
+        question: 'Vì sao dịch vụ được xem là một loại hàng hóa?',
+        options: { A: 'Dịch vụ được tiêu dùng đồng thời nên không cần hao phí lao động', B: 'Dịch vụ do lao động tạo ra và được cung ứng nhằm đáp ứng nhu cầu thông qua trao đổi', C: 'Dịch vụ có công dụng nên mọi hoạt động phục vụ đều là hàng hóa', D: 'Dịch vụ có giá cả nên giá cả luôn bằng giá trị' },
+        answer: 'B'
+      },
+      {
+        id: 56, part: 2,
+        question: 'Vì sao giá quyền sử dụng đất không thể đồng nhất với giá trị của hàng hóa thông thường?',
+        options: { A: 'Quyền sử dụng đất không có khả năng trao đổi trên thị trường', B: 'Giá quyền sử dụng đất chỉ phản ánh chi phí lao động xây dựng trên đất', C: 'Giá quyền sử dụng đất chỉ do giá trị tiền tệ quyết định', D: 'Quyền sử dụng đất không do hao phí lao động trực tiếp tạo ra như hàng hóa thông thường' },
+        answer: 'D'
+      },
+      {
+        id: 57, part: 2,
+        question: 'Vì sao thương hiệu nổi tiếng không thể tách rời hoạt động sản xuất, kinh doanh thực?',
+        options: { A: 'Vì danh tiếng hình thành trực tiếp từ giá mua bán cổ phiếu của doanh nghiệp', B: 'Vì giá trị thương hiệu chỉ do chi phí đăng ký quyền sở hữu quyết định', C: 'Vì danh tiếng có cơ sở từ nỗ lực lao động và sản xuất hàng hóa, dịch vụ thực', D: 'Vì thương hiệu tự tạo ra hàng hóa mới mà không cần hoạt động sản xuất' },
+        answer: 'C'
+      },
+      {
+        id: 58, part: 2,
+        question: 'Vì sao tăng giá cổ phiếu trên thị trường thứ cấp không đồng nghĩa với tăng giá trị mới của toàn xã hội?',
+        options: { A: 'Giao dịch có thể chỉ chuyển tiền giữa các chủ thể, không trực tiếp tạo sản phẩm mới', B: 'Mọi khoản tăng giá cổ phiếu đều là giá trị mới do doanh nghiệp tạo ra', C: 'Giá cổ phiếu luôn bằng giá trị tư liệu sản xuất của doanh nghiệp', D: 'Giao dịch cổ phiếu làm tăng vốn sản xuất đúng bằng mức tăng giá cổ phiếu' },
+        answer: 'A'
+      },
+      {
+        id: 59, part: 2,
+        question: 'Thị trường thực hiện chức năng cung cấp thông tin cho người sản xuất thông qua biểu hiện nào?',
+        options: { A: 'Tín hiệu về giá cả, cung cầu và khả năng tiêu thụ sản phẩm', B: 'Sổ sách tài chính và quy chế tiền lương của doanh nghiệp', C: 'Số liệu định mức nội bộ và kế hoạch phân công lao động', D: 'Quy trình công nghệ và tiêu chuẩn kỹ thuật trong sản xuất' },
+        answer: 'A'
+      },
+      {
+        id: 60, part: 2,
+        question: 'Tại sao cơ chế thị trường có thể tạo ra động lực phát huy tính năng động của các chủ thể kinh tế?',
+        options: { A: 'Vì các chủ thể có thể duy trì lợi ích mà không cần thay đổi sản xuất', B: 'Vì các chủ thể được bảo đảm mức lợi nhuận theo kế hoạch sản xuất', C: 'Vì các chủ thể phải thích ứng với tín hiệu thị trường để bảo đảm lợi ích', D: 'Vì các chủ thể được phân bổ nguồn lực theo một định mức thống nhất' },
+        answer: 'C'
+      },
+      {
+        id: 61, part: 2,
+        question: 'Quy luật giá trị điều tiết sản xuất thông qua cơ chế nào?',
+        options: { A: 'Chỉ tiêu hành chính cố định', B: 'Biến động giá cả thị trường', C: 'Ấn định lợi nhuận đồng đều', D: 'Phân phối hiện vật bình quân' },
+        answer: 'B'
+      },
+      {
+        id: 62, part: 2,
+        question: 'Vì sao quy luật giá trị thúc đẩy cải tiến kỹ thuật?',
+        options: { A: 'Giá bán luôn tăng khi chi phí tăng', B: 'Người sản xuất phải giảm hao phí cá biệt để có lợi thế', C: 'Mọi người sản xuất được bù đủ hao phí cá biệt', D: 'Lợi nhuận được phân phối bình quân' },
+        answer: 'B'
+      },
+      {
+        id: 63, part: 2,
+        question: 'Khi cung vượt cầu, các yếu tố khác không đổi, giá cả thường thế nào?',
+        options: { A: 'Có xu hướng tăng', B: 'Có xu hướng giảm', C: 'Luôn bằng giá trị cá biệt', D: 'Tăng tỷ lệ thuận với lượng cung' },
+        answer: 'B'
+      },
+      {
+        id: 64, part: 2,
+        question: 'Tác động tích cực của cạnh tranh là gì?',
+        options: { A: 'Bảo đảm mọi mức giá bằng nhau', B: 'Thúc đẩy đổi mới và sử dụng hiệu quả nguồn lực', C: 'Loại bỏ mọi rủi ro kinh doanh', D: 'Bảo đảm mọi doanh nghiệp có lãi' },
+        answer: 'B'
+      },
+      {
+        id: 65, part: 2,
+        question: 'Người tiêu dùng tác động đến sản xuất chủ yếu bằng cách nào?',
+        options: { A: 'Thông qua ấn định chi phí sản xuất', B: 'Thông qua quyền phát hành tiền', C: 'Thông qua phân bổ vốn ngân sách', D: 'Thông qua nhu cầu và quyết định mua hàng' },
+        answer: 'D'
+      },
+      {
+        id: 66, part: 2,
+        question: 'Chủ thể trung gian hỗ trợ thị trường như thế nào?',
+        options: { A: 'Kết nối các chủ thể mua bán và hỗ trợ quá trình giao dịch', B: 'Điều tiết quan hệ cung cầu và xác lập giá cả thị trường', C: 'Hoạch định chính sách kinh tế và quản lý hoạt động kinh doanh', D: 'Tổ chức hoạt động sản xuất và quyết định quy mô cung ứng' },
+        answer: 'A'
+      },
+      {
+        id: 67, part: 2,
+        question: 'Vì sao kinh tế thị trường cần quản lý nhà nước?',
+        options: { A: 'Để thống nhất phương thức kinh doanh và cơ cấu sản xuất của doanh nghiệp', B: 'Để khắc phục khuyết tật thị trường và bảo đảm môi trường kinh doanh', C: 'Để điều chỉnh trực tiếp giá cả và phân bổ mọi nguồn lực kinh tế', D: 'Để cân bằng mức lợi nhuận và thu nhập giữa các chủ thể kinh tế' },
+        answer: 'B'
+      },
+      {
+        id: 68, part: 2,
+        question: 'Một nhà sản xuất đưa ra 1.000 đơn vị sản phẩm, trong đó 200 đơn vị không bán được do sản xuất vượt nhu cầu xã hội. Theo lý luận giá trị, nhận định nào thích hợp?',
+        options: { A: 'Một phần lao động tư nhân chưa được xã hội thừa nhận thông qua trao đổi', B: 'Lao động tạo ra sản phẩm tồn kho được xã hội thừa nhận ngay khi định giá bán', C: 'Phần sản phẩm tồn kho đương nhiên có giá trị xã hội cao hơn phần đã bán', D: 'Toàn bộ lao động cá biệt đã được thừa nhận vì sản phẩm có giá trị sử dụng' },
+        answer: 'A'
+      },
+      {
+        id: 69, part: 2,
+        question: 'Hao phí xã hội cần thiết là 4 giờ/sản phẩm, doanh nghiệp A mất 6 giờ. Nếu bán theo giá trị xã hội, bao nhiêu giờ hao phí cá biệt không được bù đắp trên mỗi sản phẩm?',
+        options: { A: '2 giờ', B: '1,5 giờ', C: '4 giờ', D: '6 giờ' },
+        answer: 'A'
+      },
+      {
+        id: 70, part: 2,
+        question: 'Hao phí xã hội là 5 giờ; doanh nghiệp giảm hao phí cá biệt từ 5 xuống 4 giờ. Bán theo giá trị xã hội, lợi thế hao phí trên mỗi sản phẩm là bao nhiêu so với mức xã hội?',
+        options: { A: '10%', B: '25%', C: '20%', D: '40%' },
+        answer: 'C'
+      },
+      {
+        id: 71, part: 2,
+        question: 'Một ngành tạo 100 sản phẩm trong 8 giờ. Năng suất lao động xã hội tăng 50%, thời gian và cường độ không đổi. Xét riêng giá trị mới do lao động tạo ra, kết quả nào đúng?',
+        options: { A: 'Sản lượng 150, giá trị mới mỗi sản phẩm không đổi', B: 'Sản lượng 200, giá trị mới mỗi sản phẩm bằng 2/3 trước đây', C: 'Sản lượng 150, giá trị mới mỗi sản phẩm bằng 1/2 trước đây', D: 'Sản lượng 150, giá trị mới mỗi sản phẩm bằng 2/3 trước đây' },
+        answer: 'D'
+      },
+      {
+        id: 72, part: 2,
+        question: 'Năng suất lao động xã hội tăng 25%, các yếu tố khác không đổi. Giá trị đơn vị hàng hóa giảm bao nhiêu?',
+        options: { A: '10%', B: '25%', C: '33,33%', D: '20%' },
+        answer: 'D'
+      },
+      {
+        id: 73, part: 2,
+        question: 'Cường độ lao động tăng 20%, thời gian và năng suất tính trên đơn vị hao phí lao động không đổi. Tổng giá trị mới tăng bao nhiêu?',
+        options: { A: '20%', B: '44%', C: '0%', D: '16,67%' },
+        answer: 'A'
+      },
+      {
+        id: 74, part: 2,
+        question: 'Năng suất lao động xã hội tăng gấp đôi, thời gian và cường độ không đổi. Tổng giá trị mới do lao động tạo ra và sản lượng thay đổi thế nào?',
+        options: { A: 'Giá trị mới giảm một nửa, sản lượng không đổi', B: 'Cả hai gấp đôi', C: 'Giá trị mới gấp đôi, sản lượng không đổi', D: 'Giá trị mới không đổi, sản lượng gấp đôi' },
+        answer: 'D'
+      },
+      {
+        id: 75, part: 2,
+        question: 'Hai loại lao động được quy đổi theo tỷ lệ 1 giờ lao động phức tạp bằng 3 giờ lao động giản đơn. Một sản phẩm cần 2 giờ lao động phức tạp và 4 giờ lao động giản đơn. Giả định đây là hao phí xã hội cần thiết, lượng lao động giản đơn quy đổi là bao nhiêu?',
+        options: { A: '6 giờ', B: '18 giờ', C: '12 giờ', D: '10 giờ' },
+        answer: 'D'
+      },
+      {
+        id: 76, part: 2,
+        question: 'Một đơn vị hàng hóa ban đầu chứa 40 đơn vị giá trị tư liệu sản xuất chuyển vào và 60 đơn vị giá trị mới. Năng suất lao động sống của toàn ngành tăng gấp đôi, giá trị tư liệu sản xuất chuyển vào mỗi đơn vị không đổi. Giá trị đơn vị mới là bao nhiêu?',
+        options: { A: '70 đơn vị giá trị', B: '50 đơn vị giá trị', C: '100 đơn vị giá trị', D: '80 đơn vị giá trị' },
+        answer: 'A'
+      },
+      {
+        id: 77, part: 2,
+        question: 'Doanh nghiệp kí hợp đồng mua vật liệu trả chậm, sau 30 ngày chuyển tiền trả nợ. Chức năng tiền ở 2 thời điểm xác lập giá và trả nợ lần lượt là gì?',
+        options: { A: 'Phương tiện thanh toán và thước đo giá trị', B: 'Thước đo giá trị và phương tiện thanh toán', C: 'Phương tiện lưu thông và cất trữ', D: 'Cất trữ và phương tiện lưu thông' },
+        answer: 'B'
+      },
+      {
+        id: 78, part: 2,
+        question: 'Tổng giá cả hàng hóa cần lưu thông là 1.200 tỷ đồng, tốc độ tiền 4 vòng. Bỏ qua tín dụng và bù trừ, lượng tiền cần thiết là bao nhiêu?',
+        options: { A: '600 tỷ đồng', B: '4.800 tỷ đồng', C: '400 tỷ đồng', D: '300 tỷ đồng' },
+        answer: 'D'
+      },
+      {
+        id: 79, part: 2,
+        question: 'Trong một kỳ, tổng giá cả hàng hóa là 900 tỷ đồng; hàng bán chịu chưa đến hạn 120 tỷ, nợ đến hạn 80 tỷ, thanh toán bù trừ 60 tỷ; tiền quay 4 vòng. Lượng tiền cần cho lưu thông là bao nhiêu?',
+        options: { A: '230 tỷ đồng', B: '215 tỷ đồng', C: '245 tỷ đồng', D: '200 tỷ đồng' },
+        answer: 'B'
+      },
+      {
+        id: 80, part: 2,
+        question: 'Một câu lạc bộ trả phí chuyển nhượng rất cao cho cầu thủ tài năng, vì sao không thể đồng nhất mức phí này với lượng giá trị do lao động đã hao phí?',
+        options: { A: 'Mức phí phản ánh riêng giá trị tư liệu sinh hoạt cần để tái sản xuất sức lao động', B: 'Mức phí phản ánh riêng số giờ lao động quá khứ dùng để đào tạo cầu thủ', C: 'Mức phí còn phản ánh sự khan hiếm tài năng và lợi ích kỳ vọng của câu lạc bộ', D: 'Mức phí phản ánh toàn bộ giá trị mới mà cầu thủ chắc chắn tạo ra trong tương lai' },
+        answer: 'C'
+      },
+      {
+        id: 81, part: 2,
+        question: 'Giá thép tăng khi nhu cầu xây dựng tăng, nguồn cung và giá trị đơn vị chưa đổi. Giải thích trực tiếp nào phù hợp?',
+        options: { A: 'Tỷ suất lợi nhuận bình quân nhất thiết giảm', B: 'Năng suất xã hội nhất thiết giảm', C: 'Cầu tăng tương đối so với cung làm giá thị trường tăng', D: 'Giá trị đơn vị nhất thiết tăng tương ứng' },
+        answer: 'C'
+      },
+      {
+        id: 82, part: 2,
+        question: 'Cầu xi măng giảm 20%, tồn kho tăng, chi phí cố định lớn. Giải pháp nào phù hợp nhất với tín hiệu thị trường?',
+        options: { A: 'Tăng giá để bù mọi chi phí bất kể cầu', B: 'Giữ sản lượng cũ để phân bổ chi phí cố định dù tồn kho tăng', C: 'Điều chỉnh sản lượng theo dự báo cầu, tối ưu chi phí và tìm thị trường mới', D: 'Tăng sản lượng để duy trì thị phần bất kể khả năng tiêu thụ' },
+        answer: 'C'
+      },
+      {
+        id: 83, part: 2,
+        question: 'Doanh nghiệp A giảm giá nhờ công nghệ; B giảm giá nhờ gian lận chất lượng. Nhận định nào phù hợp nhất?',
+        options: { A: 'A giảm hao phí thực tế; B tạo lợi thế bằng hành vi gian dối', B: 'Cả hai đều tăng năng suất lao động', C: 'Cả hai đều giảm giá trị xã hội tương ứng', D: 'B có ưu thế năng suất vì giá bán thấp' },
+        answer: 'A'
+      },
+      {
+        id: 84, part: 2,
+        question: 'Giá vật liệu biến động, nhà thầu có hợp đồng giá cố định. Giải pháp nào cân bằng hiệu quả và rủi ro?',
+        options: { A: 'Chỉ tăng giá hợp đồng dù không có căn cứ điều chỉnh', B: 'Đa dạng nguồn cung, dự báo giá và kiểm soát hao phí theo tiến độ', C: 'Dự trữ toàn bộ vật liệu bất kể chi phí vốn', D: 'Mua hoàn toàn theo giá giao ngay từ một nguồn' },
+        answer: 'B'
+      },
+      {
+        id: 85, part: 2,
+        question: 'Học thuyết nào được coi là hòn đá tảng trong lý luận kinh tế chính trị của C. Mác?',
+        options: { A: 'Học thuyết địa tô', B: 'Học thuyết tiền tệ', C: 'Học thuyết lợi tức', D: 'Học thuyết giá trị thặng dư' },
+        answer: 'D'
+      },
+      {
+        id: 86, part: 2,
+        question: 'Công thức chung của tư bản là gì?',
+        options: { A: 'H - T - H', B: 'H - H', C: 'T - H', D: 'T - H - T\'' },
+        answer: 'D'
+      },
+      {
+        id: 87, part: 2,
+        question: 'Hàng hóa nào có khả năng tạo giá trị mới lớn hơn giá trị bản thân khi được sử dụng?',
+        options: { A: 'Tiền tệ', B: 'Máy móc', C: 'Nguyên liệu', D: 'Sức lao động' },
+        answer: 'D'
+      },
+      {
+        id: 88, part: 2,
+        question: 'Thời gian lao động tạo ra giá trị ngang bằng giá trị sức lao động được gọi là gì?',
+        options: { A: 'Thời gian lao động tất yếu', B: 'Thời gian lao động thặng dư', C: 'Thời gian lao động cá biệt', D: 'Thời gian lao động quá khứ' },
+        answer: 'A'
+      },
+      {
+        id: 89, part: 2,
+        question: 'Tư bản khả biến dùng để mua yếu tố nào?',
+        options: { A: 'Nguyên liệu', B: 'Máy móc', C: 'Nhà xưởng', D: 'Sức lao động' },
+        answer: 'D'
+      },
+      {
+        id: 90, part: 2,
+        question: 'Tuần hoàn của tư bản công nghiệp lần lượt trải qua các hình thái nào?',
+        options: { A: 'Tư bản sản xuất, tư bản cho vay, tư bản tiền tệ', B: 'Tư bản hàng hóa, tư bản thương nghiệp, tư bản cho vay', C: 'Tư bản tiền tệ, tư bản tài chính, tư bản thương nghiệp', D: 'Tư bản tiền tệ, tư bản sản xuất, tư bản hàng hóa' },
+        answer: 'D'
+      },
+      {
+        id: 91, part: 2,
+        question: 'Chu chuyển tư bản là gì?',
+        options: { A: 'Sự chuyển hóa một lần của tư bản tiền tệ thành tư bản sản xuất', B: 'Sự hợp nhất các tư bản cá biệt thành tư bản lớn', C: 'Tuần hoàn tư bản được xét như quá trình định kỳ, thường xuyên lặp lại', D: 'Sự chuyển hóa giá trị thặng dư thành tư bản phụ thêm' },
+        answer: 'C'
+      },
+      {
+        id: 92, part: 2,
+        question: 'Căn cứ phân chia tư bản sản xuất thành tư bản cố định và tư bản lưu động là gì?',
+        options: { A: 'Nguồn gốc hình thành vốn ứng trước', B: 'Hình thức sở hữu tư liệu sản xuất', C: 'Phương thức chu chuyển giá trị vào sản phẩm', D: 'Vai trò trong quá trình tạo ra giá trị thặng dư' },
+        answer: 'C'
+      },
+      {
+        id: 93, part: 2,
+        question: 'Công thức tỷ suất giá trị thặng dư là gì?',
+        options: { A: 'm/v × 100%', B: 'm/(c + v) × 100%', C: 'v/m × 100%', D: 'm/c × 100%' },
+        answer: 'A'
+      },
+      {
+        id: 94, part: 2,
+        question: 'Sản xuất giá trị thặng dư tuyệt đối dựa trên cơ sở nào?',
+        options: { A: 'Giảm thời gian thặng dư', B: 'Rút ngắn ngày lao động', C: 'Kéo dài ngày lao động khi thời gian tất yếu không đổi', D: 'Giảm giá trị sức lao động nhờ tăng năng suất xã hội' },
+        answer: 'C'
+      },
+      {
+        id: 95, part: 2,
+        question: 'Cơ sở của phương pháp sản xuất giá trị thặng dư tương đối là gì?',
+        options: { A: 'Tăng năng suất lao động xã hội làm giảm thời gian lao động tất yếu khi ngày lao động không đổi', B: 'Tăng độ dài ngày lao động khi thời gian tất yếu không đổi', C: 'Tăng năng suất cá biệt khi giá trị xã hội chưa thay đổi', D: 'Tăng giá bán hàng hóa khi hao phí lao động không đổi' },
+        answer: 'A'
+      },
+      {
+        id: 96, part: 2,
+        question: 'Tích lũy tư bản là gì?',
+        options: { A: 'Tập hợp các tư bản đã có bằng sáp nhập', B: 'Tăng tiêu dùng cá nhân', C: 'Tăng tiền công danh nghĩa', D: 'Chuyển một phần giá trị thặng dư thành tư bản phụ thêm' },
+        answer: 'D'
+      },
+      {
+        id: 97, part: 2,
+        question: 'Quá trình sản xuất được lặp lại với quy mô như cũ gọi là gì?',
+        options: { A: 'Tích tụ tư bản', B: 'Tập trung tư bản', C: 'Tái sản xuất mở rộng', D: 'Tái sản xuất giản đơn' },
+        answer: 'D'
+      },
+      {
+        id: 98, part: 2,
+        question: 'Tỷ lệ giữa giá trị tư bản bất biến và tư bản khả biến phản ánh cấu tạo kỹ thuật và do cấu tạo kỹ thuật quyết định gọi là gì?',
+        options: { A: 'Cấu tạo chi phí lưu thông', B: 'Cấu tạo vật chất của sản phẩm', C: 'Cấu tạo giá trị của hàng hóa', D: 'Cấu tạo hữu cơ của tư bản' },
+        answer: 'D'
+      },
+      {
+        id: 99, part: 2,
+        question: 'Công thức chi phí sản xuất tư bản chủ nghĩa là gì?',
+        options: { A: 'K = c + v + m', B: 'K = c + v', C: 'K = v + m', D: 'K = c + m' },
+        answer: 'B'
+      },
+      {
+        id: 100, part: 2,
+        question: 'Lợi nhuận là hình thức chuyển hóa của yếu tố nào?',
+        options: { A: 'Tư bản khả biến', B: 'Tư bản bất biến', C: 'Giá trị sử dụng', D: 'Giá trị thặng dư' },
+        answer: 'D'
+      },
+
+      // ==================== PHẦN 3 (CÂU 101 - 150) ====================
+      {
+        id: 101, part: 3,
+        question: 'Giá cả sản xuất gồm những bộ phận nào?',
+        options: { A: 'Chi phí sản xuất và toàn bộ giá trị thặng dư', B: 'Tư bản khả biến và lợi nhuận thương nghiệp', C: 'Tư bản bất biến và lợi tức cho vay', D: 'Chi phí sản xuất và lợi nhuận bình quân' },
+        answer: 'D'
+      },
+      {
+        id: 102, part: 3,
+        question: 'Lợi tức tư bản cho vay là gì?',
+        options: { A: 'Toàn bộ tư bản cho vay', B: 'Một phần lợi nhuận bình quân trả cho người cho vay', C: 'Một phần tiền công trả cho lao động', D: 'Giá trị tư liệu sản xuất' },
+        answer: 'B'
+      },
+      {
+        id: 103, part: 3,
+        question: 'Địa tô thu được trên mọi mảnh đất cho thuê, không kể điều kiện tự nhiên hay thâm canh, gọi là gì?',
+        options: { A: 'Địa tô tuyệt đối', B: 'Lợi nhuận bình quân', C: 'Địa tô chênh lệch I', D: 'Địa tô chênh lệch II' },
+        answer: 'A'
+      },
+      {
+        id: 104, part: 3,
+        question: 'Vì sao lưu thông thuần túy không tạo thêm giá trị cho toàn xã hội?',
+        options: { A: 'Vì chỉ thực hiện hoặc phân phối lại lượng giá trị đã được tạo ra', B: 'Vì chỉ chuyển hóa giá trị sử dụng thành giá trị mới của hàng hóa', C: 'Vì chỉ làm tăng lượng giá trị thông qua chênh lệch giá cả hàng hóa', D: 'Vì chỉ bổ sung lượng giá trị thông qua sự vận động của tiền tệ' },
+        answer: 'A'
+      },
+      {
+        id: 105, part: 3,
+        question: 'Vì sao người lao động tự do về thân thể chưa phải là điều kiện đủ để sức lao động trở thành hàng hóa?',
+        options: { A: 'Vì họ còn phải có đủ tư liệu sản xuất để tổ chức thuê mướn lao động', B: 'Vì họ còn phải có quyền sở hữu toàn bộ sản phẩm do mình tạo ra', C: 'Vì họ còn phải có khả năng tự bảo đảm các tư liệu sinh hoạt cần thiết', D: 'Vì họ còn phải không có đủ tư liệu sản xuất để tự tổ chức sản xuất' },
+        answer: 'D'
+      },
+      {
+        id: 106, part: 3,
+        question: 'Vì sao chi phí đào tạo được tính vào giá trị hàng hóa sức lao động?',
+        options: { A: 'Vì đó là hao phí cần thiết để thực hiện giá trị sản phẩm của người lao động', B: 'Vì đó là hao phí cần thiết để chuyển giá trị tư liệu sản xuất vào sản phẩm', C: 'Vì đó là hao phí cần thiết để thực hiện quá trình phân phối giá trị thặng dư', D: 'Vì đó là hao phí cần thiết để hình thành và tái sản xuất năng lực lao động' },
+        answer: 'D'
+      },
+      {
+        id: 107, part: 3,
+        question: 'Vì sao giá trị hàng hóa sức lao động mang yếu tố tinh thần và lịch sử?',
+        options: { A: 'Vì giá trị sức lao động phụ thuộc chủ yếu vào công nghệ sản xuất từng thời kỳ', B: 'Vì năng lực lao động phụ thuộc chủ yếu vào thời gian làm việc từng thời kỳ', C: 'Vì tiền công lao động phụ thuộc chủ yếu vào quy mô sản xuất từng thời kỳ', D: 'Vì nhu cầu tái sản xuất sức lao động phụ thuộc điều kiện xã hội từng thời kỳ' },
+        answer: 'D'
+      },
+      {
+        id: 108, part: 3,
+        question: 'Vì sao giá trị sản phẩm mới bao gồm cả giá trị cũ được bảo tồn và giá trị mới được tạo ra?',
+        options: { A: 'Vì lao động cụ thể chuyển giá trị tư liệu sản xuất, lao động trừu tượng tạo giá trị mới', B: 'Vì sức lao động chuyển giá trị đã có, còn tư liệu sản xuất trực tiếp tạo ra giá trị mới', C: 'Vì lao động trừu tượng chuyển giá trị tư liệu sản xuất, lao động cụ thể tạo giá trị mới', D: 'Vì tư liệu lao động và đối tượng lao động đều trực tiếp tham gia tạo ra giá trị mới' },
+        answer: 'A'
+      },
+      {
+        id: 109, part: 3,
+        question: 'Vì sao tư bản bất biến không trực tiếp tạo ra giá trị thặng dư?',
+        options: { A: 'Vì giá trị của nó được bảo tồn và chuyển vào giá trị sản phẩm', B: 'Vì giá trị của nó được bổ sung trong quá trình lưu thông hàng hóa', C: 'Vì giá trị của nó được tái tạo thông qua việc sử dụng sức lao động', D: 'Vì giá trị của nó được tăng thêm trong quá trình sử dụng máy móc' },
+        answer: 'A'
+      },
+      {
+        id: 110, part: 3,
+        question: 'Vai trò của tư bản khả biến là gì?',
+        options: { A: 'Tạo ra giá trị mới lớn hơn giá trị bản thân thông qua sử dụng sức lao động', B: 'Thực hiện giá trị tăng thêm của tư bản thông qua lưu thông hàng hóa', C: 'Bảo tồn giá trị ban đầu của tư bản thông qua sử dụng tư liệu sản xuất', D: 'Làm tăng giá trị tư liệu lao động thông qua quá trình đổi mới công nghệ' },
+        answer: 'A'
+      },
+      {
+        id: 111, part: 3,
+        question: 'Bản chất tiền công trong chủ nghĩa tư bản là gì?',
+        options: { A: 'Hình thức biểu hiện bằng tiền của toàn bộ giá trị mới được tạo ra', B: 'Hình thức biểu hiện bằng tiền của giá trị hoặc giá cả sức lao động', C: 'Hình thức biểu hiện bằng tiền của giá trị tư liệu sản xuất đã sử dụng', D: 'Hình thức biểu hiện bằng tiền của giá trị thặng dư trong sản xuất' },
+        answer: 'B'
+      },
+      {
+        id: 112, part: 3,
+        question: 'Vì sao tư bản công nghiệp cần tồn tại đồng thời dưới các hình thái khác nhau khi kinh doanh liên tục?',
+        options: { A: 'Vì các bộ phận tư bản phải đồng thời thực hiện chức năng tạo giá trị trong sản xuất', B: 'Vì các bộ phận tư bản phải đồng thời thực hiện những chức năng khác nhau của tuần hoàn', C: 'Vì các bộ phận tư bản phải đồng thời thực hiện chức năng thu hồi vốn trong lưu thông', D: 'Vì các bộ phận tư bản phải đồng thời hoàn thành quá trình chuyển hóa thành tiền tệ' },
+        answer: 'B'
+      },
+      {
+        id: 113, part: 3,
+        question: 'Vì sao máy móc thuộc tư bản cố định còn nguyên liệu thuộc tư bản lưu động?',
+        options: { A: 'Vì máy móc thuộc bộ phận tư bản bất biến, nguyên liệu thuộc bộ phận tư bản khả biến', B: 'Vì máy móc chuyển giá trị từng phần, nguyên liệu chuyển toàn bộ giá trị trong một chu kỳ sản xuất', C: 'Vì máy móc được sử dụng trong sản xuất, nguyên liệu được sử dụng chủ yếu trong lưu thông', D: 'Vì máy móc trực tiếp tạo ra giá trị mới, nguyên liệu chỉ chuyển giá trị cũ vào sản phẩm' },
+        answer: 'B'
+      },
+      {
+        id: 114, part: 3,
+        question: 'Vì sao rút ngắn thời gian chu chuyển có thể làm tăng khối lượng giá trị thặng dư hằng năm?',
+        options: { A: 'Vì cùng lượng tư bản khả biến ứng trước được sử dụng nhiều vòng hơn trong năm', B: 'Vì giá trị hàng hóa sức lao động tăng lên tương ứng với số vòng chu chuyển trong năm', C: 'Vì tỷ suất giá trị thặng dư mỗi vòng tăng tương ứng với số vòng chu chuyển trong năm', D: 'Vì giá trị tư bản cố định được chuyển toàn bộ vào sản phẩm sau mỗi vòng chu chuyển' },
+        answer: 'A'
+      },
+      {
+        id: 115, part: 3,
+        question: 'Tỷ suất giá trị thặng dư phản ánh điều gì?',
+        options: { A: 'Tốc độ vận động của tư bản trong sản xuất và lưu thông', B: 'Trình độ bóc lột của tư bản đối với sức lao động làm thuê', C: 'Mức độ chuyển dịch giá trị tư bản cố định vào sản phẩm', D: 'Mức độ sinh lời của toàn bộ lượng tư bản đã ứng trước' },
+        answer: 'B'
+      },
+      {
+        id: 116, part: 3,
+        question: 'Hai phương pháp sản xuất giá trị thặng dư tuyệt đối và tương đối giống nhau ở đâu?',
+        options: { A: 'Đều làm tăng thời gian lao động thặng dư so với thời gian lao động tất yếu', B: 'Đều làm tăng thời gian lao động thặng dư bằng cách giảm giá trị sức lao động', C: 'Đều làm tăng thời gian lao động thặng dư bằng cách kéo dài ngày lao động', D: 'Đều làm tăng thời gian lao động thặng dư bằng cách nâng cao năng suất lao động cá biệt' },
+        answer: 'A'
+      },
+      {
+        id: 117, part: 3,
+        question: 'Điều kiện xuất hiện giá trị thặng dư siêu ngạch là gì?',
+        options: { A: 'Giá trị cá biệt bằng với giá trị xã hội, hàng hóa được bán theo giá trị cá biệt', B: 'Giá trị cá biệt thấp hơn giá trị xã hội, hàng hóa được bán theo giá trị cá biệt', C: 'Giá trị cá biệt cao hơn giá trị xã hội, hàng hóa được bán theo giá trị cá biệt', D: 'Giá trị cá biệt thấp hơn giá trị xã hội, hàng hóa được bán theo giá trị xã hội' },
+        answer: 'D'
+      },
+      {
+        id: 118, part: 3,
+        question: 'Vì sao giá trị thặng dư siêu ngạch có tính tạm thời với từng doanh nghiệp?',
+        options: { A: 'Năng suất cá biệt không thể thay đổi', B: 'Giá trị xã hội luôn cố định', C: 'Lợi thế năng suất cá biệt mất dần khi công nghệ phổ biến', D: 'Công nghệ mới không thể phổ biến' },
+        answer: 'C'
+      },
+      {
+        id: 119, part: 3,
+        question: 'Tại sao tăng tỷ suất giá trị thặng dư có thể làm tăng quy mô tích lũy tư bản khi các điều kiện khác không đổi?',
+        options: { A: 'Vì lượng tư bản đã ứng trước sẽ tự chuyển thành tư bản phụ thêm', B: 'Vì giá trị của tư liệu sản xuất đã sử dụng nhất thiết tăng lên', C: 'Vì khối lượng giá trị thặng dư dành cho tái đầu tư có thể tăng lên', D: 'Vì tỷ lệ tiêu dùng cá nhân của nhà tư bản nhất thiết tăng lên' },
+        answer: 'C'
+      },
+      {
+        id: 120, part: 3,
+        question: 'Vì sao chênh lệch giữa tư bản sử dụng và tư bản tiêu dùng ảnh hưởng đến tích lũy tư bản?',
+        options: { A: 'Vì máy móc chuyển toàn bộ giá trị vào sản phẩm trong mỗi chu kỳ', B: 'Vì máy móc phát huy công dụng toàn bộ nhưng chuyển giá trị dần vào sản phẩm', C: 'Vì máy móc tự tạo thêm giá trị mới ngoài phần giá trị hao mòn', D: 'Vì máy móc không chuyển giá trị nếu còn khả năng tiếp tục sử dụng' },
+        answer: 'B'
+      },
+      {
+        id: 121, part: 3,
+        question: 'Tập trung tư bản khác tích tụ tư bản ở điểm nào?',
+        options: { A: 'Tư bản hóa trực tiếp giá trị thặng dư', B: 'Luôn tăng tổng tư bản xã hội ngay lập tức', C: 'Hợp nhất các tư bản cá biệt đã có', D: 'Không tăng quy mô tư bản cá biệt' },
+        answer: 'C'
+      },
+      {
+        id: 122, part: 3,
+        question: 'Vì sao lợi nhuận che giấu nguồn gốc giá trị thặng dư?',
+        options: { A: 'Biểu hiện như kết quả của toàn bộ tư bản ứng trước', B: 'Không liên quan đến sản xuất', C: 'Chỉ phát sinh trong lưu thông', D: 'Biểu hiện như toàn bộ tiền công' },
+        answer: 'A'
+      },
+      {
+        id: 123, part: 3,
+        question: 'Giả định p = m, tỷ suất giá trị thặng dư và tốc độ chu chuyển không đổi. Vì sao tỷ suất lợi nhuận giảm khi tỷ trọng tư bản bất biến tăng?',
+        options: { A: 'Tỷ suất giá trị thặng dư tăng tương ứng với tư bản bất biến', B: 'Tỷ trọng tư bản khả biến trong tổng tư bản ứng trước giảm', C: 'Giá trị tư liệu sản xuất chuyển vào sản phẩm nhanh hơn', D: 'Tổng tư bản ứng trước luôn giảm khi tỷ trọng tư bản bất biến tăng' },
+        answer: 'B'
+      },
+      {
+        id: 124, part: 3,
+        question: 'Vì sao cạnh tranh giữa các ngành dẫn đến xu hướng hình thành tỷ suất lợi nhuận bình quân?',
+        options: { A: 'Vì cấu tạo hữu cơ của tư bản ở các ngành tự động trở nên giống nhau', B: 'Vì các ngành có cùng khối lượng giá trị thặng dư bất kể quy mô đầu tư', C: 'Vì tư bản dịch chuyển giữa các ngành làm thay đổi cung, giá cả và tỷ suất lợi nhuận', D: 'Vì các ngành thống nhất trước mức chi phí sản xuất và tỷ suất lợi nhuận' },
+        answer: 'C'
+      },
+      {
+        id: 125, part: 3,
+        question: 'Vì sao nhà tư bản sản xuất có thể nhường một phần giá trị thặng dư cho nhà tư bản thương nghiệp?',
+        options: { A: 'Vì tư bản thương nghiệp trực tiếp tạo toàn bộ giá trị mới trong lưu thông', B: 'Vì tư bản thương nghiệp luôn bán hàng hóa cao hơn giá trị của chúng', C: 'Vì tư bản thương nghiệp đảm nhiệm việc tiêu thụ hàng hóa, hỗ trợ tuần hoàn', D: 'Vì tư bản thương nghiệp quyết định toàn bộ giá trị của tư liệu sản xuất' },
+        answer: 'C'
+      },
+      {
+        id: 126, part: 3,
+        question: 'Địa tô chênh lệch I phản ánh lợi thế kinh doanh nào trong nông nghiệp?',
+        options: { A: 'Lợi thế do quyền sở hữu đất tạo ra khoản địa tô trên mọi ruộng đất', B: 'Lợi thế về năng suất tăng thêm do đầu tư thâm canh trên cùng ruộng đất', C: 'Lợi thế về độ màu mỡ tự nhiên hoặc vị trí thuận lợi của ruộng đất', D: 'Lợi thế về lãi suất vay vốn thấp hơn mức lãi suất của thị trường' },
+        answer: 'C'
+      },
+      {
+        id: 127, part: 3,
+        question: 'Địa tô chênh lệch II khác địa tô chênh lệch I chủ yếu ở cơ sở hình thành nào?',
+        options: { A: 'Hiệu quả đầu tư thâm canh trên đất', B: 'Vị trí thuận lợi của đất', C: 'Độ màu mỡ tự nhiên của đất', D: 'Quyền độc chiếm sở hữu đất đai' },
+        answer: 'A'
+      },
+      {
+        id: 128, part: 3,
+        question: 'Với c = 900, v = 100, m = 150 triệu đồng, toàn bộ c chuyển vào sản phẩm. Giá trị sản phẩm là bao nhiêu?',
+        options: { A: '1.250 triệu đồng', B: '1.150 triệu đồng', C: '1.000 triệu đồng', D: '1.050 triệu đồng' },
+        answer: 'B'
+      },
+      {
+        id: 129, part: 3,
+        question: 'Một tư bản ứng trước gồm máy móc 800 triệu đồng, nguyên liệu 100 triệu đồng, sức lao động 100 triệu đồng. Máy móc chuyển 80 triệu đồng vào sản phẩm trong kỳ; m\' = 150%. Giá trị sản phẩm và chi phí sản xuất trong kỳ lần lượt là bao nhiêu?',
+        options: { A: '430 và 330 triệu đồng', B: '1.150 và 1.000 triệu đồng', C: '430 và 280 triệu đồng', D: '350 và 200 triệu đồng' },
+        answer: 'A'
+      },
+      {
+        id: 130, part: 3,
+        question: 'Máy móc trị giá 600 triệu đồng, sử dụng 5 năm, hao mòn đều; nguyên liệu 100 triệu đồng và tiền công 50 triệu đồng mỗi vòng. Một năm sản xuất 4 vòng. Tổng giá trị tư bản cố định hao mòn và tư bản lưu động sử dụng trong năm là bao nhiêu?',
+        options: { A: '750 triệu đồng', B: '600 triệu đồng', C: '720 triệu đồng', D: '1.200 triệu đồng' },
+        answer: 'C'
+      },
+      {
+        id: 131, part: 3,
+        question: 'Tư bản khả biến ứng trước 500 triệu đồng, tỷ suất giá trị thặng dư mỗi vòng 120%. Một năm chu chuyển 3 vòng. Khối lượng giá trị thặng dư hằng năm là bao nhiêu?',
+        options: { A: '2.100 triệu đồng', B: '1.500 triệu đồng', C: '600 triệu đồng', D: '1.800 triệu đồng' },
+        answer: 'D'
+      },
+      {
+        id: 132, part: 3,
+        question: 'A và B có tư bản khả biến ứng trước lần lượt 200 và 300 triệu đồng, cùng tỷ suất giá trị thặng dư mỗi vòng 100%. A chu chuyển 4 vòng/năm, B chu chuyển 2 vòng/năm. So sánh khối lượng giá trị thặng dư hằng năm.',
+        options: { A: 'B lớn hơn A 100 triệu đồng', B: 'A lớn hơn B 100 triệu đồng', C: 'Hai doanh nghiệp bằng nhau', D: 'A lớn hơn B 200 triệu đồng' },
+        answer: 'D'
+      },
+      {
+        id: 133, part: 3,
+        question: 'Tư bản ứng trước gồm c = 800, v = 200 triệu đồng. Trong một vòng, giá trị mới là 500 triệu đồng. Giả định p = m, c chuyển hết vào sản phẩm. Tỷ suất giá trị thặng dư và tỷ suất lợi nhuận lần lượt là bao nhiêu?',
+        options: { A: '250% và 50%', B: '150% và 30%', C: '150% và 37,5%', D: '100% và 30%' },
+        answer: 'B'
+      },
+      {
+        id: 134, part: 3,
+        question: 'A có v = 200, m\' = 150%; B có v = 300, m\' = 100%. Nếu tổng tư bản ứng trước bằng nhau, so sánh tỷ suất lợi nhuận khi p = m.',
+        options: { A: 'A lớn hơn B', B: 'Không xác định được quan hệ', C: 'Bằng nhau', D: 'B lớn hơn A' },
+        answer: 'C'
+      },
+      {
+        id: 135, part: 3,
+        question: 'Ngày lao động 8 giờ, thời gian tất yếu 4 giờ. Nếu ngày lao động tăng thêm 1 giờ và thời gian tất yếu giảm 1 giờ, tỷ suất giá trị thặng dư mới là bao nhiêu?',
+        options: { A: '150%', B: '300%', C: '200%', D: '125%' },
+        answer: 'B'
+      },
+      {
+        id: 136, part: 3,
+        question: 'Ngày lao động tăng từ 8 lên 10 giờ; thời gian tất yếu giữ nguyên 4 giờ. Tỷ suất giá trị thặng dư mới là bao nhiêu?',
+        options: { A: '100%', B: '200%', C: '250%', D: '150%' },
+        answer: 'D'
+      },
+      {
+        id: 137, part: 3,
+        question: 'Ngày lao động 8 giờ, thời gian tất yếu giảm từ 4 xuống 3 giờ. Tỷ suất giá trị thặng dư mới là xấp xỉ bao nhiêu?',
+        options: { A: '166,67%', B: '150%', C: '200%', D: '100%' },
+        answer: 'A'
+      },
+      {
+        id: 138, part: 3,
+        question: 'Ngày lao động 8 giờ, thời gian tất yếu 4 giờ. Năng suất xã hội tăng làm giá trị sức lao động giảm 25%, các yếu tố khác không đổi. Tỷ suất giá trị thặng dư mới và phương pháp tương ứng là gì?',
+        options: { A: '150%; giá trị thặng dư siêu ngạch', B: '125%; giá trị thặng dư tuyệt đối', C: 'Xấp xỉ 166,67%; giá trị thặng dư tương đối', D: '200%; giá trị thặng dư tương đối' },
+        answer: 'C'
+      },
+      {
+        id: 139, part: 3,
+        question: 'Doanh nghiệp đổi mới công nghệ trước các đối thủ, giá trị cá biệt giảm nhưng giá bán theo giá trị xã hội. Khoản chênh lệch tăng thêm thuộc loại nào?',
+        options: { A: 'Lợi nhuận bình quân', B: 'Giá trị thặng dư tuyệt đối', C: 'Địa tô tuyệt đối', D: 'Giá trị thặng dư siêu ngạch' },
+        answer: 'D'
+      },
+      {
+        id: 140, part: 3,
+        question: 'Giá trị thặng dư 400 triệu đồng, tỷ lệ tích lũy 60%. Tư bản phụ thêm là bao nhiêu?',
+        options: { A: '160 triệu đồng', B: '600 triệu đồng', C: '240 triệu đồng', D: '400 triệu đồng' },
+        answer: 'C'
+      },
+      {
+        id: 141, part: 3,
+        question: 'c = 600, v = 400, m = 400. Tái đầu tư 50% m theo tỷ lệ c/v cũ. Tư bản khả biến phụ thêm là bao nhiêu?',
+        options: { A: '80', B: '120', C: '100', D: '200' },
+        answer: 'A'
+      },
+      {
+        id: 142, part: 3,
+        question: 'Một tư bản có c = 480, v = 120 triệu đồng, m\' = 100%. Nhà tư bản dành 75% giá trị thặng dư để tích lũy theo cấu tạo c/v = 4/1. Nếu tỷ suất giá trị thặng dư không đổi, khối lượng m ở vòng sau là bao nhiêu?',
+        options: { A: '138 triệu đồng', B: '150 triệu đồng', C: '210 triệu đồng', D: '144 triệu đồng' },
+        answer: 'A'
+      },
+      {
+        id: 143, part: 3,
+        question: 'Tổng tư bản ứng trước 2 tỷ đồng, tỷ suất lợi nhuận 15%. Nếu tích lũy 40% lợi nhuận, số vốn bổ sung là bao nhiêu?',
+        options: { A: '180 triệu đồng', B: '300 triệu đồng', C: '800 triệu đồng', D: '120 triệu đồng' },
+        answer: 'D'
+      },
+      {
+        id: 144, part: 3,
+        question: 'Tư bản ứng trước gồm c = 600, v = 400 triệu đồng; lợi nhuận bằng m = 200 triệu đồng. Tỷ suất lợi nhuận là bao nhiêu?',
+        options: { A: '50%', B: '20%', C: '25%', D: '40%' },
+        answer: 'B'
+      },
+      {
+        id: 145, part: 3,
+        question: 'Ban đầu c = 800, v = 200, m = 200. Sau đổi mới c = 900, v = 100, m\' không đổi. Giả định lợi nhuận bằng m, tỷ suất lợi nhuận mới là bao nhiêu?',
+        options: { A: '20%', B: '25%', C: '15%', D: '10%' },
+        answer: 'D'
+      },
+      {
+        id: 146, part: 3,
+        question: 'Tư bản ứng trước 500 triệu đồng, tạo lợi nhuận 100 triệu đồng trong kỳ. Sau tiết kiệm tư bản bất biến, tư bản ứng trước giảm 50 triệu đồng, còn lợi nhuận không đổi. Tỷ suất lợi nhuận tăng bao nhiêu điểm phần trăm?',
+        options: { A: '20 điểm phần trăm', B: 'Khoảng 4,44 điểm phần trăm', C: 'Khoảng 2,22 điểm phần trăm', D: '10 điểm phần trăm' },
+        answer: 'C'
+      },
+      {
+        id: 147, part: 3,
+        question: 'Hai ngành có tư bản ứng trước lần lượt 200 và 300 tỷ đồng, khối lượng giá trị thặng dư tương ứng 60 và 30 tỷ đồng. Khi hình thành tỷ suất lợi nhuận bình quân, tỷ suất đó và lợi nhuận bình quân của ngành thứ nhất là bao nhiêu?',
+        options: { A: '20% và 40 tỷ đồng', B: '18% và 54 tỷ đồng', C: '20% và 60 tỷ đồng', D: '18% và 36 tỷ đồng' },
+        answer: 'D'
+      },
+      {
+        id: 148, part: 3,
+        question: 'Doanh nghiệp có tư bản ứng trước 1.000 triệu đồng, trong kỳ chi phí sản xuất là 700 triệu đồng; tỷ suất lợi nhuận bình quân 12%. Giá cả sản xuất của sản phẩm trong kỳ là bao nhiêu (giả định lợi nhuận tính trên toàn bộ tư bản ứng trước trong kỳ)?',
+        options: { A: '784 triệu đồng', B: '820 triệu đồng', C: '1.120 triệu đồng', D: '880 triệu đồng' },
+        answer: 'B'
+      },
+      {
+        id: 149, part: 3,
+        question: 'Một lô hàng có giá trị 150 triệu đồng, chi phí sản xuất 110 triệu đồng. Nhà tư bản sản xuất bán cho tư bản thương nghiệp với giá 140 triệu đồng; thương nghiệp bán đúng giá trị, bỏ qua chi phí lưu thông. Hai chủ thể thu lợi nhuận lần lượt bao nhiêu?',
+        options: { A: '10 triệu đồng và 30 triệu đồng', B: '30 triệu đồng và 10 triệu đồng', C: '30 triệu đồng và 40 triệu đồng', D: '40 triệu đồng và 10 triệu đồng' },
+        answer: 'B'
+      },
+      {
+        id: 150, part: 3,
+        question: 'Vay 1 tỷ đồng, lãi suất 8%/năm, lợi nhuận trước lãi 150 triệu đồng. Giả định lãi đơn, dư nợ không đổi trong năm, bỏ qua yếu tố khác, lợi nhuận còn lại sau một năm là bao nhiêu?',
+        options: { A: '70 triệu đồng', B: '150 triệu đồng', C: '230 triệu đồng', D: '80 triệu đồng' },
+        answer: 'A'
+      },
+
+      // ==================== PHẦN 4 (CÂU 151 - 200) ====================
+      {
+        id: 151, part: 4,
+        question: 'Hai thửa đất có cùng lượng vốn, cùng lợi nhuận bình quân. Thửa A có vị trí thuận lợi hơn, tạo lợi nhuận vượt bình quân 25 triệu đồng; đầu tư thâm canh trên A tạo thêm 15 triệu đồng lợi nhuận vượt bình quân. Nếu tách riêng hai nguồn chênh lệch, địa tô chênh lệch I và II lần lượt là bao nhiêu?',
+        options: { A: '25 và 40 triệu đồng', B: '15 và 25 triệu đồng', C: '25 và 15 triệu đồng', D: '40 và 15 triệu đồng' },
+        answer: 'C'
+      },
+      {
+        id: 152, part: 4,
+        question: 'Cơ sở kinh tế chủ yếu hình thành độc quyền là gì?',
+        options: { A: 'Giảm quy mô tư bản cá biệt', B: 'Giảm chuyên môn hóa sản xuất', C: 'Phân tán sản xuất thành đơn vị nhỏ', D: 'Tích tụ và tập trung sản xuất ở trình độ cao' },
+        answer: 'D'
+      },
+      {
+        id: 153, part: 4,
+        question: 'Độc quyền nhà nước trong chủ nghĩa tư bản là sự kết hợp sức mạnh của ai?',
+        options: { A: 'Các tổ chức tiêu dùng và môi giới', B: 'Tổ chức độc quyền tư nhân và nhà nước tư sản', C: 'Người lao động và người tiêu dùng', D: 'Doanh nghiệp nhỏ và hợp tác xã' },
+        answer: 'B'
+      },
+      {
+        id: 154, part: 4,
+        question: 'Ai nghiên cứu hệ thống các đặc điểm kinh tế của chủ nghĩa tư bản độc quyền?',
+        options: { A: 'V.I. Lênin', B: 'A. Smith', C: 'D. Ricardo', D: 'F. Quesnay' },
+        answer: 'A'
+      },
+      {
+        id: 155, part: 4,
+        question: 'Hình thức độc quyền nào duy trì sự độc lập của các thành viên cả về sản xuất và lưu thông?',
+        options: { A: 'Trust', B: 'Cartel', C: 'Consortium', D: 'Syndicate' },
+        answer: 'B'
+      },
+      {
+        id: 156, part: 4,
+        question: 'Hình thức độc quyền nào thống nhất khâu mua bán nhưng các thành viên vẫn độc lập về sản xuất?',
+        options: { A: 'Trust', B: 'Syndicate', C: 'Cartel', D: 'Consortium' },
+        answer: 'B'
+      },
+      {
+        id: 157, part: 4,
+        question: 'Hình thức độc quyền nào thống nhất quản lý cả sản xuất và tiêu thụ, các thành viên trở thành cổ đông?',
+        options: { A: 'Trust', B: 'Cartel', C: 'Syndicate', D: 'Hiệp hội ngành nghề' },
+        answer: 'A'
+      },
+      {
+        id: 158, part: 4,
+        question: 'Tổ chức độc quyền đa ngành, gồm nhiều xí nghiệp thuộc các ngành khác nhau, phân bố ở nhiều nước được gọi là gì?',
+        options: { A: 'Trust', B: 'Concern', C: 'Cartel', D: 'Syndicate' },
+        answer: 'B'
+      },
+      {
+        id: 159, part: 4,
+        question: 'Tư bản tài chính hình thành từ sự dung hợp nào?',
+        options: { A: 'Tư bản thương nghiệp và tư bản nông nghiệp', B: 'Tư bản độc quyền ngân hàng và tư bản độc quyền công nghiệp', C: 'Tư bản bất biến và khả biến', D: 'Tư bản cố định và lưu động' },
+        answer: 'B'
+      },
+      {
+        id: 160, part: 4,
+        question: 'Cơ chế tài phiệt nắm quyền chi phối công ty mẹ và thông qua đó khống chế các công ty khác được gọi là gì?',
+        options: { A: 'Chế độ bảo hộ', B: 'Chế độ phân phối', C: 'Chế độ tái đầu tư', D: 'Chế độ tham dự' },
+        answer: 'D'
+      },
+      {
+        id: 161, part: 4,
+        question: 'Xuất khẩu tư bản là gì?',
+        options: { A: 'Nhập khẩu máy móc', B: 'Đưa giá trị ra nước ngoài nhằm thu giá trị thặng dư và các nguồn lợi khác', C: 'Bán hàng tiêu dùng ra nước ngoài', D: 'Trao đổi hàng hóa ngang giá' },
+        answer: 'B'
+      },
+      {
+        id: 162, part: 4,
+        question: 'Hai hình thức xuất khẩu tư bản xét theo cách thức đầu tư là gì?',
+        options: { A: 'Đầu tư nhà nước và nhập khẩu hàng hóa', B: 'Đầu tư sản xuất và xuất khẩu hàng hóa', C: 'Đầu tư thương mại và trao đổi hiện vật', D: 'Đầu tư trực tiếp và đầu tư gián tiếp' },
+        answer: 'D'
+      },
+      {
+        id: 163, part: 4,
+        question: 'Theo V.I. Lênin, các liên minh độc quyền quốc tế cạnh tranh nhằm mục đích gì?',
+        options: { A: 'Thống nhất mức tiền công thế giới', B: 'Thống nhất chi phí sản xuất thế giới', C: 'Phân phối đồng đều vốn đầu tư', D: 'Phân chia thị trường thế giới' },
+        answer: 'D'
+      },
+      {
+        id: 164, part: 4,
+        question: 'Sự phát triển của sở hữu nhà nước là biểu hiện của hình thức nào trong chủ nghĩa tư bản?',
+        options: { A: 'Độc quyền nhà nước', B: 'Cạnh tranh tự do', C: 'Tư bản thương nghiệp độc lập', D: 'Sản xuất hàng hóa giản đơn' },
+        answer: 'A'
+      },
+      {
+        id: 165, part: 4,
+        question: 'Vì sao sự phát triển của lực lượng sản xuất có thể thúc đẩy hình thành tổ chức độc quyền?',
+        options: { A: 'Vì công nghệ mới tách hoạt động sản xuất khỏi quá trình tích lũy vốn', B: 'Vì công nghệ mới đòi hỏi quy mô vốn lớn, thúc đẩy tập trung sản xuất', C: 'Vì công nghệ mới làm mọi doanh nghiệp có điều kiện sản xuất giống nhau', D: 'Vì công nghệ mới làm giảm nhu cầu vốn và phân tán quy mô sản xuất' },
+        answer: 'B'
+      },
+      {
+        id: 166, part: 4,
+        question: 'Vì sao sự phát triển của tín dụng thúc đẩy hình thành độc quyền?',
+        options: { A: 'Tín dụng tạo điều kiện tập trung vốn và mở rộng quy mô sản xuất', B: 'Tín dụng làm mọi doanh nghiệp có quy mô vốn ngang bằng nhau', C: 'Tín dụng thay thế quá trình tích tụ vốn bằng tiêu dùng', D: 'Tín dụng làm giảm nhu cầu liên kết giữa các doanh nghiệp lớn' },
+        answer: 'A'
+      },
+      {
+        id: 167, part: 4,
+        question: 'Độc quyền nhà nước trong chủ nghĩa tư bản đáp ứng yêu cầu nào?',
+        options: { A: 'Thay thế toàn bộ sản xuất xã hội hóa', B: 'Xóa bỏ sở hữu tư nhân và cạnh tranh tự do trên thị trường', C: 'Xóa bỏ lao động làm thuê và tạo điều kiện để lao động tham gia vào các doanh nghiệp độc quyền nhà nước', D: 'Điều tiết kinh tế và phục vụ lợi ích tư bản độc quyền trong điều kiện nhất định' },
+        answer: 'D'
+      },
+      {
+        id: 168, part: 4,
+        question: 'Giá độc quyền cao có thể gây hệ quả gì?',
+        options: { A: 'Tự động tạo cạnh tranh hoàn hảo', B: 'Luôn giảm chi phí tiêu dùng', C: 'Tăng chi phí người mua và phân phối lại lợi ích', D: 'Làm mọi lợi nhuận bằng nhau' },
+        answer: 'C'
+      },
+      {
+        id: 169, part: 4,
+        question: 'Vì sao độc quyền có thể kìm hãm đổi mới?',
+        options: { A: 'Công nghệ không có tác dụng với doanh nghiệp lớn', B: 'Vị thế thống lĩnh làm giảm sức ép cạnh tranh', C: 'Doanh nghiệp lớn luôn thiếu vốn', D: 'Doanh nghiệp lớn không thể tuyển kỹ sư' },
+        answer: 'B'
+      },
+      {
+        id: 170, part: 4,
+        question: 'Khi nào độc quyền có thể thúc đẩy nghiên cứu khoa học?',
+        options: { A: 'Khi duy trì công nghệ cũ bằng mọi giá', B: 'Khi tập trung được nguồn lực lớn cho nghiên cứu và phát triển', C: 'Khi ngăn cản mọi sáng kiến nội bộ', D: 'Khi giảm toàn bộ đầu tư nghiên cứu chuyển sang sản xuất và lưu thông' },
+        answer: 'B'
+      },
+      {
+        id: 171, part: 4,
+        question: 'Độc quyền tác động thế nào đến cạnh tranh?',
+        options: { A: 'Chỉ duy trì cạnh tranh nội bộ doanh nghiệp', B: 'Thủ tiêu mọi cạnh tranh, không cho phép cạnh tranh diễn ra', C: 'Không thủ tiêu cạnh tranh mà làm cạnh tranh phức tạp hơn', D: 'Chỉ tồn tại khi không có thị trường' },
+        answer: 'C'
+      },
+      {
+        id: 172, part: 4,
+        question: 'Cạnh tranh giữa tổ chức độc quyền và doanh nghiệp ngoài độc quyền thường gắn với mục đích nào?',
+        options: { A: 'Tạo sự cân bằng quy mô vốn giữa các doanh nghiệp trên thị trường', B: 'Thiết lập mức lợi nhuận đồng nhất cho tất cả các doanh nghiệp', C: 'Mở rộng phạm vi chi phối nguồn nguyên liệu và thị trường tiêu thụ', D: 'Duy trì cơ hội tiếp cận nguồn lực ngang nhau cho mọi doanh nghiệp' },
+        answer: 'C'
+      },
+      {
+        id: 173, part: 4,
+        question: 'Concern và conglomerate khác nhau chủ yếu về đặc điểm liên kết nào?',
+        options: { A: 'Conglomerate chỉ liên kết các hãng cung ứng nguyên liệu cho nhau', B: 'Conglomerate liên kết các hãng không có quan hệ trực tiếp về sản xuất hoặc dịch vụ', C: 'Conglomerate chỉ liên kết các hãng thông qua thống nhất khâu tiêu thụ', D: 'Conglomerate chỉ liên kết các hãng cùng sản xuất một loại sản phẩm' },
+        answer: 'B'
+      },
+      {
+        id: 174, part: 4,
+        question: 'Vì sao chế độ ủy nhiệm có thể tăng quyền chi phối của các tài phiệt trong công ty cổ phần?',
+        options: { A: 'Vì quyền sở hữu cổ phiếu của các cổ đông nhỏ tự động chuyển thành sở hữu nhà nước', B: 'Vì quyền biểu quyết của các cổ đông lớn phải chia đều cho các cổ đông nhỏ', C: 'Vì quyền biểu quyết của nhiều cổ đông nhỏ có thể tập trung vào người được ủy quyền', D: 'Vì quyền điều hành công ty luôn được phân chia theo số lượng cổ đông' },
+        answer: 'C'
+      },
+      {
+        id: 175, part: 4,
+        question: 'Xuất khẩu tư bản nhà nước khác xuất khẩu tư bản tư nhân về căn cứ phân loại nào?',
+        options: { A: 'Lĩnh vực sản xuất được lựa chọn để thực hiện đầu tư', B: 'Phương thức quản lý dự án ở nước tiếp nhận đầu tư', C: 'Thời hạn thực hiện dự án ở nước tiếp nhận đầu tư', D: 'Chủ thể sở hữu nguồn tư bản đưa ra nước ngoài' },
+        answer: 'D'
+      },
+      {
+        id: 176, part: 4,
+        question: 'Vì sao tổ chức độc quyền mở rộng hoạt động quốc tế?',
+        options: { A: 'Chỉ nhằm thay thế tiền tệ quốc gia', B: 'Tìm thị trường, nguồn lực và cơ hội lợi nhuận', C: 'Chỉ nhằm giảm quy mô sản xuất', D: 'Chỉ nhằm giảm đầu tư' },
+        answer: 'B'
+      },
+      {
+        id: 177, part: 4,
+        question: 'Vì sao tập đoàn xuyên quốc gia có ảnh hưởng lớn?',
+        options: { A: 'Chỉ hoạt động ở một địa phương', B: 'Không tham gia đầu tư quốc tế', C: 'Nắm nguồn vốn, công nghệ và mạng lưới sản xuất quốc tế lớn', D: 'Chỉ thực hiện giao dịch bán lẻ' },
+        answer: 'C'
+      },
+      {
+        id: 178, part: 4,
+        question: 'Sự kết hợp về nhân sự giữa tổ chức độc quyền và nhà nước tư sản biểu hiện như thế nào?',
+        options: { A: 'Các tổ chức độc quyền tách biệt hoàn toàn với bộ máy nhà nước', B: 'Các tổ chức độc quyền chỉ liên kết với nhau về kỹ thuật sản xuất', C: 'Nhân sự của các tổ chức độc quyền và bộ máy nhà nước có sự đan xen, chuyển dịch', D: 'Nhà nước chỉ tuyển dụng nhân sự từ doanh nghiệp nhỏ' },
+        answer: 'C'
+      },
+      {
+        id: 179, part: 4,
+        question: 'Vì sao nhà nước tư sản có thể đầu tư vào kết cấu hạ tầng mà độc quyền tư nhân ít muốn đầu tư?',
+        options: { A: 'Vốn đầu tư lớn, thu hồi chậm nhưng hạ tầng cần thiết cho hoạt động của nền kinh tế', B: 'Độc quyền tư nhân không có nhu cầu sử dụng kết cấu hạ tầng', C: 'Đầu tư hạ tầng làm mất cơ sở tồn tại của độc quyền tư nhân', D: 'Hạ tầng luôn có tỷ suất lợi nhuận cao hơn mọi ngành khác' },
+        answer: 'A'
+      },
+      {
+        id: 180, part: 4,
+        question: 'Vì sao sở hữu nhà nước tư sản có thể hình thành từ việc mua lại doanh nghiệp tư nhân?',
+        options: { A: 'Vì doanh nghiệp tư nhân khi có quy mô lớn mặc nhiên thuộc sở hữu nhà nước', B: 'Vì doanh nghiệp khi nộp thuế đầy đủ sẽ chuyển thành sở hữu nhà nước', C: 'Vì nhà nước khi ban hành quy định quản lý sẽ trở thành chủ sở hữu doanh nghiệp', D: 'Vì nhà nước sử dụng nguồn lực của mình để tiếp nhận quyền sở hữu doanh nghiệp' },
+        answer: 'D'
+      },
+      {
+        id: 181, part: 4,
+        question: 'Vai trò lịch sử tích cực của chủ nghĩa tư bản là gì?',
+        options: { A: 'Xóa bỏ hoàn toàn bất bình đẳng', B: 'Chấm dứt mọi khủng hoảng', C: 'Xóa bỏ mọi mâu thuẫn xã hội', D: 'Thúc đẩy lực lượng sản xuất và xã hội hóa sản xuất' },
+        answer: 'D'
+      },
+      {
+        id: 182, part: 4,
+        question: 'Mâu thuẫn cơ bản của chủ nghĩa tư bản là gì?',
+        options: { A: 'Lao động giản đơn và phức tạp', B: 'Tiền mặt và tiền gửi', C: 'Xuất khẩu và nhập khẩu', D: 'Tính xã hội hóa của sản xuất và chiếm hữu tư nhân tư bản chủ nghĩa' },
+        answer: 'D'
+      },
+      {
+        id: 183, part: 4,
+        question: 'Các doanh nghiệp độc quyền mua nguyên liệu thấp hơn giá trị 20 tỷ đồng và bán sản phẩm cao hơn giá trị 30 tỷ đồng. Giả định các khoản khác không đổi, phần lợi nhuận tăng thêm do hai chênh lệch giá là bao nhiêu?',
+        options: { A: '20 tỷ đồng', B: '10 tỷ đồng', C: '50 tỷ đồng', D: '30 tỷ đồng' },
+        answer: 'C'
+      },
+      {
+        id: 184, part: 4,
+        question: 'Tập đoàn mua lại nhiều đối thủ. Để đánh giá tác động cạnh tranh, cần ưu tiên dữ liệu nào?',
+        options: { A: 'Tổng số nhân viên và số chi nhánh', B: 'Thị trường liên quan, mức tập trung và rào cản gia nhập', C: 'Số lượng hợp đồng mua bán đã ký', D: 'Giá trị thương hiệu và chi phí quảng cáo' },
+        answer: 'B'
+      },
+      {
+        id: 185, part: 4,
+        question: 'Doanh nghiệp thống lĩnh giảm sản lượng 10%, giá tăng 20%. Doanh thu thay đổi thế nào nếu bán hết sản lượng mới?',
+        options: { A: 'Tăng 10%', B: 'Giảm 8%', C: 'Tăng 8%', D: 'Tăng 20%' },
+        answer: 'C'
+      },
+      {
+        id: 186, part: 4,
+        question: 'Ngành cấp nước có chi phí mạng lưới rất lớn và khó nhân đôi hạ tầng. Chính sách nào phù hợp nhất?',
+        options: { A: 'Giám sát giá và chất lượng, bảo đảm tiếp cận hạ tầng hợp lý', B: 'Thả nổi giá vì chi phí cố định cao', C: 'Ấn định giá thấp hơn chi phí dài hạn mà không bù đắp', D: 'Buộc mỗi nhà cung cấp xây một mạng lưới riêng' },
+        answer: 'A'
+      },
+      {
+        id: 187, part: 4,
+        question: 'Ba nhà cung cấp vật liệu đồng loạt tăng giá. Dữ kiện nào có giá trị nhất để phân biệt thỏa thuận hạn chế cạnh tranh với phản ứng độc lập trước chi phí tăng?',
+        options: { A: 'Giá bán của ba doanh nghiệp đều tăng', B: 'Các doanh nghiệp cùng hoạt động trên một địa bàn', C: 'Các doanh nghiệp cùng sử dụng một loại nguyên liệu', D: 'Bằng chứng trao đổi, thống nhất giá giữa các nhà cung cấp' },
+        answer: 'D'
+      },
+      {
+        id: 188, part: 4,
+        question: 'Doanh nghiệp nhỏ có công nghệ chuyên biệt nhưng vốn hạn chế, đối thủ lớn có lợi thế quy mô. Chiến lược nào phù hợp nhất?',
+        options: { A: 'Tập trung phân khúc cần công nghệ chuyên biệt và dịch vụ khác biệt', B: 'Mở rộng đồng loạt mọi phân khúc để đạt quy mô đối thủ', C: 'Đầu tư công suất lớn trước khi xác định nhu cầu', D: 'Giảm giá toàn bộ sản phẩm dù biên lợi nhuận âm' },
+        answer: 'A'
+      },
+      {
+        id: 189, part: 4,
+        question: 'Doanh nghiệp có thị phần lớn nhờ đổi mới nhưng yêu cầu đại lý không bán hàng đối thủ. Cơ quan quản lý nên làm gì?',
+        options: { A: 'Cấm mọi hợp đồng phân phối dài hạn', B: 'Miễn xem xét vì doanh nghiệp có công nghệ tốt', C: 'Đánh giá sức mạnh thị trường và tác động loại trừ của điều khoản độc quyền', D: 'Xử phạt chỉ vì doanh nghiệp có thị phần lớn' },
+        answer: 'C'
+      },
+      {
+        id: 190, part: 4,
+        question: 'Bốn doanh nghiệp thống nhất giá bán và thị trường tiêu thụ, sau đó giao toàn bộ việc mua bán cho một ban chung nhưng vẫn tự tổ chức sản xuất. Hình thức liên kết chuyển biến như thế nào?',
+        options: { A: 'Từ cartel sang trust', B: 'Từ cartel sang syndicate', C: 'Từ trust sang cartel', D: 'Từ syndicate sang trust' },
+        answer: 'B'
+      },
+      {
+        id: 191, part: 4,
+        question: 'Một tập đoàn mua cổ phần của nhiều hãng không có liên hệ trực tiếp về sản xuất, chủ yếu nhằm thu lợi từ kinh doanh chứng khoán. Hình thức nào phù hợp nhất với đặc trưng của chủ nghĩa tư bản độc quyền?',
+        options: { A: 'Trust do tập trung quản lý sản xuất và tiêu thụ cùng một loại sản phẩm', B: 'Concern do liên kết các xí nghiệp theo một dây chuyền cung ứng thống nhất', C: 'Conglomerate do liên kết các hãng không có quan hệ sản xuất trực tiếp', D: 'Syndicate do tập trung hoạt động mua bán sản phẩm vào một đầu mối' },
+        answer: 'C'
+      },
+      {
+        id: 192, part: 4,
+        question: 'Một tập đoàn ngân hàng mua cổ phần chi phối doanh nghiệp công nghiệp; doanh nghiệp này đồng thời tham gia kiểm soát ngân hàng. Theo lý luận của V.I. Lênin, quan hệ này phản ánh điều gì?',
+        options: { A: 'Sự tách biệt giữa tư bản cho vay và tư bản sản xuất', B: 'Sự dung hợp giữa tư bản độc quyền ngân hàng và công nghiệp hình thành tư bản tài chính', C: 'Sự thay thế tư bản tài chính bằng tư bản thương nghiệp', D: 'Sự chuyển hóa tư bản cố định thành tư bản lưu động' },
+        answer: 'B'
+      },
+      {
+        id: 193, part: 4,
+        question: 'Công ty mẹ nắm 60% cổ phần công ty A; A nắm 60% cổ phần công ty B. Giả định mỗi mức sở hữu này đủ quyền chi phối. Tỷ lệ lợi ích vốn gián tiếp của công ty mẹ tại B và khả năng chi phối B là gì?',
+        options: { A: '36%; có thể chi phối B thông qua A', B: '60%; có thể chi phối B thông qua A', C: '36%; không thể chi phối B thông qua A', D: '60%; không thể chi phối B thông qua A' },
+        answer: 'A'
+      },
+      {
+        id: 194, part: 4,
+        question: 'Tập đoàn nước ngoài xây nhà máy ở Việt Nam và trực tiếp điều hành. Hoạt động này khác xuất khẩu hàng hóa ở điểm nào?',
+        options: { A: 'Đưa vốn ra nước ngoài và trực tiếp tổ chức sản xuất để thu lợi', B: 'Chỉ chuyển giao hàng hóa không thu lợi', C: 'Chỉ bán sản phẩm sản xuất ở nước mình', D: 'Chỉ cho vay mà không tham gia quản lý' },
+        answer: 'A'
+      },
+      {
+        id: 195, part: 4,
+        question: 'Một nhà đầu tư mua trái phiếu của doanh nghiệp nước ngoài để hưởng lợi tức, không tham gia quản lý. Sau đó nhà đầu tư thành lập cơ sở sản xuất và trực tiếp điều hành ở nước đó. Hai hình thức xuất khẩu tư bản lần lượt là gì?',
+        options: { A: 'Đầu tư gián tiếp và xuất khẩu hàng hóa', B: 'Đầu tư trực tiếp và đầu tư gián tiếp', C: 'Xuất khẩu hàng hóa và đầu tư trực tiếp', D: 'Đầu tư gián tiếp và đầu tư trực tiếp' },
+        answer: 'D'
+      },
+      {
+        id: 196, part: 4,
+        question: 'Một tổ chức độc quyền bán hàng ngang giá nhưng ép giá mua đầu vào từ các nhà sản xuất nhỏ. Xét trong lý luận độc quyền, kết quả nào phù hợp nhất?',
+        options: { A: 'Có thể thu thêm lợi nhuận nhờ phân phối lại giá trị qua giá mua độc quyền thấp', B: 'Có thể trực tiếp tạo giá trị mới bằng việc hạ giá mua đầu vào trên thị trường', C: 'Không thể thu thêm lợi nhuận vì giá bán sản phẩm không cao hơn giá trị', D: 'Chỉ tăng lợi nhuận nếu thời gian lao động xã hội cần thiết của đầu vào tăng' },
+        answer: 'A'
+      },
+      {
+        id: 197, part: 4,
+        question: 'Một nhà nước tư sản mua lại doanh nghiệp hạ tầng gặp khó khăn và tiếp tục cung ứng dịch vụ với mức giá hỗ trợ sản xuất của các tập đoàn lớn. Khi phân tích theo lý luận độc quyền nhà nước, cần xem xét trọng tâm nào?',
+        options: { A: 'Quan hệ giữa quy mô vốn nhà nước và việc xóa bỏ lợi ích tư bản độc quyền', B: 'Quan hệ giữa mức giá dịch vụ và sự mất đi của cạnh tranh trong mọi ngành', C: 'Quan hệ giữa sở hữu nhà nước, điều tiết kinh tế và lợi ích của tư bản độc quyền', D: 'Quan hệ giữa quốc hữu hóa và việc chuyển ngay nền kinh tế sang sở hữu xã hội' },
+        answer: 'C'
+      },
+      {
+        id: 198, part: 4,
+        question: 'Mô hình kinh tế tổng quát của Việt Nam trong thời kỳ quá độ là gì?',
+        options: { A: 'Kinh tế tự nhiên', B: 'Kinh tế kế hoạch hóa tập trung', C: 'Kinh tế thị trường tự do tuyệt đối', D: 'Kinh tế thị trường định hướng xã hội chủ nghĩa' },
+        answer: 'D'
+      },
+      {
+        id: 199, part: 4,
+        question: 'Đại hội nào của Đảng xác định kinh tế thị trường định hướng xã hội chủ nghĩa là mô hình kinh tế tổng quát của thời kỳ quá độ?',
+        options: { A: 'Đại hội IX', B: 'Đại hội VI', C: 'Đại hội VIII', D: 'Đại hội VII' },
+        answer: 'A'
+      },
+      {
+        id: 200, part: 4,
+        question: 'Đại hội XIV xác định kinh tế thị trường định hướng xã hội chủ nghĩa có vị trí nào?',
+        options: { A: 'Một trong những hình thức phân phối thu nhập chủ yếu', B: 'Một trong những loại thị trường chuyên biệt của nền kinh tế', C: 'Một trong những phương thức tổ chức doanh nghiệp nhà nước', D: 'Một trong những trụ cột của thể chế phát triển nhanh và bền vững đất nước' },
+        answer: 'D'
+      },
+
+      // ==================== PHẦN 5 (CÂU 201 - 250) ====================
+      {
+        id: 201, part: 5,
+        question: 'Mục tiêu tổng quát của kinh tế thị trường định hướng XHCN là gì?',
+        options: { A: 'Tối đa hóa lợi nhuận của từng doanh nghiệp', B: 'Tăng trưởng bằng mọi giá', C: 'Dân giàu, nước mạnh, dân chủ, công bằng, văn minh', D: 'Bình quân hóa toàn bộ thu nhập' },
+        answer: 'C'
+      },
+      {
+        id: 202, part: 5,
+        question: 'Thành phần kinh tế nào giữ vai trò chủ đạo ở Việt Nam?',
+        options: { A: 'Kinh tế tư nhân', B: 'Kinh tế có vốn đầu tư nước ngoài', C: 'Kinh tế tập thể', D: 'Kinh tế nhà nước' },
+        answer: 'D'
+      },
+      {
+        id: 203, part: 5,
+        question: 'Kinh tế tư nhân có vị trí như thế nào trong nền kinh tế Việt Nam?',
+        options: { A: 'Là bộ phận chỉ hoạt động trong lĩnh vực dịch vụ', B: 'Giữ vai trò chủ đạo', C: 'Là một động lực quan trọng nhất', D: 'Là thành phần duy nhất giữ vai trò nền tảng' },
+        answer: 'C'
+      },
+      {
+        id: 204, part: 5,
+        question: 'Kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam đặt dưới sự lãnh đạo của tổ chức nào?',
+        options: { A: 'Các hiệp hội doanh nghiệp', B: 'Đảng Cộng sản Việt Nam', C: 'Các tổ chức trung gian thị trường', D: 'Các tổ chức nghề nghiệp' },
+        answer: 'B'
+      },
+      {
+        id: 205, part: 5,
+        question: 'Hình thức phân phối nào được xác định là chủ yếu trong nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam?',
+        options: { A: 'Theo mức đóng góp vốn và tài sản', B: 'Thông qua hệ thống phúc lợi xã hội', C: 'Theo kết quả lao động và hiệu quả kinh tế', D: 'Thông qua hệ thống an sinh xã hội' },
+        answer: 'C'
+      },
+      {
+        id: 206, part: 5,
+        question: 'Thể chế kinh tế bao gồm những yếu tố nào?',
+        options: { A: 'Tài nguyên, lao động và vốn vật chất', B: 'Máy móc, nhà xưởng và nguyên liệu', C: 'Quy tắc, luật pháp, tổ chức và cơ chế vận hành nền kinh tế', D: 'Tiền tệ, hàng hóa và kho bãi' },
+        answer: 'C'
+      },
+      {
+        id: 207, part: 5,
+        question: 'Lợi ích kinh tế là gì?',
+        options: { A: 'Quyền lực hành chính', B: 'Lợi ích tinh thần thuần túy', C: 'Địa vị xã hội thuần túy', D: 'Lợi ích vật chất thu được khi thực hiện hoạt động kinh tế' },
+        answer: 'D'
+      },
+      {
+        id: 208, part: 5,
+        question: 'Lợi ích kinh tế có vai trò gì?',
+        options: { A: 'Thước đo duy nhất của tiến bộ xã hội', B: 'Thay thế cơ chế pháp luật', C: 'Thay thế mọi động lực tinh thần', D: 'Động lực trực tiếp của các chủ thể kinh tế' },
+        answer: 'D'
+      },
+      {
+        id: 209, part: 5,
+        question: 'Quan hệ lợi ích cơ bản trong doanh nghiệp là quan hệ nào?',
+        options: { A: 'Người tiêu dùng và ngân hàng trung ương', B: 'Người mua và cơ quan thuế', C: 'Người lao động và người sử dụng lao động', D: 'Nhà đầu tư và khách du lịch' },
+        answer: 'C'
+      },
+      {
+        id: 210, part: 5,
+        question: 'Lợi ích kinh tế của người lao động làm thuê biểu hiện trực tiếp chủ yếu dưới hình thức nào?',
+        options: { A: 'Lợi tức cho vay', B: 'Tiền lương, tiền công', C: 'Lợi nhuận kinh doanh', D: 'Địa tô cho thuê đất' },
+        answer: 'B'
+      },
+      {
+        id: 211, part: 5,
+        question: 'Quan hệ lợi ích giữa những người sử dụng lao động với nhau được hình thành trong quá trình nào?',
+        options: { A: 'Tiêu dùng cá nhân của người lao động', B: 'Chi trả trợ cấp cho người lao động', C: 'Hợp tác và cạnh tranh trong kinh doanh', D: 'Phân phối tiền công trong gia đình' },
+        answer: 'C'
+      },
+      {
+        id: 212, part: 5,
+        question: 'Chủ thể nào có vai trò quản lý trong bảo đảm hài hòa lợi ích kinh tế?',
+        options: { A: 'Tổ chức môi giới', B: 'Người tiêu dùng', C: 'Doanh nghiệp riêng lẻ', D: 'Nhà nước' },
+        answer: 'D'
+      },
+      {
+        id: 213, part: 5,
+        question: 'Vì sao mô hình kinh tế thị trường định hướng xã hội chủ nghĩa phải phản ánh điều kiện lịch sử cụ thể của Việt Nam?',
+        options: { A: 'Vì các quốc gia có cùng trình độ phát triển phải áp dụng mô hình giống nhau', B: 'Vì đặc trưng của mô hình kinh tế chỉ do quan hệ trao đổi quốc tế quyết định', C: 'Vì mô hình kinh tế thị trường có đặc trưng chung và đặc trưng riêng của từng quốc gia', D: 'Vì mỗi quốc gia có thể xây dựng mô hình không chịu tác động của quy luật thị trường' },
+        answer: 'C'
+      },
+      {
+        id: 214, part: 5,
+        question: 'Vì sao phát triển kinh tế thị trường định hướng XHCN ở Việt Nam là tất yếu?',
+        options: { A: 'Phù hợp quy luật phát triển kinh tế và yêu cầu phát triển lực lượng sản xuất', B: 'Do sản xuất hàng hóa đã biến mất', C: 'Do mọi nước có cùng mô hình kinh tế', D: 'Do thị trường không có khuyết tật' },
+        answer: 'A'
+      },
+      {
+        id: 215, part: 5,
+        question: 'Định hướng XHCN thể hiện tập trung ở đâu?',
+        options: { A: 'Phát triển vì con người, gắn tăng trưởng với tiến bộ và công bằng xã hội', B: 'Chỉ tối đa hóa tăng trưởng', C: 'Chỉ duy trì một hình thức sở hữu', D: 'Chỉ phân phối theo vốn' },
+        answer: 'A'
+      },
+      {
+        id: 216, part: 5,
+        question: 'Vì sao Việt Nam có nhiều hình thức sở hữu?',
+        options: { A: 'Mọi ngành có cùng trình độ', B: 'Trình độ lực lượng sản xuất còn đa dạng', C: 'Không có thể chế sở hữu', D: 'Không có phân công lao động' },
+        answer: 'B'
+      },
+      {
+        id: 217, part: 5,
+        question: 'Vai trò chủ đạo của kinh tế nhà nước được hiểu thế nào?',
+        options: { A: 'Lực lượng vật chất quan trọng để định hướng, điều tiết nền kinh tế', B: 'Nhà nước kinh doanh mọi lĩnh vực', C: 'Kinh tế tư nhân không được phát triển', D: 'Mọi doanh nghiệp nhà nước được miễn đánh giá hiệu quả' },
+        answer: 'A'
+      },
+      {
+        id: 218, part: 5,
+        question: 'Vì sao phát triển kinh tế tư nhân phù hợp với đặc trưng sở hữu của kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam?',
+        options: { A: 'Đồng nhất mọi hình thức sở hữu với sở hữu tư nhân', B: 'Phát huy nguồn lực của nhiều hình thức sở hữu trong khuôn khổ pháp luật', C: 'Chuyển vai trò chủ đạo từ kinh tế nhà nước sang mọi doanh nghiệp tư nhân', D: 'Thay thế cơ chế điều tiết của Nhà nước bằng cơ chế tự quản doanh nghiệp' },
+        answer: 'B'
+      },
+      {
+        id: 219, part: 5,
+        question: 'Trong quan hệ quản lý nền kinh tế ở Việt Nam, việc phát huy vai trò của thị trường và Nhà nước có ý nghĩa gì?',
+        options: { A: 'Chuyển toàn bộ nhiệm vụ phân bổ nguồn lực từ thị trường sang cơ quan quản lý', B: 'Chuyển toàn bộ nhiệm vụ bảo đảm công bằng xã hội cho các doanh nghiệp', C: 'Tách hoạt động điều tiết vĩ mô khỏi những biến động của thị trường', D: 'Kết hợp phân bổ nguồn lực theo tín hiệu thị trường với điều tiết vì mục tiêu phát triển' },
+        answer: 'D'
+      },
+      {
+        id: 220, part: 5,
+        question: 'Phân phối theo kết quả lao động có ý nghĩa gì?',
+        options: { A: 'Chỉ khuyến khích góp vốn', B: 'Bảo đảm mọi thu nhập bằng nhau', C: 'Tách thu nhập khỏi đóng góp', D: 'Khuyến khích năng suất và hiệu quả lao động' },
+        answer: 'D'
+      },
+      {
+        id: 221, part: 5,
+        question: 'Vì sao phân phối theo mức đóng góp vốn và các nguồn lực khác được thực hiện cùng phân phối theo lao động?',
+        options: { A: 'Vì nhiều nguồn lực khác nhau tham gia vào quá trình tạo ra thu nhập', B: 'Vì mọi chủ thể kinh tế đều có mức đóng góp nguồn lực giống nhau', C: 'Vì thu nhập từ vốn góp là hình thức duy nhất khuyến khích đầu tư', D: 'Vì vốn góp và tài sản có thể thay thế toàn bộ vai trò của lao động' },
+        answer: 'A'
+      },
+      {
+        id: 222, part: 5,
+        question: 'Vì sao cần gắn tăng trưởng với công bằng xã hội?',
+        options: { A: 'Không cần nâng cao năng suất', B: 'Mọi chênh lệch thu nhập đều phải xóa ngay', C: 'Phát triển kinh tế phải phục vụ nâng cao đời sống con người', D: 'Tăng trưởng kinh tế tự nó đã có khả năng tạo ra công bằng xã hội' },
+        answer: 'C'
+      },
+      {
+        id: 223, part: 5,
+        question: 'Vì sao cần hoàn thiện thể chế kinh tế thị trường?',
+        options: { A: 'Hạn chế quyền kinh doanh hợp pháp', B: 'Ấn định mọi giao dịch', C: 'Thay thế mọi quy luật kinh tế bằng công cụ pháp luật và chính sách', D: 'Tạo môi trường minh bạch và nâng cao hiệu quả phân bổ nguồn lực' },
+        answer: 'D'
+      },
+      {
+        id: 224, part: 5,
+        question: 'Vì sao cần bảo vệ quyền sở hữu hợp pháp?',
+        options: { A: 'Tạo động lực đầu tư và kinh doanh', B: 'Bảo đảm mọi chủ thể có tài sản bằng nhau', C: 'Loại bỏ cạnh tranh', D: 'Chuyển mọi tài sản về một chủ thể' },
+        answer: 'A'
+      },
+      {
+        id: 225, part: 5,
+        question: 'Cạnh tranh bình đẳng giữa các thành phần kinh tế có tác dụng gì?',
+        options: { A: 'Xóa bỏ khác biệt năng suất', B: 'Bảo đảm lợi nhuận bằng nhau', C: 'Phát huy tiềm năng và sử dụng hiệu quả nguồn lực', D: 'Loại bỏ mọi rủi ro, đảm bảo bình đẳng cho các chủ thể' },
+        answer: 'C'
+      },
+      {
+        id: 226, part: 5,
+        question: 'Vì sao cần phát triển đồng bộ các loại thị trường?',
+        options: { A: 'Hạn chế lưu chuyển nguồn lực', B: 'Nâng cao hiệu quả huy động và phân bổ nguồn lực', C: 'Thay thế quan hệ cung - cầu bằng sự điều tiết thông qua chính sách', D: 'Chỉ phát triển thị trường hàng tiêu dùng' },
+        answer: 'B'
+      },
+      {
+        id: 227, part: 5,
+        question: 'Lợi ích kinh tế phản ánh bản chất của các quan hệ kinh tế ở điểm nào?',
+        options: { A: 'Nó phản ánh riêng mức độ thỏa mãn nhu cầu tinh thần của các chủ thể', B: 'Nó thể hiện mục đích và động cơ vật chất của các chủ thể trong quan hệ kinh tế', C: 'Nó chỉ phản ánh sự khác biệt về kỹ năng sản xuất của các chủ thể', D: 'Nó chỉ thể hiện kết quả sử dụng quyền lực hành chính của các chủ thể' },
+        answer: 'B'
+      },
+      {
+        id: 228, part: 5,
+        question: 'Trình độ phát triển lực lượng sản xuất ảnh hưởng đến quan hệ lợi ích kinh tế như thế nào?',
+        options: { A: 'Quyết định mức hưởng lợi giống nhau giữa mọi chủ thể tham gia', B: 'Tác động đến khả năng tạo ra của cải và mức độ thỏa mãn lợi ích', C: 'Tự động loại bỏ mọi xung đột trong quá trình phân phối thu nhập', D: 'Làm cho lợi ích kinh tế tách khỏi phương thức tổ chức sản xuất' },
+        answer: 'B'
+      },
+      {
+        id: 229, part: 5,
+        question: 'Vì sao lợi ích người lao động và người sử dụng lao động vừa thống nhất vừa mâu thuẫn?',
+        options: { A: 'Hai bên chỉ có mâu thuẫn, không có thống nhất', B: 'Cùng cần doanh nghiệp phát triển nhưng có thể khác nhau về phân chia kết quả', C: 'Hai bên không phụ thuộc nhau', D: 'Hai bên luôn có lợi ích đồng nhất, cùng nhau nỗ lực đạt mục tiêu của chính mình' },
+        answer: 'B'
+      },
+      {
+        id: 230, part: 5,
+        question: 'Vì sao quan hệ giữa những người lao động có cả hợp tác và cạnh tranh?',
+        options: { A: 'Vì họ có lợi ích chỉ phụ thuộc vào quan hệ với chủ thể cho vay vốn', B: 'Vì họ có lợi ích chung nhưng cũng cạnh tranh về cơ hội việc làm và thu nhập', C: 'Vì họ có cùng mức tiền lương nên không có sự khác biệt về lợi ích', D: 'Vì họ có cùng kỹ năng nghề nghiệp nên không cần phối hợp lao động' },
+        answer: 'B'
+      },
+      {
+        id: 231, part: 5,
+        question: 'Nguyên tắc giải quyết lợi ích cá nhân và xã hội là gì?',
+        options: { A: 'Kết hợp hài hòa các lợi ích chính đáng', B: 'Phủ nhận mọi lợi ích cá nhân', C: 'Tuyệt đối hóa lợi ích cá nhân cốt lõi', D: 'Chỉ bảo đảm lợi ích doanh nghiệp' },
+        answer: 'A'
+      },
+      {
+        id: 232, part: 5,
+        question: 'Công bằng theo chức năng trong phân phối thu nhập được xác định căn cứ vào yếu tố nào?',
+        options: { A: 'Mức chênh lệch thu nhập giữa các nhóm dân cư trong xã hội', B: 'Mức nhu cầu tiêu dùng như nhau của các chủ thể kinh tế', C: 'Mức đóng góp của mỗi chủ thể trong quá trình tạo ra thu nhập', D: 'Mức thu nhập tuyệt đối mà mỗi chủ thể đang nhận được sau quá trình lao động' },
+        answer: 'C'
+      },
+      {
+        id: 233, part: 5,
+        question: 'Bảo hiểm xã hội góp phần thực hiện mục tiêu nào?',
+        options: { A: 'An sinh xã hội và chia sẻ rủi ro', B: 'Thay thế toàn bộ tiết kiệm cá nhân', C: 'Tăng độc quyền', D: 'Thay thế tiền công, hỗ trợ người yếu thế' },
+        answer: 'A'
+      },
+      {
+        id: 234, part: 5,
+        question: 'Thuế thu nhập điều tiết lợi ích qua cơ chế nào?',
+        options: { A: 'Phân phối lại một phần thu nhập', B: 'Thay thế toàn bộ phân phối lần đầu', C: 'Ấn định mọi mức tiền công', D: 'Xóa bỏ quyền sở hữu' },
+        answer: 'A'
+      },
+      {
+        id: 235, part: 5,
+        question: 'Nhà nước bảo đảm hài hòa lợi ích bằng cách nào?',
+        options: { A: 'Xây dựng pháp luật, chính sách và cơ chế điều tiết phù hợp', B: 'Thay thế mọi giao dịch thị trường', C: 'Ấn định mọi thu nhập bằng nhau', D: 'Chỉ bảo vệ lợi ích người sử dụng lao động' },
+        answer: 'A'
+      },
+      {
+        id: 236, part: 5,
+        question: 'Doanh nghiệp nhà nước thua lỗ kéo dài trong lĩnh vực cạnh tranh. Giải pháp nào phù hợp với vai trò chủ đạo và hiệu quả nguồn lực?',
+        options: { A: 'Bù lỗ vô điều kiện để giữ quy mô', B: 'Đánh giá nguyên nhân, đổi mới quản trị và tái cơ cấu theo chức năng', C: 'Loại bỏ đối thủ tư nhân để tăng doanh thu', D: 'Duy trì nguyên trạng vì hình thức sở hữu' },
+        answer: 'B'
+      },
+      {
+        id: 237, part: 5,
+        question: 'Một doanh nghiệp chia lợi nhuận theo tỷ lệ vốn góp, trả tiền công theo kết quả lao động và tham gia quỹ phúc lợi. Đánh giá nào phù hợp với đặc trưng phân phối ở Việt Nam?',
+        options: { A: 'Tham gia quỹ phúc lợi đòi hỏi thay thế tiền công theo kết quả bằng phân phối bình quân', B: 'Các hình thức có thể cùng tồn tại, phản ánh đóng góp nguồn lực và mục tiêu xã hội', C: 'Chia lợi nhuận theo vốn góp làm mất tính định hướng xã hội của mọi hình thức phân phối', D: 'Trả tiền công theo kết quả lao động đòi hỏi loại bỏ phân phối theo vốn góp' },
+        answer: 'B'
+      },
+      {
+        id: 238, part: 5,
+        question: 'Năng suất tăng 15%, lợi nhuận tăng nhưng thu nhập lao động không đổi. Giải pháp phân phối phù hợp nhất?',
+        options: { A: 'Chia toàn bộ lợi nhuận tăng thêm mà không xét tái đầu tư', B: 'Tăng đồng loạt 15% bất kể đóng góp và hiệu quả', C: 'Giữ nguyên thu nhập vì lợi nhuận chỉ thuộc chủ sở hữu', D: 'Thương lượng cơ chế thưởng gắn đóng góp, năng suất và khả năng tài chính' },
+        answer: 'D'
+      },
+      {
+        id: 239, part: 5,
+        question: 'Hai dự án có lợi nhuận tương đương; dự án A gây ô nhiễm lớn, B có chi phí xử lý môi trường đầy đủ. Địa phương nên ưu tiên tiêu chí nào?',
+        options: { A: 'Chỉ lợi nhuận kế toán của nhà đầu tư', B: 'Chỉ tổng vốn đăng ký', C: 'Hiệu quả kinh tế - xã hội sau khi tính chi phí môi trường', D: 'Chỉ số lượng lao động tuyển ban đầu' },
+        answer: 'C'
+      },
+      {
+        id: 240, part: 5,
+        question: 'Doanh nghiệp tư nhân khó tiếp cận đất đai do thủ tục thiếu minh bạch. Giải pháp thể chế phù hợp nhất?',
+        options: { A: 'Bỏ mọi tiêu chuẩn sử dụng đất', B: 'Cấp đất ưu tiên theo quan hệ hành chính', C: 'Chỉ hỗ trợ doanh nghiệp đã có quy mô lớn', D: 'Công khai tiêu chí, đơn giản hóa thủ tục và bảo đảm tiếp cận bình đẳng' },
+        answer: 'D'
+      },
+      {
+        id: 241, part: 5,
+        question: 'Một ngành đề xuất ưu đãi chỉ dành cho các doanh nghiệp đang có vị thế lớn, dù các doanh nghiệp khác có cùng điều kiện đáp ứng. Giải pháp thể chế nào phù hợp hơn?',
+        options: { A: 'Xác lập tiêu chí tiếp cận minh bạch dựa trên mục tiêu chính sách và điều kiện thực tế', B: 'Chuyển ưu đãi cho doanh nghiệp quy mô nhỏ mà không xét điều kiện thực hiện', C: 'Duy trì ưu đãi theo vị thế thị trường để bảo đảm lợi ích cho nhóm đang đầu tư', D: 'Phân bổ ưu đãi bằng nhau cho mọi doanh nghiệp mà không xét mục tiêu chính sách' },
+        answer: 'A'
+      },
+      {
+        id: 242, part: 5,
+        question: 'Doanh nghiệp có lãi nhưng nợ bảo hiểm xã hội. Phương án nào hài hòa lợi ích hợp pháp?',
+        options: { A: 'Khắc phục nợ bảo hiểm, điều chỉnh kế hoạch dòng tiền và bảo đảm quyền lợi lao động', B: 'Ưu tiên cổ tức rồi mới xem xét nghĩa vụ bảo hiểm', C: 'Thay bảo hiểm bắt buộc bằng thưởng tùy ý', D: 'Chuyển toàn bộ nghĩa vụ đóng sang người lao động' },
+        answer: 'A'
+      },
+      {
+        id: 243, part: 5,
+        question: 'Cơ sở sản xuất muốn giảm chi phí tiền công, trong khi người lao động muốn tăng thu nhập. Năng suất còn có thể cải thiện nhờ tổ chức lại lao động. Phương án nào giải quyết mâu thuẫn lợi ích có tính bền vững nhất?',
+        options: { A: 'Thương lượng tiêu chí năng suất, tiền công và phân chia kết quả tăng thêm hợp lý', B: 'Thương lượng giữ mức tiền công cũ và dành toàn bộ phần tăng thêm để giảm chi phí', C: 'Thương lượng tăng tiền công cố định mà không xem xét điều kiện sản xuất và tiêu thụ', D: 'Thương lượng giảm giờ làm nhưng giữ mọi định mức cũ mà không điều chỉnh tổ chức sản xuất' },
+        answer: 'A'
+      },
+      {
+        id: 244, part: 5,
+        question: 'Một nhóm doanh nghiệp đề nghị hạn chế cấp phép cho đối thủ để tăng thu nhập của các thành viên. Đánh giá nào phù hợp với lý luận về quan hệ lợi ích kinh tế?',
+        options: { A: 'Lợi ích nhóm cần được ưu tiên nếu làm tăng doanh thu của các doanh nghiệp lớn', B: 'Lợi ích nhóm phù hợp với lợi ích xã hội nếu làm giảm số chủ thể cạnh tranh', C: 'Lợi ích nhóm cần được bảo vệ nếu mọi thành viên trong nhóm đều đồng thuận', D: 'Lợi ích nhóm cần được kiểm soát nếu phương thức thực hiện xâm hại lợi ích xã hội' },
+        answer: 'D'
+      },
+      {
+        id: 245, part: 5,
+        question: 'Nhà thầu có thể tiết kiệm 5% chi phí bằng vật liệu không đạt chuẩn hoặc 3% bằng tối ưu định mức hợp pháp. Phương án nào phù hợp?',
+        options: { A: 'Chọn vật liệu không đạt chuẩn nếu chưa bị phát hiện', B: 'Chọn vật liệu không đạt chuẩn vì tiết kiệm chi phí hơn', C: 'Chọn tối ưu định mức hợp pháp vì bảo đảm chất lượng và tuân thủ quy định', D: 'Kết hợp cả hai để tối đa hóa lợi nhuận' },
+        answer: 'C'
+      },
+      {
+        id: 246, part: 5,
+        question: 'Doanh nghiệp kê khai chi phí khống để giảm thuế. Biện pháp nào xử lý đúng quan hệ lợi ích?',
+        options: { A: 'Điều chỉnh kê khai, thực hiện nghĩa vụ thuế và kiểm soát nội bộ', B: 'Chỉ giảm thưởng nhân viên kế toán', C: 'Chuyển chi phí khống sang kỳ sau', D: 'Giữ nguyên kê khai nếu doanh nghiệp tạo nhiều việc làm' },
+        answer: 'A'
+      },
+      {
+        id: 247, part: 5,
+        question: 'Một doanh nghiệp có 10 tỷ đồng để phân phối theo hai phương án. Phương án X chỉ căn cứ mức đóng góp; phương án Y căn cứ mức đóng góp và dành một phần hỗ trợ lao động khó khăn. Nếu muốn kết hợp công bằng theo chức năng với điều hòa thu nhập, lựa chọn nào phù hợp?',
+        options: { A: 'Y, nếu toàn bộ thu nhập của người lao động được điều chỉnh về cùng một mức', B: 'X, vì mức đóng góp là căn cứ duy nhất cần xét trong mọi mục tiêu công bằng', C: 'X, vì mọi hình thức hỗ trợ thu nhập đều loại bỏ tác dụng của lợi ích kinh tế', D: 'Y, nếu phần hỗ trợ được xác định minh bạch và vẫn bảo đảm động lực đóng góp' },
+        answer: 'D'
+      },
+      {
+        id: 248, part: 5,
+        question: 'Giá hàng thiết yếu tăng do thiếu cung tạm thời. Chính sách nào vừa hỗ trợ người nghèo vừa hạn chế méo mó tín hiệu giá?',
+        options: { A: 'Trợ cấp đồng đều mọi người mua bất kể thu nhập', B: 'Khơi thông nguồn cung và hỗ trợ có mục tiêu cho nhóm dễ tổn thương', C: 'Hạn chế lưu thông giữa các địa phương', D: 'Áp giá trần thấp hơn chi phí dài hạn cho mọi người bán' },
+        answer: 'B'
+      },
+      {
+        id: 249, part: 5,
+        question: 'Dự án hạ tầng có lợi ích xã hội lớn nhưng làm mất sinh kế của một nhóm dân cư. Phương án nào hài hòa lợi ích nhất?',
+        options: { A: 'Chỉ bồi thường tài sản mà bỏ qua sinh kế', B: 'Đánh giá tác động, tham vấn, bồi thường và hỗ trợ phục hồi sinh kế', C: 'Hủy mọi dự án có tác động phân phối', D: 'Chỉ tính lợi nhuận nhà đầu tư' },
+        answer: 'B'
+      },
+      {
+        id: 250, part: 5,
+        question: 'Cách mạng công nghiệp lần thứ nhất gắn với thành tựu nào?',
+        options: { A: 'Máy tính điện tử', B: 'Máy hơi nước', C: 'Trí tuệ nhân tạo', D: 'Điện năng' },
+        answer: 'B'
+      },
+
+      // ==================== PHẦN 6 (CÂU 251 - 300) ====================
+      {
+        id: 251, part: 6,
+        question: 'Theo C. Mác, ba giai đoạn phát triển của cách mạng công nghiệp lần thứ nhất là gì?',
+        options: { A: 'Hiệp tác giản đơn, cơ khí điện, công nghiệp thông minh', B: 'Thủ công cá thể, cơ khí hóa, tự động hóa toàn bộ', C: 'Hiệp tác giản đơn, công trường thủ công, đại công nghiệp', D: 'Công trường thủ công, điện khí hóa, số hóa sản xuất' },
+        answer: 'C'
+      },
+      {
+        id: 252, part: 6,
+        question: 'Cách mạng công nghiệp lần thứ hai gắn với thành tựu nào?',
+        options: { A: 'Internet vạn vật', B: 'Điện năng và sản xuất hàng loạt', C: 'Điện toán đám mây', D: 'Máy hơi nước' },
+        answer: 'B'
+      },
+      {
+        id: 253, part: 6,
+        question: 'Cách mạng công nghiệp lần thứ ba gắn với yếu tố nào?',
+        options: { A: 'Cơ giới hóa bằng hơi nước', B: 'Sản xuất hàng loạt bằng điện', C: 'Công cụ thủ công', D: 'Công nghệ thông tin và tự động hóa' },
+        answer: 'D'
+      },
+      {
+        id: 254, part: 6,
+        question: 'Công nghệ tiêu biểu của cách mạng công nghiệp lần thứ tư là gì?',
+        options: { A: 'Động cơ hơi nước', B: 'Máy dệt cơ khí', C: 'Dây chuyền cơ khí sơ khai', D: 'Trí tuệ nhân tạo' },
+        answer: 'D'
+      },
+      {
+        id: 255, part: 6,
+        question: 'Mô hình công nghiệp hóa cổ điển ở Anh bắt đầu từ ngành nào?',
+        options: { A: 'Công nghiệp chế tạo máy', B: 'Công nghiệp dệt', C: 'Công nghiệp luyện kim', D: 'Công nghiệp điện lực' },
+        answer: 'B'
+      },
+      {
+        id: 256, part: 6,
+        question: 'Mô hình công nghiệp hóa kiểu Liên Xô ưu tiên phát triển lĩnh vực nào?',
+        options: { A: 'Công nghiệp nhẹ', B: 'Công nghiệp hàng tiêu dùng', C: 'Công nghiệp nặng', D: 'Dịch vụ tài chính' },
+        answer: 'C'
+      },
+      {
+        id: 257, part: 6,
+        question: 'Chiến lược công nghiệp hóa của Nhật Bản và các nước công nghiệp mới có đặc điểm nào?',
+        options: { A: 'Công nghiệp hóa rút ngắn, đẩy mạnh xuất khẩu và tiếp thu công nghệ', B: 'Công nghiệp hóa cổ điển bắt đầu từ dệt thủ công', C: 'Ưu tiên công nghiệp nặng bằng kế hoạch hóa mệnh lệnh', D: 'Chủ yếu tự nghiên cứu công nghệ từ trình độ thấp đến cao' },
+        answer: 'A'
+      },
+      {
+        id: 258, part: 6,
+        question: 'Cơ sở của công nghiệp hóa, hiện đại hóa là gì?',
+        options: { A: 'Duy trì lao động thủ công', B: 'Sử dụng phổ biến công nghệ, phương tiện và phương pháp tiên tiến, hiện đại', C: 'Chỉ tăng số lượng lao động', D: 'Chủ yếu mở rộng khai thác tài nguyên' },
+        answer: 'B'
+      },
+      {
+        id: 259, part: 6,
+        question: 'Yếu tố giữ vai trò quyết định trong kinh tế tri thức là gì?',
+        options: { A: 'Tài nguyên thô', B: 'Diện tích đất', C: 'Lao động giản đơn', D: 'Tri thức' },
+        answer: 'D'
+      },
+      {
+        id: 260, part: 6,
+        question: 'Nội dung công nghiệp hóa, hiện đại hóa nào liên quan trực tiếp đến quan hệ sản xuất?',
+        options: { A: 'Mở rộng ứng dụng máy móc trong các khâu sản xuất', B: 'Đẩy mạnh chuyển dịch cơ cấu ngành theo hướng hiện đại', C: 'Hoàn thiện quan hệ sản xuất phù hợp với trình độ lực lượng sản xuất', D: 'Tăng cường nghiên cứu và chuyển giao công nghệ mới' },
+        answer: 'C'
+      },
+      {
+        id: 261, part: 6,
+        question: 'Hội nhập kinh tế quốc tế là quá trình nào?',
+        options: { A: 'Gắn kết nền kinh tế quốc gia với nền kinh tế thế giới', B: 'Chỉ thay thế hàng nhập khẩu', C: 'Chỉ mở rộng tiêu dùng trong nước', D: 'Tách biệt thị trường nội địa' },
+        answer: 'A'
+      },
+      {
+        id: 262, part: 6,
+        question: 'Mức độ hội nhập nào đứng trước khu vực mậu dịch tự do trong trình tự từ thấp đến cao của giáo trình?',
+        options: { A: 'Liên minh kinh tế - tiền tệ', B: 'Liên minh thuế quan', C: 'Thỏa thuận thương mại ưu đãi', D: 'Thị trường chung' },
+        answer: 'C'
+      },
+      {
+        id: 263, part: 6,
+        question: 'Mức độ hội nhập nào đứng ngay sau liên minh thuế quan?',
+        options: { A: 'Khu vực mậu dịch tự do', B: 'Thị trường chung', C: 'Liên minh kinh tế - tiền tệ', D: 'Thỏa thuận thương mại ưu đãi' },
+        answer: 'B'
+      },
+      {
+        id: 264, part: 6,
+        question: 'Vì sao cách mạng công nghiệp không chỉ làm thay đổi công cụ lao động mà còn làm thay đổi phân công lao động xã hội?',
+        options: { A: 'Vì công nghệ mới làm cho mọi ngành có cùng cơ cấu sử dụng lao động, xóa nhòa ranh giới giữa các loại lao động', B: 'Vì công nghệ mới chỉ thay đổi số lượng máy móc trong từng doanh nghiệp', C: 'Vì công nghệ mới tạo ra ngành nghề, phương thức tổ chức và yêu cầu lao động mới', D: 'Vì công nghệ mới giữ nguyên cơ cấu ngành nhưng thay đổi giá bán sản phẩm' },
+        answer: 'C'
+      },
+      {
+        id: 265, part: 6,
+        question: 'Tại sao mô hình công nghiệp hóa cổ điển ở Anh bắt đầu từ công nghiệp nhẹ?',
+        options: { A: 'Vì ngành này có thời gian thu hồi vốn dài hơn các ngành công nghiệp nặng', B: 'Vì ngành này đòi hỏi đầu tư ban đầu lớn hơn các ngành công nghiệp nặng', C: 'Vì ngành này phụ thuộc hoàn toàn vào nguồn vốn ngân sách nhà nước', D: 'Vì ngành này cần vốn tương đối ít, thu hồi vốn nhanh, tạo điều kiện tích lũy' },
+        answer: 'D'
+      },
+      {
+        id: 266, part: 6,
+        question: 'Vì sao mô hình công nghiệp hóa của Nhật Bản và NICs có thể rút ngắn thời gian so với mô hình cổ điển?',
+        options: { A: 'Chỉ dựa vào tích lũy vốn từ ngành dệt trong thời gian dài', B: 'Chỉ ưu tiên công nghiệp nặng bằng kế hoạch hóa tập trung', C: 'Tự nghiên cứu mọi công nghệ từ đầu và hạn chế chuyển giao, nỗ lực xây dựng, phát triển, làm chủ công nghệ', D: 'Kết hợp tiếp nhận công nghệ tiên tiến với phát huy nguồn lực và năng lực công nghệ trong nước' },
+        answer: 'D'
+      },
+      {
+        id: 267, part: 6,
+        question: 'Vì sao công nghiệp hóa, hiện đại hóa là tất yếu ở Việt Nam?',
+        options: { A: 'Để giảm vai trò dịch vụ trong cơ cấu ngành kinh tế', B: 'Để loại bỏ nông nghiệp, giảm tuyệt đối mức đóng góp của nông nghiệp trong quá trình phát triển', C: 'Phát triển lực lượng sản xuất và xây dựng cơ sở vật chất kỹ thuật hiện đại', D: 'Chỉ để tăng tỷ trọng công nghiệp nặng' },
+        answer: 'C'
+      },
+      {
+        id: 268, part: 6,
+        question: 'Vì sao công nghiệp hóa, hiện đại hóa ở Việt Nam cần gắn với phát triển kinh tế tri thức?',
+        options: { A: 'Vì tri thức và công nghệ giúp nâng năng suất, rút ngắn quá trình phát triển', B: 'Vì tri thức cho phép thay thế toàn bộ cơ sở vật chất của nền kinh tế', C: 'Vì tri thức chỉ phát huy tác dụng sau khi hoàn thành công nghiệp hóa', D: 'Vì tri thức làm cho đầu tư vào sản xuất vật chất không còn cần thiết' },
+        answer: 'A'
+      },
+      {
+        id: 269, part: 6,
+        question: 'Chuyển dịch cơ cấu kinh tế theo hướng hiện đại nhằm mục đích gì?',
+        options: { A: 'Duy trì cơ cấu lạc hậu', B: 'Giảm liên kết ngành', C: 'Loại bỏ toàn bộ nông nghiệp và vai trò của nó', D: 'Nâng cao năng suất, chất lượng và hiệu quả' },
+        answer: 'D'
+      },
+      {
+        id: 270, part: 6,
+        question: 'Phát triển kết cấu hạ tầng có ý nghĩa gì đối với chuyển dịch cơ cấu kinh tế?',
+        options: { A: 'Bảo đảm mọi ngành kinh tế phát triển với tốc độ và quy mô giống nhau', B: 'Tạo điều kiện kết nối sản xuất, lưu thông và dịch chuyển các nguồn lực', C: 'Thay thế chức năng nghiên cứu và đổi mới công nghệ của doanh nghiệp', D: 'Tách hoạt động sản xuất của các vùng khỏi mạng lưới thị trường chung' },
+        answer: 'B'
+      },
+      {
+        id: 271, part: 6,
+        question: 'Vì sao cần phát triển công nghiệp hỗ trợ?',
+        options: { A: 'Để phát triển khai thác nguyên liệu và mở rộng thị trường xuất khẩu', B: 'Để tăng năng lực lắp ráp và mở rộng quy mô sản phẩm cuối cùng', C: 'Để nâng cao năng lực cung ứng nội địa và tham gia chuỗi giá trị', D: 'Để mở rộng nhập khẩu linh kiện và phát triển thị trường tiêu thụ' },
+        answer: 'C'
+      },
+      {
+        id: 272, part: 6,
+        question: 'Vì sao nhân lực chất lượng cao có vai trò quan trọng trong quá trình hiện đại hóa?',
+        options: { A: 'Vì quyết định khả năng tiếp nhận, làm chủ và sáng tạo công nghệ', B: 'Vì quyết định khả năng huy động, phân bổ và tích lũy vốn đầu tư', C: 'Vì quyết định khả năng mở rộng quy mô và số lượng lao động', D: 'Vì quyết định khả năng khai thác tài nguyên và mở rộng thị trường' },
+        answer: 'A'
+      },
+      {
+        id: 273, part: 6,
+        question: 'Khoa học - công nghệ nâng cao năng lực cạnh tranh của doanh nghiệp bằng cách nào?',
+        options: { A: 'Mở rộng quy mô sản xuất, tăng vốn đầu tư và số lượng lao động', B: 'Mở rộng mạng lưới phân phối, tăng quảng cáo và phát triển thị trường', C: 'Tăng cường khai thác nguyên liệu, mở rộng nhà xưởng và năng lực cung ứng', D: 'Nâng cao năng suất, chất lượng sản phẩm và khả năng đổi mới sáng tạo' },
+        answer: 'D'
+      },
+      {
+        id: 274, part: 6,
+        question: 'Chuyển đổi số khác với việc trang bị máy tính đơn thuần ở điểm nào?',
+        options: { A: 'Mở rộng hệ thống máy tính và tăng khả năng lưu trữ thông tin', B: 'Đổi mới phương thức hoạt động và tạo ra giá trị dựa trên công nghệ số', C: 'Số hóa hệ thống văn bản và duy trì quy trình xử lý công việc cũ', D: 'Đổi mới hệ thống thiết bị và duy trì phương thức quản lý hiện có' },
+        answer: 'B'
+      },
+      {
+        id: 275, part: 6,
+        question: 'Phát triển kinh tế xanh có ý nghĩa gì đối với quá trình hiện đại hóa?',
+        options: { A: 'Gắn tăng trưởng kinh tế với mở rộng khai thác tài nguyên và tăng sản lượng', B: 'Gắn tăng trưởng kinh tế với sử dụng hiệu quả tài nguyên và bảo vệ môi trường', C: 'Gắn bảo vệ môi trường với thu hẹp sản xuất và hạn chế phát triển công nghiệp', D: 'Gắn phát triển công nghiệp với mở rộng quy mô và năng lực khai thác tài nguyên' },
+        answer: 'B'
+      },
+      {
+        id: 276, part: 6,
+        question: 'Vì sao hội nhập kinh tế quốc tế cần được tiến hành theo lộ trình phù hợp?',
+        options: { A: 'Để bảo đảm năng lực trong nước tương thích với mức độ mở cửa và thực hiện cam kết', B: 'Để bảo đảm các chủ thể kinh tế được hưởng lợi ích ngang nhau trong quá trình mở cửa', C: 'Để duy trì cơ cấu kinh tế hiện có cho đến khi hoàn thành quá trình mở cửa thị trường', D: 'Để đẩy nhanh thực hiện các cam kết quốc tế mà không phụ thuộc năng lực cạnh tranh nội địa' },
+        answer: 'A'
+      },
+      {
+        id: 277, part: 6,
+        question: 'FTA tạo thuận lợi thương mại bằng cơ chế nào?',
+        options: { A: 'Cắt giảm rào cản thương mại theo cam kết', B: 'Áp dụng một mức thuế cho toàn thế giới', C: 'Tăng mọi hàng rào thuế quan', D: 'Xóa bỏ mọi tiêu chuẩn kỹ thuật' },
+        answer: 'A'
+      },
+      {
+        id: 278, part: 6,
+        question: 'Hội nhập tạo cơ hội nào cho doanh nghiệp?',
+        options: { A: 'Được miễn mọi tiêu chuẩn quốc tế', B: 'Mở rộng thị trường, tiếp cận vốn và công nghệ', C: 'Được bảo đảm lợi nhuận', D: 'Không phải cạnh tranh' },
+        answer: 'B'
+      },
+      {
+        id: 279, part: 6,
+        question: 'Thách thức của hội nhập với doanh nghiệp năng lực cạnh tranh thấp là gì?',
+        options: { A: 'Luôn được bảo hộ', B: 'Nguy cơ mất thị phần', C: 'Không chịu biến động bên ngoài', D: 'Tự động tiếp nhận công nghệ' },
+        answer: 'B'
+      },
+      {
+        id: 280, part: 6,
+        question: 'FDI có thể mang lại lợi ích nào cho nước tiếp nhận?',
+        options: { A: 'Luôn loại bỏ doanh nghiệp nội địa', B: 'Tự động bảo đảm chuyển giao mọi công nghệ', C: 'Không cần nguồn nhân lực trong nước', D: 'Bổ sung vốn, việc làm và cơ hội tiếp nhận công nghệ' },
+        answer: 'D'
+      },
+      {
+        id: 281, part: 6,
+        question: 'Hội nhập kinh tế quốc tế có thể làm gia tăng bất bình đẳng trong nước thông qua cơ chế nào?',
+        options: { A: 'Mức độ tiếp cận nguồn lực quốc tế giống nhau giữa tất cả các chủ thể', B: 'Năng lực cạnh tranh được cải thiện đồng đều ở mọi ngành và địa phương', C: 'Thu nhập của mọi nhóm lao động tăng theo cùng một tỷ lệ khi mở cửa', D: 'Cơ hội tiếp cận nguồn lực và khả năng tận dụng thị trường khác nhau giữa các chủ thể' },
+        answer: 'D'
+      },
+      {
+        id: 282, part: 6,
+        question: 'Vì sao hoàn thiện thể chế và pháp luật là yêu cầu của quá trình hội nhập kinh tế quốc tế?',
+        options: { A: 'Vì cần duy trì quy định cũ để hạn chế sự thay đổi của thị trường', B: 'Vì cần tạo môi trường minh bạch, thực hiện cam kết phù hợp với lợi ích quốc gia', C: 'Vì cần tách hệ thống pháp luật trong nước khỏi các cam kết quốc tế', D: 'Vì cần thay thế pháp luật trong nước bằng quy định của mọi đối tác' },
+        answer: 'B'
+      },
+      {
+        id: 283, part: 6,
+        question: 'Vì sao cần độc lập tự chủ gắn với hội nhập?',
+        options: { A: 'Để chỉ sản xuất cho nội địa', B: 'Để xóa bỏ đầu tư nước ngoài', C: 'Tận dụng cơ hội đồng thời nâng khả năng chống chịu và hạn chế phụ thuộc', D: 'Để đóng cửa nền kinh tế' },
+        answer: 'C'
+      },
+      {
+        id: 284, part: 6,
+        question: 'Vì sao cần nâng năng lực nội sinh khi hội nhập?',
+        options: { A: 'Chỉ dựa vào bảo hộ thị trường', B: 'Chủ động tận dụng cơ hội và ứng phó biến động bên ngoài', C: 'Phụ thuộc hoàn toàn vào nước ngoài', D: 'Không tiếp nhận công nghệ quốc tế' },
+        answer: 'B'
+      },
+      {
+        id: 285, part: 6,
+        question: 'Một doanh nghiệp có thể tự phát triển công nghệ trong 6 năm hoặc mua công nghệ trong 1 năm nhưng phụ thuộc nhà cung cấp. Theo kinh nghiệm công nghiệp hóa rút ngắn, phương án nào vừa tiếp cận nhanh vừa tăng năng lực tự chủ?',
+        options: { A: 'Mua công nghệ trọn gói và duy trì phụ thuộc bảo trì lâu dài', B: 'Mua công nghệ mới liên tục mà không đầu tư năng lực hấp thụ', C: 'Tiếp nhận công nghệ phù hợp đồng thời đầu tư nghiên cứu, đào tạo và làm chủ công nghệ', D: 'Chỉ tự nghiên cứu từ đầu, không tiếp nhận công nghệ bên ngoài' },
+        answer: 'C'
+      },
+      {
+        id: 286, part: 6,
+        question: 'Địa phương A tăng tỷ trọng công nghiệp nhờ khai thác tài nguyên thô; địa phương B tăng tỷ trọng công nghiệp chế biến dựa trên đổi mới công nghệ. Căn cứ nào giúp đánh giá mức độ hiện đại hóa thực chất?',
+        options: { A: 'Số lao động dịch chuyển khỏi nông nghiệp, không cần xem xét chất lượng việc làm', B: 'Quy mô đầu tư vào công nghiệp, không cần xem xét hiệu quả sử dụng nguồn lực', C: 'Tỷ trọng công nghiệp trong GDP, không cần xem xét trình độ công nghệ và năng suất', D: 'Năng suất, trình độ công nghệ và hiệu quả chuyển dịch cơ cấu của từng địa phương' },
+        answer: 'D'
+      },
+      {
+        id: 287, part: 6,
+        question: 'Doanh nghiệp năng suất thấp, công nghệ cũ, thiếu nhân lực chuyên môn, vốn đầu tư hạn chế. Phương án nào có tính hệ thống nhất?',
+        options: { A: 'Chỉ tuyển thêm lao động để tăng sản lượng', B: 'Chỉ tăng quảng cáo để bù đắp năng suất', C: 'Xác định điểm nghẽn, đổi mới công nghệ theo giai đoạn và đào tạo gắn với quản trị', D: 'Mua công nghệ đắt nhất trước khi đánh giá khả năng vận hành' },
+        answer: 'C'
+      },
+      {
+        id: 288, part: 6,
+        question: 'Một nhà máy đã nhập dây chuyền tự động nhưng năng suất không tăng vì quy trình quản lý vẫn phân tán và người vận hành thiếu kỹ năng. Theo nội dung công nghiệp hóa, hiện đại hóa, cần ưu tiên cách tiếp cận nào?',
+        options: { A: 'Đồng bộ đổi mới công nghệ với tổ chức quản lý và phát triển năng lực lao động', B: 'Ưu tiên tiếp tục tăng số thiết bị trước khi điều chỉnh quy trình quản lý và đào tạo', C: 'Ưu tiên thay đổi cơ cấu sở hữu mà chưa cần khắc phục hạn chế vận hành công nghệ', D: 'Ưu tiên tăng định mức lao động để khai thác thiết bị mà giữ nguyên quy trình quản lý' },
+        answer: 'A'
+      },
+      {
+        id: 289, part: 6,
+        question: 'Một doanh nghiệp đầu tư dây chuyền sản xuất hiện đại nhưng năng suất lao động chưa tăng do hạn chế về trình độ nhân lực và tổ chức quản lý. Giải pháp nào phù hợp nhất với yêu cầu công nghiệp hóa, hiện đại hóa?',
+        options: { A: 'Kết hợp chuyên môn hóa lao động, cải tiến chế độ tiền lương và chính sách đãi ngộ', B: 'Kết hợp đổi mới thiết bị, mở rộng quy mô sản xuất và năng lực cung ứng', C: 'Kết hợp đổi mới công nghệ, nâng cao chất lượng nhân lực và phương thức quản lý', D: 'Kết hợp chuyển giao công nghệ, mở rộng thị trường và phát triển mạng lưới phân phối' },
+        answer: 'C'
+      },
+      {
+        id: 290, part: 6,
+        question: 'AI giảm nhu cầu nhập liệu kế toán nhưng tăng nhu cầu kiểm soát dữ liệu. Phương án nhân lực nào phù hợp?',
+        options: { A: 'Chỉ tuyển nhân viên nhập liệu có tốc độ cao hơn', B: 'Đào tạo lại theo hướng phân tích, kiểm soát và tư vấn', C: 'Cắt giảm toàn bộ nhân viên nhập liệu ngay', D: 'Duy trì nguyên cơ cấu công việc bất kể công nghệ' },
+        answer: 'B'
+      },
+      {
+        id: 291, part: 6,
+        question: 'Nhà thầu tái sử dụng vật liệu đạt chuẩn nhưng chi phí thu gom tăng. Tiêu chí nào đánh giá hiệu quả kinh tế tuần hoàn đầy đủ nhất?',
+        options: { A: 'Chi phí vòng đời, chất lượng, tiết kiệm tài nguyên và giảm chất thải', B: 'Chỉ khối lượng chất thải thu gom', C: 'Chỉ doanh thu của nhà thầu', D: 'Chỉ chi phí mua vật liệu ban đầu' },
+        answer: 'A'
+      },
+      {
+        id: 292, part: 6,
+        question: 'Một quốc gia đang tham gia khu vực mậu dịch tự do và muốn tiến dần tới thị trường chung. Theo trình tự các mức độ hội nhập, bước trung gian nào phù hợp?',
+        options: { A: 'Liên minh thuế quan', B: 'Liên minh kinh tế - tiền tệ', C: 'Hợp tác thương mại song phương', D: 'Thỏa thuận thương mại ưu đãi' },
+        answer: 'A'
+      },
+      {
+        id: 293, part: 6,
+        question: 'Thuế nhập khẩu vật liệu giảm theo FTA, hàng ngoại cạnh tranh mạnh hơn. Chiến lược dài hạn nào phù hợp?',
+        options: { A: 'Chỉ giảm giá bằng cách cắt kiểm định chất lượng', B: 'Tăng công suất dù chưa đánh giá nhu cầu', C: 'Nâng năng suất, chất lượng và khả năng đáp ứng tiêu chuẩn', D: 'Chỉ dựa vào yêu cầu bảo hộ lâu dài' },
+        answer: 'C'
+      },
+      {
+        id: 294, part: 6,
+        question: 'Hai dự án FDI có vốn bằng nhau; A gia công ít liên kết, B có đào tạo và mua đầu vào nội địa, đáp ứng chuẩn môi trường. Nên ưu tiên dự án nào?',
+        options: { A: 'A vì gia công luôn tạo giá trị gia tăng cao hơn', B: 'Hai dự án tương đương vì vốn đăng ký bằng nhau', C: 'A vì ít liên kết giúp giảm nhu cầu đào tạo', D: 'B vì có khả năng nâng năng lực nội sinh và liên kết sản xuất' },
+        answer: 'D'
+      },
+      {
+        id: 295, part: 6,
+        question: 'Xuất khẩu tăng 20% nhưng tỷ lệ giá trị gia tăng nội địa giảm từ 40% xuống 30%. Nếu xuất khẩu ban đầu là 100 tỷ, nhận định và giải pháp nào đúng?',
+        options: { A: 'Giá trị gia tăng nội địa giảm từ 40 xuống 36 tỷ; cần nâng năng lực nội sinh', B: 'Giá trị gia tăng nội địa tăng từ 40 lên 48 tỷ; chỉ cần tăng xuất khẩu', C: 'Giá trị gia tăng nội địa tăng lên 60 tỷ; nên duy trì gia công', D: 'Giá trị gia tăng nội địa không đổi; chỉ cần giảm thuế nhập khẩu' },
+        answer: 'A'
+      },
+      {
+        id: 296, part: 6,
+        question: 'Doanh nghiệp gia công có doanh thu xuất khẩu cao nhưng biên lợi nhuận thấp. Giải pháp nâng vị trí chuỗi giá trị là gì?',
+        options: { A: 'Chỉ mở rộng nhập khẩu thành phẩm', B: 'Chỉ tăng khối lượng gia công giá thấp', C: 'Chỉ giảm tiền công để giữ đơn hàng', D: 'Đầu tư thiết kế, công nghệ, thương hiệu và tiêu chuẩn quốc tế' },
+        answer: 'D'
+      },
+      {
+        id: 297, part: 6,
+        question: 'Hàng xuất khẩu không đạt tiêu chuẩn môi trường mới. Phương án nào duy trì thị trường bền vững?',
+        options: { A: 'Chỉ giảm giá để bù bất lợi tiêu chuẩn', B: 'Chỉ chuyển hàng sang thị trường ít yêu cầu hơn', C: 'Chỉ tăng quảng cáo mà không đổi quy trình', D: 'Đổi mới quy trình, kiểm chứng tuân thủ và nâng hiệu quả tài nguyên' },
+        answer: 'D'
+      },
+      {
+        id: 298, part: 6,
+        question: 'Một cam kết mở cửa dịch vụ đem lại lợi ích cho người tiêu dùng nhưng gây sức ép với doanh nghiệp trong nước. Cách triển khai nào phù hợp với phương hướng nâng cao hiệu quả hội nhập?',
+        options: { A: 'Duy trì các rào cản bảo hộ cũ dù đã đến thời hạn thực hiện cam kết', B: 'Mở cửa sớm hơn cam kết mà không đánh giá khả năng thích ứng của doanh nghiệp', C: 'Thực hiện cam kết theo lộ trình, đồng thời hỗ trợ nâng năng lực cạnh tranh trong nước', D: 'Trì hoãn toàn bộ cam kết đến khi doanh nghiệp trong nước không còn chịu sức ép' },
+        answer: 'C'
+      },
+      {
+        id: 299, part: 6,
+        question: 'Doanh nghiệp nhập 90% nguyên liệu từ một thị trường, nguồn thay thế đắt hơn 5%. Giải pháp tự chủ nào phù hợp?',
+        options: { A: 'Chuyển ngay toàn bộ sang nguồn đắt hơn bất kể năng lực cung ứng', B: 'Đa dạng hóa từng bước, đánh giá chi phí và rủi ro gián đoạn', C: 'Duy trì một nguồn chỉ vì giá thấp', D: 'Ngừng nhập khẩu trước khi có nguồn thay thế' },
+        answer: 'B'
+      },
+      {
+        id: 300, part: 6,
+        question: 'Một nền kinh tế vay vốn nước ngoài để đầu tư sản xuất. Nợ tăng nhanh hơn năng lực tạo ngoại tệ trả nợ. Theo lý luận về hội nhập và độc lập, tự chủ, phương án nào phù hợp nhất?',
+        options: { A: 'Đánh giá hiệu quả dự án, khả năng trả nợ và nâng năng lực sản xuất trong nước', B: 'Ưu tiên tăng vốn vay theo quy mô dự án mà không xét năng lực tạo ngoại tệ', C: 'Tăng vay ngắn hạn để duy trì tốc độ đầu tư mà không xét khả năng trả nợ', D: 'Ngừng mọi giao dịch vốn quốc tế dù dự án có hiệu quả và khả năng trả nợ tốt' },
+        answer: 'A'
+      }
+    ];
+
+    const STORAGE_KEY = 'ktct_300_review_state_v1';
+    const OPTION_KEYS = ['A', 'B', 'C', 'D'];
+
+    function createDefaultPartState(partId) {
+      const partQuestions = EXAM_DATA.filter((q) => q.part === partId);
+      return {
+        mode: 'practice', // 'practice' | 'exam'
+        revealInPractice: true,
+        isSubmitted: false,
+        currentIndex: 0,
+        activeQuestionIds: partQuestions.map((q) => q.id),
+        isWrongOnlyMode: false,
+        answers: {}, // { [questionId]: 'A' | 'B' | 'C' | 'D' }
+        flags: {},   // { [questionId]: boolean }
+        navFilter: 'all', // 'all' | 'unanswered' | 'flagged' | 'wrong'
+        secondsElapsed: 0,
+      };
+    }
+
+    function createDefaultAppState() {
+      const parts = {};
+      PARTS_META.forEach((p) => {
+        parts[p.id] = createDefaultPartState(p.id);
+      });
+      return {
+        activePartId: 1,
+        isTimerPaused: false,
+        parts,
+      };
+    }
+
+    function loadAppState() {
+      const fallback = createDefaultAppState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return fallback;
+
+        const activePartId = PARTS_META.some((p) => p.id === parsed.activePartId)
+          ? parsed.activePartId
+          : 1;
+
+        const parts = {};
+        PARTS_META.forEach((p) => {
+          const defPart = createDefaultPartState(p.id);
+          const savedPart = parsed.parts && parsed.parts[p.id] ? parsed.parts[p.id] : {};
+          const validIds = new Set(EXAM_DATA.filter((q) => q.part === p.id).map((q) => q.id));
+
+          const sanitizedIds = Array.isArray(savedPart.activeQuestionIds)
+            ? savedPart.activeQuestionIds.filter((id) => validIds.has(id))
+            : [];
+
+          parts[p.id] = {
+            ...defPart,
+            mode: savedPart.mode === 'exam' ? 'exam' : 'practice',
+            revealInPractice: typeof savedPart.revealInPractice === 'boolean' ? savedPart.revealInPractice : true,
+            isSubmitted: Boolean(savedPart.isSubmitted),
+            currentIndex: typeof savedPart.currentIndex === 'number' ? Math.max(0, savedPart.currentIndex) : 0,
+            activeQuestionIds: sanitizedIds.length > 0 ? sanitizedIds : defPart.activeQuestionIds,
+            isWrongOnlyMode: Boolean(savedPart.isWrongOnlyMode) && sanitizedIds.length > 0,
+            answers: savedPart.answers && typeof savedPart.answers === 'object' ? savedPart.answers : {},
+            flags: savedPart.flags && typeof savedPart.flags === 'object' ? savedPart.flags : {},
+            navFilter: ['all', 'unanswered', 'flagged', 'wrong'].includes(savedPart.navFilter)
+              ? savedPart.navFilter
+              : 'all',
+            secondsElapsed: typeof savedPart.secondsElapsed === 'number' && savedPart.secondsElapsed >= 0
+              ? Math.floor(savedPart.secondsElapsed)
+              : 0,
+          };
+
+          if (parts[p.id].currentIndex >= parts[p.id].activeQuestionIds.length) {
+            parts[p.id].currentIndex = 0;
+          }
+        });
+
+        return {
+          activePartId,
+          isTimerPaused: Boolean(parsed.isTimerPaused),
+          parts,
+        };
+      } catch (err) {
+        console.error('Lỗi khi đọc dữ liệu lưu trữ:', err);
+        return fallback;
+      }
+    }
+
+    let appState = loadAppState();
+    let confirmActionCallback = null;
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn('Không thể lưu trạng thái vào localStorage:', err);
+      }
+    }
+
+    function getPartQuestions(partId) {
+      return EXAM_DATA.filter((q) => q.part === partId);
+    }
+
+    function getQuestionById(questionId) {
+      return EXAM_DATA.find((q) => q.id === questionId) || null;
+    }
+
+    function getActivePartState() {
+      return appState.parts[appState.activePartId];
+    }
+
+    function formatTime(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function showToast(msg) {
+      const bar = document.getElementById('toastBar');
+      const textEl = document.getElementById('toastMessage');
+      textEl.textContent = msg;
+      bar.classList.remove('opacity-0');
+      clearTimeout(showToast._tid);
+      showToast._tid = setTimeout(() => {
+        bar.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function openConfirm(title, message, onOk) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmActionCallback = onOk;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirm() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmActionCallback = null;
+    }
+
+    /**
+     * Tính thống kê cho một phần cụ thể (luôn dựa trên 50 câu gốc của phần đó)
+     */
+    function computePartStats(partId) {
+      const allInPart = getPartQuestions(partId);
+      const pState = appState.parts[partId];
+      const total = allInPart.length;
+
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+      const wrongIds = [];
+
+      allInPart.forEach((q) => {
+        const picked = pState.answers[q.id];
+        if (picked) {
+          answered += 1;
+          if (picked === q.answer) {
+            correct += 1;
+          } else {
+            wrong += 1;
+            wrongIds.push(q.id);
+          }
+        }
+      });
+
+      const score10 = total > 0 ? (correct / total) * 10 : 0;
+      const accuracyPct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      return {
+        total,
+        answered,
+        unanswered: total - answered,
+        correct,
+        wrong,
+        wrongIds,
+        score10,
+        accuracyPct,
+      };
+    }
+
+    function shouldRevealAnswersForPart(pState) {
+      if (pState.mode === 'exam') return pState.isSubmitted;
+      return pState.revealInPractice || pState.isSubmitted;
+    }
+
+    function renderAll() {
+      const partMeta = PARTS_META.find((p) => p.id === appState.activePartId) || PARTS_META[0];
+      const pState = getActivePartState();
+      const stats = computePartStats(partMeta.id);
+      const revealAnswers = shouldRevealAnswersForPart(pState);
+
+      // Update header subtitle & badges
+      document.getElementById('activePartSubtitle').textContent = partMeta.subtitle;
+      document.getElementById('headerProgress').textContent = `${stats.answered}/${stats.total}`;
+      document.getElementById('headerScore').textContent = revealAnswers ? stats.score10.toFixed(1) : '—';
+      document.getElementById('timerDisplay').textContent = formatTime(pState.secondsElapsed);
+
+      const pauseBtn = document.getElementById('togglePauseBtn');
+      pauseBtn.innerHTML = appState.isTimerPaused
+        ? `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`
+        : `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+
+      // Render 6 part tabs
+      renderPartTabs();
+
+      // Mode buttons styling
+      const practiceBtn = document.getElementById('modePracticeBtn');
+      const examBtn = document.getElementById('modeExamBtn');
+      if (pState.mode === 'practice') {
+        practiceBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-blue-700 shadow-xs transition';
+        examBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      } else {
+        examBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-blue-700 shadow-xs transition';
+        practiceBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition';
+      }
+
+      // Toggle answer reveal button (especially useful in Practice mode)
+      const revealBtn = document.getElementById('toggleAnswerRevealBtn');
+      const revealLabel = document.getElementById('toggleAnswerRevealLabel');
+      if (pState.mode === 'exam' && !pState.isSubmitted) {
+        revealBtn.disabled = true;
+        revealBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-400 border border-slate-200 opacity-60 cursor-not-allowed';
+        revealLabel.textContent = 'Hiện/Ẩn đáp án: Ẩn khi thi';
+      } else {
+        revealBtn.disabled = false;
+        revealBtn.className = pState.revealInPractice
+          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition'
+          : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition';
+        revealLabel.textContent = pState.revealInPractice ? 'Hiện/Ẩn đáp án: Bật' : 'Hiện/Ẩn đáp án: Tắt';
+      }
+
+      // Retry wrong button count & label
+      document.getElementById('wrongActionCount').textContent = stats.wrong;
+      const retryWrongBtn = document.getElementById('retryWrongBtn');
+      if (stats.wrong > 0 && revealAnswers) {
+        retryWrongBtn.classList.remove('opacity-50');
+        retryWrongBtn.disabled = false;
+      } else {
+        retryWrongBtn.classList.add('opacity-50');
+      }
+
+      // Submit / result button label
+      document.getElementById('submitPartBtnLabel').textContent = pState.isSubmitted ? 'Xem kết quả' : 'Nộp bài';
+
+      // Wrong-only subset banner
+      const subsetBanner = document.getElementById('wrongSubsetBanner');
+      if (pState.isWrongOnlyMode) {
+        subsetBanner.classList.remove('hidden');
+        document.getElementById('wrongSubsetBannerText').textContent =
+          `Đang ôn lại ${pState.activeQuestionIds.length} câu làm sai của ${partMeta.title} (${partMeta.range}).`;
+      } else {
+        subsetBanner.classList.add('hidden');
+      }
+
+      // Progress bar for active part
+      const pct = Math.round((stats.answered / stats.total) * 100);
+      document.getElementById('partProgressLabel').textContent = `Tiến độ ${partMeta.title} (${partMeta.range})`;
+      document.getElementById('partProgressPct').textContent = `${pct}% (${stats.answered}/${stats.total})`;
+      document.getElementById('partProgressBar').style.width = `${pct}%`;
+
+      renderQuestionCard();
+      renderNavigators();
+    }
+
+    function renderPartTabs() {
+      const container = document.getElementById('partTabsContainer');
+      container.innerHTML = PARTS_META.map((meta) => {
+        const isActive = meta.id === appState.activePartId;
+        const st = computePartStats(meta.id);
+        const activeClasses = isActive
+          ? 'bg-blue-700 text-white border-blue-700 shadow-sm'
+          : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200';
+        const subClasses = isActive ? 'text-blue-100' : 'text-slate-500';
+        const countClasses = isActive ? 'text-white font-bold' : 'text-slate-700 font-semibold';
+
+        return `
+          <button type="button" data-part-id="${meta.id}"
+            aria-pressed="${isActive ? 'true' : 'false'}"
+            class="part-tab-btn text-left px-3 py-2 rounded-xl border transition flex flex-col justify-between ${activeClasses}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs sm:text-sm font-bold">${meta.title}</span>
+              <span class="text-[11px] tabular-nums ${countClasses}">${st.answered}/${st.total}</span>
+            </div>
+            <span class="text-[11px] mt-0.5 truncate ${subClasses}">${meta.range}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.part-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetPartId = Number(btn.dataset.partId);
+          switchPart(targetPartId);
+        });
+      });
+    }
+
+    /**
+     * Render thẻ câu hỏi và luôn hiển thị rõ ràng cả 4 đáp án A, B, C, D
+     */
+    function renderQuestionCard() {
+      const pState = getActivePartState();
+      const qId = pState.activeQuestionIds[pState.currentIndex];
+      const q = getQuestionById(qId);
+      if (!q) return;
+
+      const userChoice = pState.answers[q.id] || null;
+      const isFlagged = Boolean(pState.flags[q.id]);
+      const revealAnswers = shouldRevealAnswersForPart(pState);
+      const isCorrect = userChoice === q.answer;
+
+      document.getElementById('questionIndexBadge').textContent =
+        `Câu ${pState.currentIndex + 1} / ${pState.activeQuestionIds.length}`;
+      document.getElementById('questionGlobalBadge').textContent = `Câu #${q.id}`;
+
+      const statusBadge = document.getElementById('questionResultBadge');
+      if (revealAnswers && userChoice) {
+        statusBadge.classList.remove('hidden');
+        if (isCorrect) {
+          statusBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800';
+          statusBadge.textContent = 'Chính xác';
+        } else {
+          statusBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-100 text-rose-800';
+          statusBadge.textContent = 'Chưa đúng';
+        }
+      } else if (userChoice) {
+        statusBadge.classList.remove('hidden');
+        statusBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-100 text-blue-800';
+        statusBadge.textContent = `Đã chọn ${userChoice}`;
+      } else {
+        statusBadge.classList.add('hidden');
+      }
+
+      const flagBtn = document.getElementById('flagQuestionBtn');
+      const flagLabel = document.getElementById('flagQuestionLabel');
+      if (isFlagged) {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-100 border border-amber-300 text-amber-900 transition';
+        flagLabel.textContent = 'Đã gắn cờ (F)';
+      } else {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 transition';
+        flagLabel.textContent = 'Đánh dấu (F)';
+      }
+
+      document.getElementById('questionPrompt').textContent = q.question;
+
+      // Render explicit buttons for A, B, C, D — never hide or omit any option
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      OPTION_KEYS.forEach((optKey) => {
+        const optText = q.options[optKey];
+        const isPicked = userChoice === optKey;
+        const isRightOption = q.answer === optKey;
+
+        let rowClass = 'border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/40 text-slate-900';
+        let badgeClass = 'bg-slate-100 text-slate-800 border-slate-300 group-hover:bg-blue-100 group-hover:text-blue-800';
+        let tagHtml = '';
+
+        if (revealAnswers) {
+          if (isRightOption) {
+            rowClass = 'border-emerald-500 bg-emerald-50/90 text-emerald-950 ring-1 ring-emerald-500';
+            badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+            tagHtml = `
+              <span class="ml-auto shrink-0 inline-flex items-center gap-1 text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                Đáp án đúng
+              </span>
+            `;
+          } else if (isPicked && !isRightOption) {
+            rowClass = 'border-rose-500 bg-rose-50/90 text-rose-950 ring-1 ring-rose-500';
+            badgeClass = 'bg-rose-600 text-white border-rose-600';
+            tagHtml = `
+              <span class="ml-auto shrink-0 inline-flex items-center gap-1 text-xs font-bold text-rose-800 bg-rose-100 px-2.5 py-1 rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+                Bạn chọn
+              </span>
+            `;
+          } else {
+            rowClass = 'border-slate-200 bg-white text-slate-700';
+            badgeClass = 'bg-slate-100 text-slate-600 border-slate-200';
+          }
+        } else if (isPicked) {
+          rowClass = 'border-blue-700 bg-blue-50/80 text-blue-950 ring-1 ring-blue-700';
+          badgeClass = 'bg-blue-700 text-white border-blue-700';
+          tagHtml = `
+            <span class="ml-auto shrink-0 text-xs font-semibold text-blue-800 bg-blue-100 px-2.5 py-1 rounded-lg">
+              Đã chọn
+            </span>
+          `;
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', isPicked ? 'true' : 'false');
+        btn.className = `group w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start sm:items-center gap-3.5 cursor-pointer ${rowClass}`;
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg border font-bold text-sm flex items-center justify-center shrink-0 transition ${badgeClass}">
+            ${optKey}
+          </span>
+          <span class="text-sm sm:text-base font-medium leading-snug flex-1 break-words">${optText}</span>
+          ${tagHtml}
+        `;
+        btn.addEventListener('click', () => selectOptionForCurrent(optKey));
+        optionsContainer.appendChild(btn);
+      });
+
+      // Feedback banner under options when answers are revealed
+      const feedbackBox = document.getElementById('answerFeedbackBox');
+      if (revealAnswers && (userChoice || pState.isSubmitted)) {
+        feedbackBox.classList.remove('hidden');
+        if (!userChoice) {
+          feedbackBox.className = 'mt-5 p-4 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-sm';
+          feedbackBox.innerHTML = `Câu này chưa chọn đáp án. Đáp án đúng là <strong class="text-emerald-800">${q.answer}. ${q.options[q.answer]}</strong>.`;
+        } else if (isCorrect) {
+          feedbackBox.className = 'mt-5 p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-sm flex items-start gap-2.5';
+          feedbackBox.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div><strong>Chính xác!</strong> Đáp án đúng là <strong class="text-emerald-800">${q.answer}. ${q.options[q.answer]}</strong>.</div>
+          `;
+        } else {
+          feedbackBox.className = 'mt-5 p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-950 text-sm flex items-start gap-2.5';
+          feedbackBox.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-rose-700 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+              <div><strong>Chưa chính xác.</strong> Bạn đã chọn <strong>${userChoice}</strong>.</div>
+              <div class="mt-1">Đáp án đúng là: <strong class="text-emerald-800">${q.answer}. ${q.options[q.answer]}</strong>.</div>
+            </div>
+          `;
+        }
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      document.getElementById('prevQuestionBtn').disabled = pState.currentIndex === 0;
+      document.getElementById('nextQuestionBtn').disabled = pState.currentIndex >= pState.activeQuestionIds.length - 1;
+    }
+
+    function buildNavigatorContent() {
+      const partMeta = PARTS_META.find((p) => p.id === appState.activePartId) || PARTS_META[0];
+      const pState = getActivePartState();
+      const stats = computePartStats(appState.activePartId);
+      const revealAnswers = shouldRevealAnswersForPart(pState);
+      const flaggedCount = pState.activeQuestionIds.filter((id) => pState.flags[id]).length;
+
+      const filterDefs = [
+        { key: 'all', label: `Tất cả (${pState.activeQuestionIds.length})` },
+        { key: 'unanswered', label: `Chưa làm (${stats.unanswered})` },
+        { key: 'flagged', label: `Đã đánh dấu (${flaggedCount})` },
+        { key: 'wrong', label: `Làm sai (${revealAnswers ? stats.wrong : 0})`, disabled: !revealAnswers },
+      ];
+
+      const filterHtml = filterDefs.map((f) => {
+        const active = pState.navFilter === f.key;
+        const cls = active
+          ? 'bg-blue-700 text-white border-blue-700'
+          : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200';
+        const disAttr = f.disabled ? 'disabled title="Bật đáp án hoặc nộp bài để lọc câu làm sai"' : '';
+        return `
+          <button type="button" data-filter="${f.key}" ${disAttr}
+            class="nav-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium border transition disabled:opacity-40 disabled:cursor-not-allowed ${cls}">
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+
+      let shownCount = 0;
+      const gridHtml = pState.activeQuestionIds.map((qId, idx) => {
+        const q = getQuestionById(qId);
+        if (!q) return '';
+
+        const picked = pState.answers[qId] || null;
+        const isAnswered = Boolean(picked);
+        const isWrong = isAnswered && picked !== q.answer;
+        const isFlagged = Boolean(pState.flags[qId]);
+        const isCurrent = idx === pState.currentIndex;
+
+        if (pState.navFilter === 'unanswered' && isAnswered) return '';
+        if (pState.navFilter === 'flagged' && !isFlagged) return '';
+        if (pState.navFilter === 'wrong' && (!revealAnswers || !isWrong)) return '';
+
+        shownCount += 1;
+
+        let cellStyle = 'bg-white border-slate-200 text-slate-700 hover:border-blue-400';
+        if (revealAnswers && isAnswered) {
+          cellStyle = picked === q.answer
+            ? 'bg-emerald-600 border-emerald-600 text-white font-bold'
+            : 'bg-rose-600 border-rose-600 text-white font-bold';
+        } else if (isAnswered) {
+          cellStyle = 'bg-blue-700 border-blue-700 text-white font-bold';
+        }
+
+        const currentRing = isCurrent ? 'ring-2 ring-offset-2 ring-blue-700 scale-105 z-10' : '';
+        const flagBadge = isFlagged
+          ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-white"></span>'
+          : '';
+
+        return `
+          <button type="button" data-idx="${idx}"
+            class="nav-cell-btn relative h-9 rounded-lg border text-xs font-semibold flex items-center justify-center tabular-nums transition ${cellStyle} ${currentRing}">
+            ${qId}
+            ${flagBadge}
+          </button>
+        `;
+      }).join('');
+
+      const emptyText = shownCount === 0
+        ? `<div class="col-span-full py-6 text-center text-xs text-slate-400">Không có câu hỏi nào thuộc bộ lọc này.</div>`
+        : '';
+
+      return `
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Bảng câu hỏi — ${partMeta.title}</h3>
+            <p class="text-[11px] text-slate-500">${partMeta.range}</p>
+          </div>
+          <span class="text-xs font-semibold text-blue-700 tabular-nums">${stats.answered}/${stats.total}</span>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 mb-3.5">
+          ${filterHtml}
+        </div>
+
+        <div class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-[50vh] overflow-y-auto p-1">
+          ${gridHtml}
+          ${emptyText}
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block"></span>
+            <span>Chưa làm</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-blue-700 inline-block"></span>
+            <span>Đã chọn</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span>
+            <span>Làm đúng</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-rose-600 inline-block"></span>
+            <span>Làm sai</span>
+          </div>
+          <div class="flex items-center gap-1.5 col-span-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+            <span>Đã đánh dấu cờ xem lại</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNavigators() {
+      const html = buildNavigatorContent();
+      const desktopMount = document.getElementById('desktopNavigatorMount');
+      const mobileMount = document.getElementById('mobileNavigatorMount');
+
+      desktopMount.innerHTML = html;
+      mobileMount.innerHTML = html;
+
+      [desktopMount, mobileMount].forEach((root) => {
+        root.querySelectorAll('.nav-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pState = getActivePartState();
+            pState.navFilter = btn.dataset.filter;
+            persistState();
+            renderNavigators();
+          });
+        });
+
+        root.querySelectorAll('.nav-cell-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pState = getActivePartState();
+            pState.currentIndex = Number(btn.dataset.idx);
+            persistState();
+            closeDrawer();
+            renderAll();
+          });
+        });
+      });
+    }
+
+    function switchPart(partId) {
+      if (!PARTS_META.some((p) => p.id === partId)) return;
+      appState.activePartId = partId;
+      persistState();
+      closeDrawer();
+      renderAll();
+      const meta = PARTS_META.find((p) => p.id === partId);
+      showToast(`Đã chuyển sang ${meta.title} (${meta.range})`);
+    }
+
+    function setMode(newMode) {
+      const pState = getActivePartState();
+      if (pState.mode === newMode) return;
+      pState.mode = newMode;
+      if (newMode === 'exam' && !pState.isSubmitted && pState.navFilter === 'wrong') {
+        pState.navFilter = 'all';
+      }
+      persistState();
+      renderAll();
+      showToast(newMode === 'practice' ? 'Chế độ Luyện tập' : 'Chế độ Thi thử');
+    }
+
+    function toggleAnswerReveal() {
+      const pState = getActivePartState();
+      if (pState.mode === 'exam' && !pState.isSubmitted) return;
+      pState.revealInPractice = !pState.revealInPractice;
+      persistState();
+      renderAll();
+      showToast(pState.revealInPractice ? 'Đã bật hiển thị đáp án' : 'Đã ẩn đáp án khi chọn');
+    }
+
+    function selectOptionForCurrent(optKey) {
+      if (!OPTION_KEYS.includes(optKey)) return;
+      const pState = getActivePartState();
+      if (pState.isSubmitted) {
+        showToast('Phần này đã nộp bài. Bấm "Làm lại phần này" để chọn lại.');
+        return;
+      }
+      const qId = pState.activeQuestionIds[pState.currentIndex];
+      const q = getQuestionById(qId);
+      if (!q) return;
+
+      pState.answers[qId] = optKey;
+      persistState();
+      renderAll();
+    }
+
+    function toggleFlagForCurrent() {
+      const pState = getActivePartState();
+      const qId = pState.activeQuestionIds[pState.currentIndex];
+      if (!qId) return;
+
+      if (pState.flags[qId]) {
+        delete pState.flags[qId];
+        showToast(`Đã bỏ cờ Câu #${qId}`);
+      } else {
+        pState.flags[qId] = true;
+        showToast(`Đã gắn cờ Câu #${qId}`);
+      }
+      persistState();
+      renderAll();
+    }
+
+    function goQuestion(delta) {
+      const pState = getActivePartState();
+      const nextIdx = pState.currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < pState.activeQuestionIds.length) {
+        pState.currentIndex = nextIdx;
+        persistState();
+        renderAll();
+      }
+    }
+
+    function startWrongSubsetForActivePart() {
+      const stats = computePartStats(appState.activePartId);
+      const pState = getActivePartState();
+
+      if (stats.wrongIds.length === 0) {
+        showToast('Không có câu làm sai nào trong phần này.');
+        return;
+      }
+
+      stats.wrongIds.forEach((qId) => {
+        delete pState.answers[qId];
+      });
+
+      pState.activeQuestionIds = [...stats.wrongIds];
+      pState.currentIndex = 0;
+      pState.isWrongOnlyMode = true;
+      pState.isSubmitted = false;
+      pState.mode = 'practice';
+      pState.revealInPractice = true;
+      pState.navFilter = 'all';
+
+      persistState();
+      closeResultModal();
+      renderAll();
+      showToast(`Bắt đầu làm lại ${pState.activeQuestionIds.length} câu sai`);
+    }
+
+    function restoreFullPartQuestions() {
+      const pState = getActivePartState();
+      const currentQId = pState.activeQuestionIds[pState.currentIndex];
+      const fullIds = getPartQuestions(appState.activePartId).map((q) => q.id);
+
+      pState.activeQuestionIds = fullIds;
+      pState.isWrongOnlyMode = false;
+      pState.navFilter = 'all';
+      const foundIdx = fullIds.indexOf(currentQId);
+      pState.currentIndex = foundIdx >= 0 ? foundIdx : 0;
+
+      persistState();
+      renderAll();
+      showToast('Đã khôi phục đầy đủ 50 câu của phần');
+    }
+
+    function resetActivePart() {
+      const partMeta = PARTS_META.find((p) => p.id === appState.activePartId);
+      appState.parts[appState.activePartId] = createDefaultPartState(appState.activePartId);
+      persistState();
+      closeResultModal();
+      renderAll();
+      showToast(`Đã xóa dữ liệu làm bài của ${partMeta.title}`);
+    }
+
+    function resetAllSixParts() {
+      appState = createDefaultAppState();
+      persistState();
+      closeResultModal();
+      renderAll();
+      showToast('Đã xóa toàn bộ tiến độ cả 6 phần');
+    }
+
+    function handleSubmitOrOpenResult() {
+      const pState = getActivePartState();
+      const stats = computePartStats(appState.activePartId);
+
+      if (pState.isSubmitted) {
+        openResultModal();
+        return;
+      }
+
+      if (stats.unanswered > 0) {
+        openConfirm(
+          'Nộp bài phần hiện tại',
+          `Bạn còn ${stats.unanswered}/${stats.total} câu chưa chọn đáp án. Bạn có chắc muốn nộp bài và chấm điểm ngay?`,
+          () => {
+            pState.isSubmitted = true;
+            persistState();
+            renderAll();
+            openResultModal();
+          }
+        );
+      } else {
+        pState.isSubmitted = true;
+        persistState();
+        renderAll();
+        openResultModal();
+      }
+    }
+
+    function openResultModal() {
+      const partMeta = PARTS_META.find((p) => p.id === appState.activePartId);
+      const pState = getActivePartState();
+      const stats = computePartStats(appState.activePartId);
+
+      document.getElementById('resultModalTitle').textContent =
+        pState.mode === 'exam' ? 'Kết Quả Thi Thử' : 'Tổng Kết Luyện Tập';
+      document.getElementById('resultModalPartName').textContent =
+        `${partMeta.title} (${partMeta.range})`;
+      document.getElementById('resultScore10').textContent = stats.score10.toFixed(2);
+      document.getElementById('resultPercentText').textContent =
+        `Tỷ lệ đúng: ${stats.accuracyPct}% (${stats.correct}/${stats.total} câu)`;
+
+      document.getElementById('resultCorrectCount').textContent = stats.correct;
+      document.getElementById('resultWrongCount').textContent = stats.wrong;
+      document.getElementById('resultUnansweredCount').textContent = stats.unanswered;
+      document.getElementById('resultTimeTaken').textContent = formatTime(pState.secondsElapsed);
+
+      const retryWrongBtn = document.getElementById('resultRetryWrongBtn');
+      if (stats.wrong > 0) {
+        retryWrongBtn.classList.remove('hidden');
+        retryWrongBtn.textContent = `Làm lại ${stats.wrong} câu sai`;
+      } else {
+        retryWrongBtn.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('resultModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResultModal() {
+      const modal = document.getElementById('resultModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openDrawer() {
+      const backdrop = document.getElementById('mobileDrawerBackdrop');
+      const panel = document.getElementById('mobileDrawerPanel');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        panel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeDrawer() {
+      const backdrop = document.getElementById('mobileDrawerBackdrop');
+      const panel = document.getElementById('mobileDrawerPanel');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 200);
+    }
+
+    function onKeyDown(e) {
+      const confirmOpen = !document.getElementById('confirmModal').classList.contains('hidden');
+      const resultOpen = !document.getElementById('resultModal').classList.contains('hidden');
+
+      if (confirmOpen || resultOpen) {
+        if (e.key === 'Escape') {
+          closeConfirm();
+          closeResultModal();
+        }
+        return;
+      }
+
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+      const upper = e.key.toUpperCase();
+      if (upper === 'A' || e.key === '1') {
+        selectOptionForCurrent('A');
+      } else if (upper === 'B' || e.key === '2') {
+        selectOptionForCurrent('B');
+      } else if (upper === 'C' || e.key === '3') {
+        selectOptionForCurrent('C');
+      } else if (upper === 'D' || e.key === '4') {
+        selectOptionForCurrent('D');
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goQuestion(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goQuestion(1);
+      } else if (upper === 'F') {
+        e.preventDefault();
+        toggleFlagForCurrent();
+      }
+    }
+
+    function startClock() {
+      setInterval(() => {
+        const pState = getActivePartState();
+        if (!appState.isTimerPaused && !pState.isSubmitted) {
+          pState.secondsElapsed += 1;
+          document.getElementById('timerDisplay').textContent = formatTime(pState.secondsElapsed);
+          if (pState.secondsElapsed % 5 === 0) {
+            persistState();
+          }
+        }
+      }, 1000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('modePracticeBtn').addEventListener('click', () => setMode('practice'));
+      document.getElementById('modeExamBtn').addEventListener('click', () => setMode('exam'));
+      document.getElementById('toggleAnswerRevealBtn').addEventListener('click', toggleAnswerReveal);
+
+      document.getElementById('togglePauseBtn').addEventListener('click', () => {
+        appState.isTimerPaused = !appState.isTimerPaused;
+        persistState();
+        renderAll();
+        showToast(appState.isTimerPaused ? 'Đã tạm dừng đồng hồ' : 'Đã tiếp tục đếm giờ');
+      });
+
+      document.getElementById('retryWrongBtn').addEventListener('click', startWrongSubsetForActivePart);
+      document.getElementById('exitWrongSubsetBtn').addEventListener('click', restoreFullPartQuestions);
+
+      document.getElementById('resetPartBtn').addEventListener('click', () => {
+        const meta = PARTS_META.find((p) => p.id === appState.activePartId);
+        openConfirm(
+          `Xóa dữ liệu ${meta.title}`,
+          `Toàn bộ đáp án đã chọn, cờ đánh dấu và thời gian của ${meta.title} (${meta.range}) sẽ được xóa sạch. Bạn có chắc chắn?`,
+          resetActivePart
+        );
+      });
+
+      document.getElementById('resetAllPartsBtn').addEventListener('click', () => {
+        openConfirm(
+          'Xóa dữ liệu cả 6 phần',
+          'Toàn bộ tiến độ làm bài của cả 6 phần (Câu 1–300) sẽ được đặt lại về ban đầu. Bạn có chắc chắn?',
+          resetAllSixParts
+        );
+      });
+
+      document.getElementById('submitPartBtn').addEventListener('click', handleSubmitOrOpenResult);
+
+      document.getElementById('flagQuestionBtn').addEventListener('click', toggleFlagForCurrent);
+      document.getElementById('prevQuestionBtn').addEventListener('click', () => goQuestion(-1));
+      document.getElementById('nextQuestionBtn').addEventListener('click', () => goQuestion(1));
+
+      document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+      document.getElementById('mobileDrawerBackdrop').addEventListener('click', closeDrawer);
+
+      document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
+      document.getElementById('confirmOkBtn').addEventListener('click', () => {
+        const fn = confirmActionCallback;
+        closeConfirm();
+        if (typeof fn === 'function') fn();
+      });
+
+      document.getElementById('resultReviewBtn').addEventListener('click', closeResultModal);
+      document.getElementById('resultRetryWrongBtn').addEventListener('click', startWrongSubsetForActivePart);
+      document.getElementById('resultRestartPartBtn').addEventListener('click', resetActivePart);
+
+      window.addEventListener('keydown', onKeyDown);
+
+      renderAll();
+      startClock();
+    });
+  </script>
+</body>
+</html>
